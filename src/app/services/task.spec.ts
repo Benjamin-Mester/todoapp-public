@@ -10,7 +10,6 @@ describe('TaskService', () => {
 
   beforeEach(() => {
 
-    // Damit jeder Test mit leerem LocalStorage startet.
     localStorage.clear();
 
 

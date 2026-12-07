@@ -1,5 +1,3 @@
-<p-toast></p-toast>
-
 <p-confirmDialog></p-confirmDialog>
 
 
@@ -208,16 +206,13 @@
           </label>
 
 
-          <p-select
-            inputId="taskAssignedTo"
-            formControlName="assignedTo"
-            [options]="users"
-            optionLabel="name"
-            placeholder="Select user"
-            [showClear]="true"
-            appendTo="body"
-            class="w-full">
-          </p-select>
+          <input
+          pInputText
+          type="text"
+          formControlName="assignedTo"
+          placeholder="Enter name or department"
+          class="w-full"
+          />
 
         </div>
 
@@ -234,16 +229,13 @@
           </label>
 
 
-          <p-select
-            inputId="taskFrom"
-            formControlName="taskFrom"
-            [options]="colleagues"
-            optionLabel="name"
-            placeholder="Select client"
-            [showClear]="true"
-            appendTo="body"
-            class="w-full">
-          </p-select>
+          <input
+          pInputText
+          type="text"
+          formControlName="taskFrom"
+          placeholder="Enter name or department"
+          class="w-full"
+          />
 
         </div>
 
@@ -370,11 +362,29 @@
   "
 >
 
+<tr
+  (click)="openTask(task.id)"
+
+  [class.task-clickable]="
+    editingTaskId === null
+  "
+
+  [class.task-completed]="
+    task.status === TaskStatus.Completed &&
+    editingTaskId !== task.id
+  "
+
+  [class.task-highlighted]="
+    task.id === selectedTaskId
+  "
+>
+
+
 
           <!-- ===================================================
                BULK DELETE SELECTION
                =================================================== -->
-          <td>
+          <td (click)="$event.stopPropagation()">
 
             <p-checkbox
               [binary]="true"
@@ -541,19 +551,17 @@
 
             @if (editingTaskId !== task.id) {
 
-              {{ task.assignedTo?.name || '-' }}
+              {{ task.assignedTo || '-' }}
 
             } @else {
 
-              <p-select
-                [formControl]="editForm.controls.assignedTo"
-                [options]="users"
-                optionLabel="name"
-                placeholder="Select user"
-                [showClear]="true"
-                appendTo="body"
-                class="w-full">
-              </p-select>
+              <input
+              pInputText
+              type="text"
+              [formControl]="editForm.controls.assignedTo"
+              placeholder="Enter name or department"
+              class="w-full"
+              />
 
             }
 
@@ -564,25 +572,23 @@
                =================================================== -->
           <td>
 
-            @if (editingTaskId !== task.id) {
+  @if (editingTaskId === task.id) {
 
-              {{ task.taskFrom?.name || '-' }}
+    <input
+      pInputText
+      type="text"
+      [formControl]="editForm.controls.taskFrom"
+      placeholder="Enter name or department"
+      class="w-full"
+    />
 
-            } @else {
+  } @else {
 
-              <p-select
-                [formControl]="editForm.controls.taskFrom"
-                [options]="colleagues"
-                optionLabel="name"
-                placeholder="Select client"
-                [showClear]="true"
-                appendTo="body"
-                class="w-full">
-              </p-select>
+    {{ task.taskFrom || '-' }}
 
-            }
+  }
 
-          </td>
+</td>
 
           <!-- ===================================================
                DUE DATE
@@ -646,7 +652,7 @@
           <!-- ===================================================
                ACTIONS
                =================================================== -->
-          <td>
+          <td (click)="$event.stopPropagation()">
 
             <div class="flex gap-2">
 

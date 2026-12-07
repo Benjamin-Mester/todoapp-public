@@ -21,27 +21,6 @@ export enum TaskPriority {
 
 
 // ============================================================
-// USER
-// ============================================================
-
-export interface UserInterface {
-  id: number;
-  name: string;
-  email: string;
-}
-
-// ============================================================
-// Colleagues
-// ============================================================
-
-export interface ColleaguesInterface {
-  id: number;
-  name: string;
-  email: string;
-}
-
-
-// ============================================================
 // TASK
 // ============================================================
 
@@ -62,7 +41,7 @@ export interface TaskInterface {
 
   priority: TaskPriority;
 
-  assignedTo?: UserInterface;
+  assignedTo?: string;
 
-  taskFrom?: ColleaguesInterface;
+  taskFrom?: string;
 }
