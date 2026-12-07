@@ -103,3 +103,59 @@ tr.task-completed > td:not(:first-child):not(:last-child) {
   text-decoration: line-through;
   color: #888;
 }
+
+/* ============================================================
+   ROUTE-BASED TASK HIGHLIGHTING - LIGHT MODE
+   ============================================================ */
+
+.task-manager-page.light-mode
+tr.task-highlighted > td {
+
+  background-color: #dbeafe;
+
+}
+
+
+/* ============================================================
+   ROUTE-BASED TASK HIGHLIGHTING - DARK MODE
+   ============================================================ */
+
+.task-manager-page.dark-mode
+tr.task-highlighted > td {
+
+  background-color: #1e3a5f;
+
+}
+
+/* ============================================================
+   CLICKABLE TASK ROWS
+   ============================================================ */
+
+.task-manager-page tr.task-clickable {
+
+  cursor: pointer;
+
+}
+
+/* ============================================================
+   TASK ROW HOVER - LIGHT MODE
+   ============================================================ */
+
+.task-manager-page.light-mode
+tr.task-clickable:not(.task-highlighted):hover > td {
+
+  background-color: #bfdbfe !important;
+
+}
+
+
+/* ============================================================
+   TASK ROW HOVER - DARK MODE
+   ============================================================ */
+
+.task-manager-page.dark-mode
+tr.task-clickable:not(.task-highlighted):hover > td {
+
+  background-color: #475569 !important;
+
+}

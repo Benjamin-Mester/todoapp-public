@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-
+import { MessageService } from 'primeng/api';
 import { App } from './app';
 
 describe('App', () => {
@@ -8,15 +8,18 @@ describe('App', () => {
   let fixture: ComponentFixture<App>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [
-        App
-      ],
-      providers: [
-        provideRouter([])
-      ]
-    })
-    .compileComponents();
+   await TestBed.configureTestingModule({
+
+  imports: [
+    App
+  ],
+
+  providers: [
+    provideRouter([]),
+    MessageService
+  ]
+
+}).compileComponents();
 
     fixture = TestBed.createComponent(App);
     component = fixture.componentInstance;
