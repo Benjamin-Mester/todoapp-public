@@ -1,12 +1,11 @@
-
 # TodoApp
 
-![Version](https://img.shields.io/badge/version-1.2.0-blue)
+![Version](https://img.shields.io/badge/version-1.3.0-blue)
 ![Angular](https://img.shields.io/badge/Angular-20-DD0031)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6)
 ![PrimeNG](https://img.shields.io/badge/PrimeNG-20-green)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-blue)
-![Tests](https://img.shields.io/badge/tests-88-brightgreen)
+![Tests](https://img.shields.io/badge/tests-96-brightgreen)
 
 A modern multilingual task management application built with
 **Angular, TypeScript, and PrimeNG**.
@@ -32,7 +31,7 @@ No installation or user account is required.
 - Add task titles and descriptions
 - Assign tasks to users using free-text input
 - Specify task origin using free-text input
-- Add optional email addresses
+- Add required email addresses with validation
 - Set task priorities and due dates
 - Track task creation dates
 - Manage task status:
@@ -43,6 +42,19 @@ No installation or user account is required.
 - Select and delete multiple tasks with confirmation
 - Validate required fields and email addresses
 - Automatically persist tasks using browser LocalStorage
+
+### Task Creation Dialog
+
+- Centrally positioned "Create new task" button above the task table
+- Modal task creation form instead of a permanently visible input form
+- More space for viewing and managing existing tasks
+- Responsive two-column form, switching to one column on smaller screens
+- Close the dialog automatically after successful task creation
+- Keep the dialog open when validation fails
+- Cancel or close the dialog to discard unsaved input
+- Reset the form before creating another task
+- English and French dialog labels
+- Light and dark mode compatibility
 
 ### Task Detail View
 
@@ -145,7 +157,7 @@ application state, routing, and persistent storage.
 | Component | Responsibility |
 | --- | --- |
 | App | Root component, language initialization and router outlet |
-| TaskManagerComponent | Task overview, creation and management |
+| TaskManagerComponent | Task overview, modal task creation and management |
 | TaskDetail | Dedicated task detail and editing view |
 
 ### Services
@@ -312,19 +324,23 @@ The translation tests verify:
 - Availability of translation keys referenced by the application
 - Availability of dynamic task status and priority translations
 
-### Test Suite – Version 1.2.0
+### Test Suite – Version 1.3.0
 
 | Test suite | Number of tests |
 | --- | ---: |
 | App and routing | 4 |
-| TaskManagerComponent | 1 |
+| TaskManagerComponent | 9 |
 | TaskDetail | 38 |
 | TaskService | 17 |
 | ThemeService | 12 |
 | LanguageService | 7 |
 | UnsavedChangesGuard | 4 |
 | Translation consistency | 5 |
-| **Total** | **88** |
+| **Total** | **96** |
+
+The task creation dialog is covered by eight additional tests for
+initial visibility, opening, required fields, invalid email addresses,
+whitespace-only titles, successful creation, cancellation, and close events.
 
 ### Testing History
 
@@ -332,6 +348,7 @@ The translation tests verify:
 | --- | ---: |
 | v1.1.0 | 4 |
 | v1.2.0 | 88 |
+| v1.3.0 | 96 |
 
 The expanded test suite helps prevent regressions and supports
 the continuous development of the application.
@@ -394,6 +411,22 @@ npx ng deploy --base-href=/todoapp-public/
 The compiled application is published to the gh-pages branch.
 
 ## 📋 Release History
+
+### v1.3.0 – Modal Task Creation and Improved Overview
+
+- Centrally positioned "Create new task" button
+- Dedicated PrimeNG modal task creation dialog
+- More space for existing tasks in the overview
+- Responsive task creation form
+- Automatic dialog closure after successful task creation
+- Form validation without closing the dialog
+- Cancellation and automatic form reset
+- English and French dialog translations
+- Light and dark mode compatibility
+- Eight additional Angular unit tests
+- A total of 96 automated tests (91 Angular unit tests and 5 translation tests)
+- No additional npm dependencies required
+- Continued use of Angular 20
 
 ### v1.2.0 – Task Detail View and Multilingual Support
 

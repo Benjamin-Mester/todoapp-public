@@ -21,7 +21,8 @@
     "SAVE": "Save",
     "CANCEL": "Cancel",
     "REOPEN": "Reopen",
-    "COMPLETE": "Complete"
+    "COMPLETE": "Complete",
+    "CREATE_NEW_TASK": "Create new task"
   },
   "PLACEHOLDER": {
     "TITLE": "Enter Task title",
