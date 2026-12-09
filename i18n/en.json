@@ -1,0 +1,102 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Task Manager"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Current Task-ID from the URL:",
+    "TITLE": "Task title",
+    "DESCRIPTION": "Description",
+    "EMAIL": "E-Mail",
+    "PRIORITY": "Priority",
+    "ASSIGNED_TO": "Assign to",
+    "TASK_FROM": "Task from",
+    "DUE_DATE": "Due date",
+    "STATUS": "Status",
+    "ACTIONS": "Actions",
+    "EMPTY": "No tasks available yet.",
+    "ADD": "Add Task",
+    "DETAILS": "View Task Details",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "REOPEN": "Reopen",
+    "COMPLETE": "Complete"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Enter Task title",
+    "DESCRIPTION": "Enter description",
+    "EMAIL": "Enter email address",
+    "NAME": "Enter name or department",
+    "DATE": "Select date"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Task title is required.",
+    "EMAIL_REQUIRED": "Email address is required.",
+    "EMAIL_INVALID": "Please enter a valid email address."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Invalid Task ID",
+    "INVALID_ID_DETAIL": "The URL does not contain a valid task ID.",
+    "NOT_FOUND": "Task Not Found",
+    "INVALID_ENTRY": "Invalid entry",
+    "CHECK_FIELDS": "Please check the mandatory fields and the email address.",
+    "EMPTY_TITLE": "The Task title must not be empty.",
+    "SUCCESS": "Success",
+    "ADDED": "Task was added.",
+    "SAVED": "Saved",
+    "UPDATED": "Task was updated.",
+    "COMPLETED": "Completed",
+    "REOPENED": "Reopened",
+    "COMPLETED_DETAIL": "Task was completed.",
+    "REOPENED_DETAIL": "Task was reopened.",
+    "DELETED": "Deleted",
+    "DELETED_DETAIL": "Task was deleted.",
+    "NOT_FOUND_DETAIL": "No task with ID {{id}} exists.",
+    "BULK_DELETED": "Number of tasks deleted: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Bulk deletion",
+    "YES": "Yes",
+    "NO": "No",
+    "BULK_DELETE_MESSAGE": "Do you really want to delete the selected tasks ({{count}})?",
+    "DELETE_TASK": "Delete Task",
+    "DELETE_TASK_MESSAGE": "Are you sure you want to delete this task?",
+    "UNSAVED_CHANGES": "Unsaved Changes",
+    "UNSAVED_CHANGES_MESSAGE": "You have unsaved changes. Are you sure you want to leave this page?",
+    "LEAVE": "Leave",
+    "STAY": "Stay"
+  },
+  "PRIORITY": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "STATUS": {
+    "pending": "Pending",
+    "in_progress": "In Progress",
+    "completed": "Completed"
+  },
+  "THEME": {
+    "LIGHT": "Light Mode",
+    "DARK": "Dark Mode"
+  },
+  "DETAIL": {
+    "BACK": "Back to task overview",
+    "HEADING": "Task Details",
+    "EDIT": "Edit Task",
+    "ID": "Task ID",
+    "ASSIGNED_TO": "Assigned to",
+    "CREATION_DATE": "Creation date",
+    "NO_DESCRIPTION": "No description available.",
+    "DELETE": "Delete Task",
+    "REOPEN": "Reopen Task",
+    "COMPLETE": "Complete Task",
+    "SAVE": "Save Changes",
+    "PRIORITY": "{{priority}} Priority"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Page Not Found",
+    "PAGE_NOT_FOUND_DETAIL": "The requested page does not exist. You have been redirected to the task overview."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Gestionnaire de tâches"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Identifiant de la tâche dans l’URL :",
+    "TITLE": "Titre de la tâche",
+    "DESCRIPTION": "Description",
+    "EMAIL": "Adresse e-mail",
+    "PRIORITY": "Priorité",
+    "ASSIGNED_TO": "Attribuer à",
+    "TASK_FROM": "Tâche demandée par",
+    "DUE_DATE": "Date d’échéance",
+    "STATUS": "Statut",
+    "ACTIONS": "Actions",
+    "EMPTY": "Aucune tâche pour le moment.",
+    "ADD": "Ajouter une tâche",
+    "DETAILS": "Voir les détails de la tâche",
+    "EDIT": "Modifier",
+    "DELETE": "Supprimer",
+    "SAVE": "Enregistrer",
+    "CANCEL": "Annuler",
+    "REOPEN": "Rouvrir",
+    "COMPLETE": "Terminer"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Saisir le titre de la tâche",
+    "DESCRIPTION": "Saisir une description",
+    "EMAIL": "Saisir une adresse e-mail",
+    "NAME": "Saisir un nom ou un service",
+    "DATE": "Sélectionner une date"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Le titre de la tâche est obligatoire.",
+    "EMAIL_REQUIRED": "L’adresse e-mail est obligatoire.",
+    "EMAIL_INVALID": "Veuillez saisir une adresse e-mail valide."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Identifiant de tâche invalide",
+    "INVALID_ID_DETAIL": "L’URL ne contient pas d’identifiant de tâche valide.",
+    "NOT_FOUND": "Tâche introuvable",
+    "INVALID_ENTRY": "Saisie invalide",
+    "CHECK_FIELDS": "Veuillez vérifier les champs obligatoires et l’adresse e-mail.",
+    "EMPTY_TITLE": "Le titre de la tâche ne doit pas être vide.",
+    "SUCCESS": "Succès",
+    "ADDED": "La tâche a été ajoutée.",
+    "SAVED": "Enregistré",
+    "UPDATED": "La tâche a été mise à jour.",
+    "COMPLETED": "Terminée",
+    "REOPENED": "Rouverte",
+    "COMPLETED_DETAIL": "La tâche a été terminée.",
+    "REOPENED_DETAIL": "La tâche a été rouverte.",
+    "DELETED": "Suppression",
+    "DELETED_DETAIL": "La tâche a été supprimée.",
+    "NOT_FOUND_DETAIL": "Aucune tâche avec l’identifiant {{id}} n’existe.",
+    "BULK_DELETED": "Nombre de tâches supprimées : {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Suppression multiple",
+    "YES": "Oui",
+    "NO": "Non",
+    "BULK_DELETE_MESSAGE": "Voulez-vous vraiment supprimer les tâches sélectionnées ({{count}}) ?",
+    "DELETE_TASK": "Supprimer la tâche",
+    "DELETE_TASK_MESSAGE": "Voulez-vous vraiment supprimer cette tâche ?",
+    "UNSAVED_CHANGES": "Modifications non enregistrées",
+    "UNSAVED_CHANGES_MESSAGE": "Vous avez des modifications non enregistrées. Voulez-vous vraiment quitter cette page ?",
+    "LEAVE": "Quitter",
+    "STAY": "Rester"
+  },
+  "PRIORITY": {
+    "low": "Faible",
+    "medium": "Moyenne",
+    "high": "Élevée"
+  },
+  "STATUS": {
+    "pending": "En attente",
+    "in_progress": "En cours",
+    "completed": "Terminée"
+  },
+  "THEME": {
+    "LIGHT": "Mode clair",
+    "DARK": "Mode sombre"
+  },
+  "DETAIL": {
+    "BACK": "Retour à la liste des tâches",
+    "HEADING": "Détails de la tâche",
+    "EDIT": "Modifier la tâche",
+    "ID": "Identifiant de la tâche",
+    "ASSIGNED_TO": "Attribuée à",
+    "CREATION_DATE": "Date de création",
+    "NO_DESCRIPTION": "Aucune description disponible.",
+    "DELETE": "Supprimer la tâche",
+    "REOPEN": "Rouvrir la tâche",
+    "COMPLETE": "Terminer la tâche",
+    "SAVE": "Enregistrer les modifications",
+    "PRIORITY": "Priorité : {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Page introuvable",
+    "PAGE_NOT_FOUND_DETAIL": "La page demandée n’existe pas. Vous avez été redirigé vers la liste des tâches."
+  }
+}
