@@ -49,260 +49,296 @@
     <!-- =========================================================
          CREATE TASK FORM
          ========================================================= -->
-    <form
-      [formGroup]="taskForm"
-      (ngSubmit)="addTask()"
-    >
+    <div class="create-task-toolbar">
+      <p-button
+        data-testid="create-task-button"
+        type="button"
+        [label]="'OVERVIEW.CREATE_NEW_TASK' | translate"
+        icon="pi pi-plus"
+        (onClick)="openCreateTaskDialog()">
+      </p-button>
+    </div>
 
-      <div class="grid gap-4 mb-6">
+    <p-dialog
+      [header]="'OVERVIEW.CREATE_NEW_TASK' | translate"
+      [visible]="createTaskDialogVisible"
+      (visibleChange)="onCreateTaskDialogVisibilityChange($event)"
+      [modal]="true"
+      [draggable]="false"
+      [resizable]="false"
+      [dismissableMask]="false"
+      [closeOnEscape]="true"
+      [style]="{ width: '44rem', maxWidth: '95vw' }"
+      [breakpoints]="{ '640px': '95vw' }"
+      appendTo="body">
+
+      <form
+        [formGroup]="taskForm"
+        (ngSubmit)="addTask()"
+      >
+
+        <div class="create-task-form-grid">
 
 
-        <!-- =====================================================
-             TASK TITLE
-             ===================================================== -->
-        <div>
+          <!-- =====================================================
+               TASK TITLE
+               ===================================================== -->
+          <div class="create-task-full-width">
 
-          <label
-            for="taskTitle"
-            class="block mb-2 font-semibold"
-          >
-            {{ 'OVERVIEW.TITLE' | translate }}
-          </label>
+            <label
+              for="taskTitle"
+              class="block mb-2 font-semibold"
+            >
+              {{ 'OVERVIEW.TITLE' | translate }}
+            </label>
 
 
-          <input
-            id="taskTitle"
+            <input
+              id="taskTitle"
+              pInputText
+              formControlName="title"
+              [placeholder]="'PLACEHOLDER.TITLE' | translate"
+              class="w-full"
+            />
+
+
+            @if (
+              taskForm.controls.title.hasError('required') &&
+              taskForm.controls.title.touched
+            ) {
+
+              <small class="text-red-500">
+
+                {{ 'VALIDATION.TITLE_REQUIRED' | translate }}
+
+              </small>
+
+            }
+
+          </div>
+
+
+          <!-- =====================================================
+               DESCRIPTION
+               ===================================================== -->
+          <div class="create-task-full-width">
+
+            <label
+              for="taskDescription"
+              class="block mb-2 font-semibold"
+            >
+              {{ 'OVERVIEW.DESCRIPTION' | translate }}
+            </label>
+
+
+            <textarea
+              id="taskDescription"
+              pTextarea
+              formControlName="description"
+              [placeholder]="'PLACEHOLDER.DESCRIPTION' | translate"
+              rows="3"
+              class="w-full">
+            </textarea>
+
+          </div>
+
+
+          <!-- =====================================================
+               EMAIL
+               ===================================================== -->
+          <div>
+
+            <label
+              for="taskEmail"
+              class="block mb-2 font-semibold"
+            >
+              {{ 'OVERVIEW.EMAIL' | translate }}
+            </label>
+
+
+            <input
+              id="taskEmail"
+              pInputText
+              type="email"
+              formControlName="email"
+              [placeholder]="'PLACEHOLDER.EMAIL' | translate"
+              class="w-full"
+            />
+
+
+            <!-- Pflichtfeld -->
+            @if (
+              taskForm.controls.email.hasError('required') &&
+              taskForm.controls.email.touched
+            ) {
+
+              <small class="block text-red-500 mt-1">
+
+                {{ 'VALIDATION.EMAIL_REQUIRED' | translate }}
+
+              </small>
+
+            }
+
+
+            <!-- Regex-Regel -->
+            @if (
+              taskForm.controls.email.hasError('pattern') &&
+              taskForm.controls.email.touched
+            ) {
+
+              <small class="block text-red-500 mt-1">
+
+                {{ 'VALIDATION.EMAIL_INVALID' | translate }}
+
+              </small>
+
+            }
+
+          </div>
+
+
+          <!-- =====================================================
+               PRIORITY
+               ===================================================== -->
+          <div>
+
+            <label
+              for="taskPriority"
+              class="block mb-2 font-semibold"
+            >
+              {{ 'OVERVIEW.PRIORITY' | translate }}
+            </label>
+
+
+            <p-select
+              inputId="taskPriority"
+              formControlName="priority"
+              [options]="priorityOptions"
+              optionLabel="label"
+              optionValue="value"
+              appendTo="body"
+              class="w-full">
+
+            <ng-template #selectedItem let-option>
+
+              {{ option.label | translate }}
+
+            </ng-template>
+
+            <ng-template #item let-option>
+
+              {{ option.label | translate }}
+
+            </ng-template>
+            </p-select>
+
+          </div>
+
+
+          <!-- =====================================================
+               ASSIGN TO
+               ===================================================== -->
+          <div>
+
+            <label
+              for="taskAssignedTo"
+              class="block mb-2 font-semibold"
+            >
+              {{ 'OVERVIEW.ASSIGNED_TO' | translate }}
+            </label>
+
+
+            <input
+            id="taskAssignedTo"
             pInputText
-            formControlName="title"
-            [placeholder]="'PLACEHOLDER.TITLE' | translate"
+            type="text"
+            formControlName="assignedTo"
+            [placeholder]="'PLACEHOLDER.NAME' | translate"
             class="w-full"
-          />
+            />
+
+          </div>
+
+          <!-- =====================================================
+               Task From
+               ===================================================== -->
+          <div>
+
+            <label
+              for="taskFrom"
+              class="block mb-2 font-semibold"
+            >
+              {{ 'OVERVIEW.TASK_FROM' | translate }}
+            </label>
 
 
-          @if (
-            taskForm.controls.title.hasError('required') &&
-            taskForm.controls.title.touched
-          ) {
-
-            <small class="text-red-500">
-
-              {{ 'VALIDATION.TITLE_REQUIRED' | translate }}
-
-            </small>
-
-          }
-
-        </div>
-
-
-        <!-- =====================================================
-             DESCRIPTION
-             ===================================================== -->
-        <div>
-
-          <label
-            for="taskDescription"
-            class="block mb-2 font-semibold"
-          >
-            {{ 'OVERVIEW.DESCRIPTION' | translate }}
-          </label>
-
-
-          <textarea
-            id="taskDescription"
-            pTextarea
-            formControlName="description"
-            [placeholder]="'PLACEHOLDER.DESCRIPTION' | translate"
-            rows="3"
-            class="w-full">
-          </textarea>
-
-        </div>
-
-
-        <!-- =====================================================
-             EMAIL
-             ===================================================== -->
-        <div>
-
-          <label
-            for="taskEmail"
-            class="block mb-2 font-semibold"
-          >
-            {{ 'OVERVIEW.EMAIL' | translate }}
-          </label>
-
-
-          <input
-            id="taskEmail"
+            <input
+            id="taskFrom"
             pInputText
-            type="email"
-            formControlName="email"
-            [placeholder]="'PLACEHOLDER.EMAIL' | translate"
+            type="text"
+            formControlName="taskFrom"
+            [placeholder]="'PLACEHOLDER.NAME' | translate"
             class="w-full"
-          />
+            />
+
+          </div>
+
+          <!-- =====================================================
+               DUE DATE
+               ===================================================== -->
+          <div>
+
+            <label
+              for="taskDueDate"
+              class="block mb-2 font-semibold"
+            >
+              {{ 'OVERVIEW.DUE_DATE' | translate }}
+            </label>
 
 
-          <!-- Pflichtfeld -->
-          @if (
-            taskForm.controls.email.hasError('required') &&
-            taskForm.controls.email.touched
-          ) {
+            <p-datepicker
+              inputId="taskDueDate"
+              formControlName="dueDate"
+              dateFormat="dd.mm.yy"
+              [showIcon]="true"
+              [showClear]="true"
+              [placeholder]="'PLACEHOLDER.DATE' | translate"
+              appendTo="body"
+              class="w-full">
+            </p-datepicker>
 
-            <small class="block text-red-500 mt-1">
-
-              {{ 'VALIDATION.EMAIL_REQUIRED' | translate }}
-
-            </small>
-
-          }
+          </div>
 
 
-          <!-- Regex-Regel -->
-          @if (
-            taskForm.controls.email.hasError('pattern') &&
-            taskForm.controls.email.touched
-          ) {
+          <!-- =====================================================
+               ADD TASK
+               ===================================================== -->
+          <div class="create-task-actions">
 
-            <small class="block text-red-500 mt-1">
+            <p-button
+              type="button"
+              [label]="'OVERVIEW.CANCEL' | translate"
+              icon="pi pi-times"
+              severity="secondary"
+              [outlined]="true"
+              (onClick)="closeCreateTaskDialog()">
+            </p-button>
 
-              {{ 'VALIDATION.EMAIL_INVALID' | translate }}
+            <p-button
+              type="submit"
+              [label]="'OVERVIEW.ADD' | translate"
+              icon="pi pi-plus">
+            </p-button>
 
-            </small>
+          </div>
 
-          }
 
         </div>
 
+      </form>
 
-        <!-- =====================================================
-             PRIORITY
-             ===================================================== -->
-        <div>
-
-          <label
-            for="taskPriority"
-            class="block mb-2 font-semibold"
-          >
-            {{ 'OVERVIEW.PRIORITY' | translate }}
-          </label>
-
-
-          <p-select
-            inputId="taskPriority"
-            formControlName="priority"
-            [options]="priorityOptions"
-            optionLabel="label"
-            optionValue="value"
-            appendTo="body"
-            class="w-full">
-
-          <ng-template #selectedItem let-option>
-
-            {{ option.label | translate }}
-
-          </ng-template>
-
-          <ng-template #item let-option>
-
-            {{ option.label | translate }}
-
-          </ng-template>
-          </p-select>
-
-        </div>
-
-
-        <!-- =====================================================
-             ASSIGN TO
-             ===================================================== -->
-        <div>
-
-          <label
-            for="taskAssignedTo"
-            class="block mb-2 font-semibold"
-          >
-            {{ 'OVERVIEW.ASSIGNED_TO' | translate }}
-          </label>
-
-
-          <input
-          pInputText
-          type="text"
-          formControlName="assignedTo"
-          [placeholder]="'PLACEHOLDER.NAME' | translate"
-          class="w-full"
-          />
-
-        </div>
-
-        <!-- =====================================================
-             Task From
-             ===================================================== -->
-        <div>
-
-          <label
-            for="taskFrom"
-            class="block mb-2 font-semibold"
-          >
-            {{ 'OVERVIEW.TASK_FROM' | translate }}
-          </label>
-
-
-          <input
-          pInputText
-          type="text"
-          formControlName="taskFrom"
-          [placeholder]="'PLACEHOLDER.NAME' | translate"
-          class="w-full"
-          />
-
-        </div>
-
-        <!-- =====================================================
-             DUE DATE
-             ===================================================== -->
-        <div>
-
-          <label
-            for="taskDueDate"
-            class="block mb-2 font-semibold"
-          >
-            {{ 'OVERVIEW.DUE_DATE' | translate }}
-          </label>
-
-
-          <p-datepicker
-            inputId="taskDueDate"
-            formControlName="dueDate"
-            dateFormat="dd.mm.yy"
-            [showIcon]="true"
-            [showClear]="true"
-            [placeholder]="'PLACEHOLDER.DATE' | translate"
-            appendTo="body"
-            class="w-full">
-          </p-datepicker>
-
-        </div>
-
-
-        <!-- =====================================================
-             ADD TASK
-             ===================================================== -->
-        <div>
-
-          <p-button
-            type="submit"
-            [label]="'OVERVIEW.ADD' | translate"
-            icon="pi pi-plus">
-          </p-button>
-
-        </div>
-
-
-      </div>
-
-    </form>
+    </p-dialog>
 
 
     <!-- =========================================================

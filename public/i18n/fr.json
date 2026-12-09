@@ -21,7 +21,8 @@
     "SAVE": "Enregistrer",
     "CANCEL": "Annuler",
     "REOPEN": "Rouvrir",
-    "COMPLETE": "Terminer"
+    "COMPLETE": "Terminer",
+    "CREATE_NEW_TASK": "Créer une nouvelle tâche"
   },
   "PLACEHOLDER": {
     "TITLE": "Saisir le titre de la tâche",

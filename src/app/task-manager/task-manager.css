@@ -165,3 +165,42 @@ tr.task-clickable:not(.task-highlighted):hover > td {
 tr.task-clickable:not(.task-highlighted):hover > td {
   background-color: #475569 !important;
 }
+
+/* ============================================================
+   CREATE TASK DIALOG
+   ============================================================ */
+
+.create-task-toolbar {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.create-task-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.create-task-form-grid > div {
+  min-width: 0;
+}
+
+.create-task-full-width,
+.create-task-actions {
+  grid-column: 1 / -1;
+}
+
+.create-task-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .create-task-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

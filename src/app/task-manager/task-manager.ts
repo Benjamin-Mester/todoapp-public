@@ -31,6 +31,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { CheckboxModule } from 'primeng/checkbox';
 import { CardModule } from 'primeng/card';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { DialogModule } from 'primeng/dialog';
 
 import {
   MessageService,
@@ -71,6 +72,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
     CheckboxModule,
     CardModule,
     ConfirmDialogModule,
+    DialogModule,
     TranslatePipe
   ],
 
@@ -202,7 +204,9 @@ toggleLanguage(): void {
   // CREATE FORM
   // ============================================================
 
-    taskForm = new FormGroup({
+  createTaskDialogVisible = false;
+
+  taskForm = new FormGroup({
 
     title: new FormControl('', {
       nonNullable: true,
@@ -538,6 +542,28 @@ openTaskDetails(id: number): void {
 
 
   // ============================================================
+  // CREATE TASK DIALOG
+  // ============================================================
+
+  openCreateTaskDialog(): void {
+    this.resetTaskForm();
+    this.createTaskDialogVisible = true;
+  }
+
+  closeCreateTaskDialog(): void {
+    this.createTaskDialogVisible = false;
+    this.resetTaskForm();
+  }
+
+  onCreateTaskDialogVisibilityChange(visible: boolean): void {
+    if (visible) {
+      this.createTaskDialogVisible = true;
+    } else {
+      this.closeCreateTaskDialog();
+    }
+  }
+
+  // ============================================================
   // ADD TASK
   // ============================================================
 
@@ -637,7 +663,7 @@ openTaskDetails(id: number): void {
       detail: this.translateService.instant('MESSAGES.ADDED')
     });
 
-    this.resetTaskForm();
+    this.closeCreateTaskDialog();
 
   }
 
