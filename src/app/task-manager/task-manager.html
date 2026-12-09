@@ -7,16 +7,24 @@
   [class.light-mode]="theme() === 'light'"
 >
 
-  <p-card header="Task Manager">
+  <p-card [header]="'APP.TASK_MANAGER' | translate">
 
 <div class="mb-4">
 
   <p-button
-    [label]="themeLabel()"
+    [label]="themeLabel() | translate"
     [icon]="themeIcon()"
     severity="secondary"
     (onClick)="toggleTheme()">
   </p-button>
+
+<p-button
+  [label]="languageLabel()"
+  icon="pi pi-globe"
+  severity="secondary"
+  [outlined]="true"
+  (onClick)="toggleLanguage()">
+</p-button>
 
 </div>
 
@@ -27,7 +35,7 @@
 
       <div class="mb-4">
 
-        Current Task-ID from the URL:
+        {{ 'OVERVIEW.CURRENT_TASK_ID' | translate }}
 
         <strong>
           {{ selectedTaskId }}
@@ -58,7 +66,7 @@
             for="taskTitle"
             class="block mb-2 font-semibold"
           >
-            Task title
+            {{ 'OVERVIEW.TITLE' | translate }}
           </label>
 
 
@@ -66,7 +74,7 @@
             id="taskTitle"
             pInputText
             formControlName="title"
-            placeholder="Enter Task title"
+            [placeholder]="'PLACEHOLDER.TITLE' | translate"
             class="w-full"
           />
 
@@ -78,7 +86,7 @@
 
             <small class="text-red-500">
 
-              Task title ist erforderlich.
+              {{ 'VALIDATION.TITLE_REQUIRED' | translate }}
 
             </small>
 
@@ -96,7 +104,7 @@
             for="taskDescription"
             class="block mb-2 font-semibold"
           >
-            Description
+            {{ 'OVERVIEW.DESCRIPTION' | translate }}
           </label>
 
 
@@ -104,7 +112,7 @@
             id="taskDescription"
             pTextarea
             formControlName="description"
-            placeholder="Enter description"
+            [placeholder]="'PLACEHOLDER.DESCRIPTION' | translate"
             rows="3"
             class="w-full">
           </textarea>
@@ -121,7 +129,7 @@
             for="taskEmail"
             class="block mb-2 font-semibold"
           >
-            E-Mail
+            {{ 'OVERVIEW.EMAIL' | translate }}
           </label>
 
 
@@ -130,7 +138,7 @@
             pInputText
             type="email"
             formControlName="email"
-            placeholder="Enter email address"
+            [placeholder]="'PLACEHOLDER.EMAIL' | translate"
             class="w-full"
           />
 
@@ -143,7 +151,7 @@
 
             <small class="block text-red-500 mt-1">
 
-              Email address is neccessary.
+              {{ 'VALIDATION.EMAIL_REQUIRED' | translate }}
 
             </small>
 
@@ -158,7 +166,7 @@
 
             <small class="block text-red-500 mt-1">
 
-              Please enter a valid email address.
+              {{ 'VALIDATION.EMAIL_INVALID' | translate }}
 
             </small>
 
@@ -176,7 +184,7 @@
             for="taskPriority"
             class="block mb-2 font-semibold"
           >
-            Priority
+            {{ 'OVERVIEW.PRIORITY' | translate }}
           </label>
 
 
@@ -188,6 +196,18 @@
             optionValue="value"
             appendTo="body"
             class="w-full">
+
+          <ng-template #selectedItem let-option>
+
+            {{ option.label | translate }}
+
+          </ng-template>
+
+          <ng-template #item let-option>
+
+            {{ option.label | translate }}
+
+          </ng-template>
           </p-select>
 
         </div>
@@ -202,7 +222,7 @@
             for="taskAssignedTo"
             class="block mb-2 font-semibold"
           >
-            Assign to
+            {{ 'OVERVIEW.ASSIGNED_TO' | translate }}
           </label>
 
 
@@ -210,7 +230,7 @@
           pInputText
           type="text"
           formControlName="assignedTo"
-          placeholder="Enter name or department"
+          [placeholder]="'PLACEHOLDER.NAME' | translate"
           class="w-full"
           />
 
@@ -225,7 +245,7 @@
             for="taskFrom"
             class="block mb-2 font-semibold"
           >
-            Task from
+            {{ 'OVERVIEW.TASK_FROM' | translate }}
           </label>
 
 
@@ -233,7 +253,7 @@
           pInputText
           type="text"
           formControlName="taskFrom"
-          placeholder="Enter name or department"
+          [placeholder]="'PLACEHOLDER.NAME' | translate"
           class="w-full"
           />
 
@@ -248,7 +268,7 @@
             for="taskDueDate"
             class="block mb-2 font-semibold"
           >
-            Due date
+            {{ 'OVERVIEW.DUE_DATE' | translate }}
           </label>
 
 
@@ -258,7 +278,7 @@
             dateFormat="dd.mm.yy"
             [showIcon]="true"
             [showClear]="true"
-            placeholder="Select date"
+            [placeholder]="'PLACEHOLDER.DATE' | translate"
             appendTo="body"
             class="w-full">
           </p-datepicker>
@@ -273,7 +293,7 @@
 
           <p-button
             type="submit"
-            label="Add Task"
+            [label]="'OVERVIEW.ADD' | translate"
             icon="pi pi-plus">
           </p-button>
 
@@ -306,39 +326,39 @@
           <th></th>
 
           <th>
-            Task title
+            {{ 'OVERVIEW.TITLE' | translate }}
           </th>
 
           <th>
-            Description
+            {{ 'OVERVIEW.DESCRIPTION' | translate }}
           </th>
 
           <th>
-            E-Mail
+            {{ 'OVERVIEW.EMAIL' | translate }}
           </th>
 
           <th>
-            Priority
+            {{ 'OVERVIEW.PRIORITY' | translate }}
           </th>
 
           <th>
-            Assign to
-          </th>
-          
-          <th>
-            Task from
+            {{ 'OVERVIEW.ASSIGNED_TO' | translate }}
           </th>
 
           <th>
-            Due date
+            {{ 'OVERVIEW.TASK_FROM' | translate }}
           </th>
 
           <th>
-            Status
+            {{ 'OVERVIEW.DUE_DATE' | translate }}
           </th>
 
           <th>
-            Actions
+            {{ 'OVERVIEW.STATUS' | translate }}
+          </th>
+
+          <th>
+            {{ 'OVERVIEW.ACTIONS' | translate }}
           </th>
 
         </tr>
@@ -353,14 +373,6 @@
         pTemplate="body"
         let-task
       >
-
-<!-- cross everything out when completed -->
-        <tr
-  [class.task-completed]="
-    task.status === TaskStatus.Completed &&
-    editingTaskId !== task.id
-  "
->
 
 <tr
   (click)="openTask(task.id)"
@@ -428,7 +440,7 @@
 
                   <small class="block text-red-500 mt-1">
 
-                    Task title is neccessary.
+                    {{ 'VALIDATION.TITLE_REQUIRED' | translate }}
 
                   </small>
 
@@ -492,7 +504,7 @@
 
                   <small class="block text-red-500 mt-1">
 
-                    Email address is neccessary.
+                    {{ 'VALIDATION.EMAIL_REQUIRED' | translate }}
 
                   </small>
 
@@ -506,7 +518,7 @@
 
                   <small class="block text-red-500 mt-1">
 
-                    Please enter a valid email address.
+                    {{ 'VALIDATION.EMAIL_INVALID' | translate }}
 
                   </small>
 
@@ -526,7 +538,7 @@
 
             @if (editingTaskId !== task.id) {
 
-              {{ task.priority }}
+              {{ ('PRIORITY.' + task.priority) | translate }}
 
             } @else {
 
@@ -537,6 +549,18 @@
                 optionValue="value"
                 appendTo="body"
                 class="w-full">
+
+              <ng-template #selectedItem let-option>
+
+                {{ option.label | translate }}
+
+              </ng-template>
+
+              <ng-template #item let-option>
+
+                {{ option.label | translate }}
+
+              </ng-template>
               </p-select>
 
             }
@@ -559,7 +583,7 @@
               pInputText
               type="text"
               [formControl]="editForm.controls.assignedTo"
-              placeholder="Enter name or department"
+              [placeholder]="'PLACEHOLDER.NAME' | translate"
               class="w-full"
               />
 
@@ -578,7 +602,7 @@
       pInputText
       type="text"
       [formControl]="editForm.controls.taskFrom"
-      placeholder="Enter name or department"
+      [placeholder]="'PLACEHOLDER.NAME' | translate"
       class="w-full"
     />
 
@@ -614,7 +638,7 @@
                 dateFormat="dd.mm.yy"
                 [showIcon]="true"
                 [showClear]="true"
-                placeholder="Select date"
+                [placeholder]="'PLACEHOLDER.DATE' | translate"
                 appendTo="body"
                 class="w-full">
               </p-datepicker>
@@ -631,7 +655,7 @@
 
             @if (editingTaskId !== task.id) {
 
-              {{ task.status }}
+              {{ ('STATUS.' + task.status) | translate }}
 
             } @else {
 
@@ -642,6 +666,18 @@
                 optionValue="value"
                 appendTo="body"
                 class="w-full">
+
+              <ng-template #selectedItem let-option>
+
+                {{ option.label | translate }}
+
+              </ng-template>
+
+              <ng-template #item let-option>
+
+                {{ option.label | translate }}
+
+              </ng-template>
               </p-select>
 
             }
@@ -659,9 +695,19 @@
 
               @if (editingTaskId !== task.id) {
 
+                <p-button
+                  icon="pi pi-eye"
+                  severity="info"
+                  [outlined]="true"
+                  [disabled]="editingTaskId !== null"
+                  [title]="'OVERVIEW.DETAILS' | translate"
+                  [ariaLabel]="'OVERVIEW.DETAILS' | translate"
+                  (onClick)="openTaskDetails(task.id)">
+                </p-button>
+
 
                 <p-button
-                  label="Edit"
+                  [label]="'OVERVIEW.EDIT' | translate"
                   icon="pi pi-pencil"
                   severity="secondary"
                   size="small"
@@ -672,9 +718,9 @@
                 <p-button
 
                   [label]="
-                    task.status === TaskStatus.Completed
-                      ? 'Reopen'
-                      : 'Completed'
+                    (task.status === TaskStatus.Completed
+                      ? 'OVERVIEW.REOPEN'
+                      : 'OVERVIEW.COMPLETE') | translate
                   "
 
                   [icon]="
@@ -697,7 +743,7 @@
 
 
                 <p-button
-                  label="Delete"
+                  [label]="'OVERVIEW.DELETE' | translate"
                   icon="pi pi-trash"
                   severity="danger"
                   size="small"
@@ -709,7 +755,7 @@
 
 
                 <p-button
-                  label="Save"
+                  [label]="'OVERVIEW.SAVE' | translate"
                   icon="pi pi-check"
                   severity="success"
                   size="small"
@@ -718,7 +764,7 @@
 
 
                 <p-button
-                  label="Cancel"
+                  [label]="'OVERVIEW.CANCEL' | translate"
                   icon="pi pi-times"
                   severity="secondary"
                   size="small"
@@ -744,9 +790,9 @@
 
         <tr>
 
-          <td colspan="9">
+          <td colspan="10">
 
-            No tasks available yet.
+            {{ 'OVERVIEW.EMPTY' | translate }}
 
           </td>
 

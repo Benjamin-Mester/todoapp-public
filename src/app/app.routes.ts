@@ -1,13 +1,14 @@
 import { inject } from '@angular/core';
-
-import { MessageService } from 'primeng/api';
-
 import { Routes } from '@angular/router';
 
-import {
-  TaskManagerComponent
-} from './task-manager/task-manager';
+import { MessageService } from 'primeng/api';
+import { TranslateService } from '@ngx-translate/core';
+import { catchError, map, of } from 'rxjs';
 
+import { TaskManagerComponent } from './task-manager/task-manager';
+import { TaskDetail } from './task-detail/task-detail';
+import { unsavedChangesGuard } from './guards/unsaved-changes-guard';
+import { LanguageService } from './services/language';
 
 export const routes: Routes = [
 
@@ -17,6 +18,14 @@ export const routes: Routes = [
     component: TaskManagerComponent
   },
 
+  // Dedicated task detail view.
+  {
+    path: 'tasks/:id',
+    component: TaskDetail,
+    canDeactivate: [unsavedChangesGuard],
+    runGuardsAndResolvers: 'pathParamsChange'
+  },
+
   // Task selection by ID.
   {
     path: ':id',
@@ -24,33 +33,52 @@ export const routes: Routes = [
   },
 
   // Fallback for unknown routes.
-{
-  path: '**',
+  {
+    path: '**',
 
-  redirectTo: () => {
+    redirectTo: () => {
 
-    const messageService =
-      inject(MessageService);
+      const messageService = inject(MessageService);
 
+      // Ensure the saved language is initialized.
+      inject(LanguageService);
 
-    // Display a warning for unknown routes.
-    messageService.add({
+      const translateService = inject(TranslateService);
 
-      severity: 'warn',
+      const summaryKey = 'ROUTING.PAGE_NOT_FOUND';
+      const detailKey = 'ROUTING.PAGE_NOT_FOUND_DETAIL';
 
-      summary: 'Page Not Found',
+      // Wait until translations are available before redirecting.
+      return translateService.get([summaryKey, detailKey]).pipe(
 
-      detail:
-        'The requested page does not exist. You have been redirected to the task overview.'
+        map(translations => {
+          const values = translations as Record<string, string>;
 
-    });
+          messageService.add({
+            severity: 'warn',
+            summary: values[summaryKey],
+            detail: values[detailKey]
+          });
 
+          return '';
+        }),
 
-    // Redirect to the task overview.
-    return '';
+        // Keep the redirect working even if loading translations fails.
+        catchError(() => {
+          messageService.add({
+            severity: 'warn',
+            summary: 'Page Not Found',
+            detail:
+              'The requested page does not exist. You have been redirected to the task overview.'
+          });
+
+          return of('');
+        })
+
+      );
+
+    }
 
   }
-
-}
 
 ];

@@ -1,0 +1,438 @@
+<p-confirmDialog></p-confirmDialog>
+
+<p-confirmDialog
+  key="unsavedChanges"
+  [closable]="false"
+  [closeOnEscape]="false"
+  [dismissableMask]="false">
+</p-confirmDialog>
+
+<div
+  class="task-detail-page"
+  [class.dark-mode]="isDarkMode()">
+
+  @if (task) {
+
+    <div class="task-detail-container">
+
+      <!-- TOOLBAR -->
+
+      <div class="task-detail-toolbar">
+
+        <p-button
+          [label]="'DETAIL.BACK' | translate"
+          icon="pi pi-arrow-left"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="goBack()">
+        </p-button>
+
+        <div class="task-detail-toolbar-actions">
+        <p-button
+          [label]="themeLabel() | translate"
+          [icon]="themeIcon()"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="toggleTheme()">
+        </p-button>
+
+        <p-button
+          [label]="languageLabel()"
+          icon="pi pi-globe"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="toggleLanguage()">
+        </p-button>
+        </div>
+
+      </div>
+
+
+      <p-card styleClass="task-detail-card">
+
+        @if (!isEditing) {
+
+          <!-- VIEW MODE -->
+
+          <div class="task-detail-header">
+
+            <div class="task-detail-heading">
+
+              <span class="detail-label">
+                {{ 'DETAIL.HEADING' | translate }}
+              </span>
+
+              <p-button
+                [label]="'DETAIL.EDIT' | translate"
+                icon="pi pi-pencil"
+                severity="info"
+                [outlined]="true"
+                (onClick)="startEdit()">
+              </p-button>
+
+            </div>
+
+            <h1>{{ task.name }}</h1>
+
+            <span class="task-id">
+              {{ 'DETAIL.ID' | translate }}: {{ task.id }}
+            </span>
+
+            <div class="task-tags">
+
+              <p-tag
+                [value]="('STATUS.' + task.status) | translate"
+                [severity]="getStatusSeverity(task.status)">
+              </p-tag>
+
+              <p-tag
+                [value]="'DETAIL.PRIORITY' | translate: { priority: (('PRIORITY.' + task.priority) | translate) }"
+                [severity]="getPrioritySeverity(task.priority)">
+              </p-tag>
+
+            </div>
+
+          </div>
+
+
+          <div class="task-detail-grid">
+
+            <div class="detail-item">
+              <span class="detail-label">
+                <i class="pi pi-user"></i>
+                {{ 'DETAIL.ASSIGNED_TO' | translate }}
+              </span>
+
+              <span class="detail-value">
+                {{ task.assignedTo || '-' }}
+              </span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">
+                <i class="pi pi-users"></i>
+                {{ 'OVERVIEW.TASK_FROM' | translate }}
+              </span>
+
+              <span class="detail-value">
+                {{ task.taskFrom || '-' }}
+              </span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">
+                <i class="pi pi-calendar"></i>
+                {{ 'DETAIL.CREATION_DATE' | translate }}
+              </span>
+
+              <span class="detail-value">
+                {{ task.creationDate | date:'dd.MM.yyyy' }}
+              </span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">
+                <i class="pi pi-calendar-clock"></i>
+                {{ 'OVERVIEW.DUE_DATE' | translate }}
+              </span>
+
+              <span class="detail-value">
+                {{ (task.dueDate | date:'dd.MM.yyyy') || '-' }}
+              </span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">
+                <i class="pi pi-envelope"></i>
+                {{ 'OVERVIEW.EMAIL' | translate }}
+              </span>
+
+              <span class="detail-value">
+                {{ task.email || '-' }}
+              </span>
+            </div>
+
+          </div>
+
+
+          <div class="description-section">
+
+            <h2>{{ 'OVERVIEW.DESCRIPTION' | translate }}</h2>
+
+            <div class="description-content">
+              {{ task.description || ('DETAIL.NO_DESCRIPTION' | translate) }}
+            </div>
+
+          </div>
+
+
+<!-- TASK ACTIONS -->
+
+<div class="task-detail-actions">
+
+  <p-button
+    [label]="'DETAIL.DELETE' | translate"
+    icon="pi pi-trash"
+    severity="danger"
+    [outlined]="true"
+    (onClick)="deleteTask()">
+  </p-button>
+
+  <p-button
+  [label]="(isCompleted ? 'DETAIL.REOPEN' : 'DETAIL.COMPLETE') | translate"
+  [icon]="isCompleted ? 'pi pi-replay' : 'pi pi-check'"
+  [severity]="isCompleted ? 'secondary' : 'success'"
+  [outlined]="true"
+  (onClick)="toggleTask()">
+</p-button>
+
+</div>
+
+
+  <!-- EDIT MODE -->
+
+        } @else {
+
+          <!-- EDIT MODE -->
+
+          <form
+            [formGroup]="editForm"
+            (ngSubmit)="saveEdit()"
+            class="task-edit-form">
+
+            <div class="task-detail-header">
+
+              <h1>{{ 'DETAIL.EDIT' | translate }}</h1>
+
+              <span class="task-id">
+                {{ 'DETAIL.ID' | translate }}: {{ task.id }}
+              </span>
+
+            </div>
+
+
+            <div class="edit-field">
+
+              <label for="editTitle">
+                {{ 'OVERVIEW.TITLE' | translate }} *
+              </label>
+
+              <input
+                pInputText
+                id="editTitle"
+                formControlName="title"
+                [placeholder]="'PLACEHOLDER.TITLE' | translate"
+                [invalid]="
+                  editForm.controls.title.invalid &&
+                  editForm.controls.title.touched
+                "
+                class="w-full">
+
+              @if (
+                editForm.controls.title.invalid &&
+                editForm.controls.title.touched
+              ) {
+
+                <small class="validation-error">
+                  {{ 'VALIDATION.TITLE_REQUIRED' | translate }}
+                </small>
+
+              }
+
+            </div>
+
+
+            <div class="task-edit-grid">
+
+              <div class="edit-field">
+
+                <label for="editAssignedTo">
+                  {{ 'DETAIL.ASSIGNED_TO' | translate }}
+                </label>
+
+                <input
+                  pInputText
+                  id="editAssignedTo"
+                  formControlName="assignedTo"
+                  class="w-full">
+
+              </div>
+
+
+              <div class="edit-field">
+
+                <label for="editTaskFrom">
+                  {{ 'OVERVIEW.TASK_FROM' | translate }}
+                </label>
+
+                <input
+                  pInputText
+                  id="editTaskFrom"
+                  formControlName="taskFrom"
+                  class="w-full">
+
+              </div>
+
+
+              <div class="edit-field">
+
+                <label for="editEmail">
+                  {{ 'OVERVIEW.EMAIL' | translate }} *
+                </label>
+
+                <input
+                  pInputText
+                  id="editEmail"
+                  type="email"
+                  formControlName="email"
+                  [invalid]="
+                    editForm.controls.email.invalid &&
+                    editForm.controls.email.touched
+                  "
+                  class="w-full">
+
+                @if (
+                  editForm.controls.email.invalid &&
+                  editForm.controls.email.touched
+                ) {
+
+                  <small class="validation-error">
+                    {{ 'VALIDATION.EMAIL_INVALID' | translate }}
+                  </small>
+
+                }
+
+              </div>
+
+
+              <div class="edit-field">
+
+                <label for="editDueDate">
+                  {{ 'OVERVIEW.DUE_DATE' | translate }}
+                </label>
+
+                <p-datepicker
+                  inputId="editDueDate"
+                  formControlName="dueDate"
+                  dateFormat="dd.mm.yy"
+                  [showIcon]="true"
+                  [showClear]="true"
+                  [fluid]="true">
+                </p-datepicker>
+
+              </div>
+
+
+              <div class="edit-field">
+
+                <label for="editPriority">
+                  {{ 'OVERVIEW.PRIORITY' | translate }}
+                </label>
+
+                <p-select
+                  inputId="editPriority"
+                  formControlName="priority"
+                  [options]="priorityOptions"
+                  optionLabel="label"
+                  optionValue="value"
+                  [fluid]="true">
+                  <ng-template #selectedItem let-option>
+                    {{ option.label | translate }}
+                  </ng-template>
+                  <ng-template #item let-option>
+                    {{ option.label | translate }}
+                  </ng-template>
+                </p-select>
+
+              </div>
+
+
+              <div class="edit-field">
+
+                <label for="editStatus">
+                  {{ 'OVERVIEW.STATUS' | translate }}
+                </label>
+
+                <p-select
+                  inputId="editStatus"
+                  formControlName="status"
+                  [options]="statusOptions"
+                  optionLabel="label"
+                  optionValue="value"
+                  [fluid]="true">
+                  <ng-template #selectedItem let-option>
+                    {{ option.label | translate }}
+                  </ng-template>
+                  <ng-template #item let-option>
+                    {{ option.label | translate }}
+                  </ng-template>
+                </p-select>
+
+              </div>
+
+
+              <div class="edit-field">
+
+                <span class="detail-label">
+                  {{ 'DETAIL.CREATION_DATE' | translate }}
+                </span>
+
+                <span class="detail-value">
+                  {{ task.creationDate | date:'dd.MM.yyyy' }}
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="edit-field">
+
+              <label for="editDescription">
+                {{ 'OVERVIEW.DESCRIPTION' | translate }}
+              </label>
+
+              <textarea
+                pTextarea
+                id="editDescription"
+                formControlName="description"
+                rows="5"
+                class="w-full">
+              </textarea>
+
+            </div>
+
+
+            <!-- EDIT ACTIONS -->
+
+            <div class="task-edit-actions">
+
+              <p-button
+                type="button"
+                [label]="'OVERVIEW.CANCEL' | translate"
+                icon="pi pi-times"
+                severity="secondary"
+                [outlined]="true"
+                (onClick)="cancelEdit()">
+              </p-button>
+
+              <p-button
+                type="submit"
+                [label]="'DETAIL.SAVE' | translate"
+                icon="pi pi-check"
+                severity="success">
+              </p-button>
+
+            </div>
+
+          </form>
+
+        }
+
+      </p-card>
+
+    </div>
+
+  }
+
+</div>

@@ -1,8 +1,13 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  inject
+} from '@angular/core';
 
 import { RouterOutlet } from '@angular/router';
 
 import { ToastModule } from 'primeng/toast';
+
+import { LanguageService } from './services/language';
 
 
 @Component({
@@ -22,4 +27,13 @@ import { ToastModule } from 'primeng/toast';
 
 })
 
-export class App {}
+export class App {
+
+  // ============================================================
+  // LANGUAGE INITIALIZATION
+  // ============================================================
+
+  readonly languageService =
+    inject(LanguageService);
+
+}

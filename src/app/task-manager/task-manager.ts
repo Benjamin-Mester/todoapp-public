@@ -1,9 +1,8 @@
 import {
   Component,
   OnInit,
-  signal,
   computed,
-  effect
+  inject
 } from '@angular/core';
 
 import {
@@ -48,6 +47,11 @@ import {
   TaskService
 } from '../services/task';
 
+import { ThemeService } from '../services/theme';
+
+import { LanguageService } from '../services/language';
+
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-task-manager',
@@ -66,7 +70,8 @@ import {
     InputTextModule,
     CheckboxModule,
     CardModule,
-    ConfirmDialogModule
+    ConfirmDialogModule,
+    TranslatePipe
   ],
 
   templateUrl: './task-manager.html',
@@ -80,13 +85,37 @@ export class TaskManagerComponent implements OnInit {
   // THEME SIGNAL
   // ============================================================
 
-  theme = signal<'light' | 'dark'>(
-    localStorage.getItem('theme') === 'dark'
-      ? 'dark'
-      : 'light'
-        // ? : – the so-called ternary operator, a shorthand form of an if/else statement.
-  );
+  // ============================================================
+// THEME SERVICE
+// ============================================================
 
+private readonly themeService = inject(ThemeService);
+
+readonly theme = this.themeService.theme;
+
+// ============================================================
+// LANGUAGE SERVICE
+// ============================================================
+
+private readonly translateService = inject(TranslateService);
+
+readonly languageService =
+  inject(LanguageService);
+
+readonly language =
+  this.languageService.language;
+
+readonly languageLabel = computed(() =>
+  this.language() === 'en'
+    ? 'Français'
+    : 'English'
+);
+
+toggleLanguage(): void {
+
+  this.languageService.toggleLanguage();
+
+}
 
   // ============================================================
   // COMPUTED THEME VALUES
@@ -103,8 +132,8 @@ export class TaskManagerComponent implements OnInit {
 
   themeLabel = computed(() =>
     this.theme() === 'dark'
-      ? 'Light Mode'
-      : 'Dark Mode'
+      ? 'THEME.LIGHT'
+      : 'THEME.DARK'
         // ? : – the so-called ternary operator, a shorthand form of an if/else statement.
   );
 
@@ -128,15 +157,15 @@ export class TaskManagerComponent implements OnInit {
 
   priorityOptions = [
     {
-      label: 'Low',
+      label: 'PRIORITY.low',
       value: TaskPriority.Low
     },
     {
-      label: 'Medium',
+      label: 'PRIORITY.medium',
       value: TaskPriority.Medium
     },
     {
-      label: 'High',
+      label: 'PRIORITY.high',
       value: TaskPriority.High
     }
   ];
@@ -147,15 +176,15 @@ export class TaskManagerComponent implements OnInit {
 
   statusOptions = [
     {
-      label: 'Pending',
+      label: 'STATUS.pending',
       value: TaskStatus.Pending
     },
     {
-      label: 'In Progress',
+      label: 'STATUS.in_progress',
       value: TaskStatus.InProgress
     },
     {
-      label: 'Completed',
+      label: 'STATUS.completed',
       value: TaskStatus.Completed
     }
   ];
@@ -297,19 +326,7 @@ export class TaskManagerComponent implements OnInit {
   private route: ActivatedRoute,
   private taskService: TaskService,
   private router: Router
-) {
-
-  effect(() => {
-
-    localStorage.setItem(
-      'theme',
-      this.theme()
-    );
-
-  });
-
-}
-
+  ) {}
 
   // ============================================================
   // TOGGLE THEME
@@ -317,13 +334,9 @@ export class TaskManagerComponent implements OnInit {
 
   toggleTheme(): void {
 
-    this.theme.update(current =>
-      current === 'light'
-        ? 'dark'
-        : 'light'
-         // ? : – the so-called ternary operator, a shorthand form of an if/else statement.
-    );
-  }
+  this.themeService.toggleTheme();
+
+}
 
 // ============================================================
 // INITIALIZATION
@@ -377,10 +390,10 @@ ngOnInit(): void {
 
         severity: 'warn',
 
-        summary: 'Invalid Task ID',
+        summary: this.translateService.instant('MESSAGES.INVALID_ID'),
 
         detail:
-          'The URL does not contain a valid task ID.'
+          this.translateService.instant('MESSAGES.INVALID_ID_DETAIL')
 
       });
 
@@ -414,10 +427,10 @@ ngOnInit(): void {
 
           severity: 'warn',
 
-          summary: 'Task Not Found',
+          summary: this.translateService.instant('MESSAGES.NOT_FOUND'),
 
           detail:
-            `No task with ID ${this.selectedTaskId} exists.`
+            this.translateService.instant('MESSAGES.NOT_FOUND_DETAIL', { id: this.selectedTaskId })
 
         });
 
@@ -467,6 +480,20 @@ openTask(id: number): void {
 
   // Navigate to the selected task.
   this.router.navigate(['/', id]);
+
+}
+
+// ============================================================
+// OPEN TASK DETAILS
+// ============================================================
+
+openTaskDetails(id: number): void {
+
+  if (this.editingTaskId !== null) {
+    return;
+  }
+
+  this.router.navigate(['/tasks', id]);
 
 }
 
@@ -521,9 +548,9 @@ openTask(id: number): void {
 
       this.messageService.add({
         severity: 'warn',
-        summary: 'Invalid entry',
+        summary: this.translateService.instant('MESSAGES.INVALID_ENTRY'),
         detail:
-          'Please check the mandatory fields and the email address.'
+          this.translateService.instant('MESSAGES.CHECK_FIELDS')
       });
 
       return;
@@ -540,9 +567,9 @@ openTask(id: number): void {
 
       this.messageService.add({
         severity: 'warn',
-        summary: 'Invalid entry',
+        summary: this.translateService.instant('MESSAGES.INVALID_ENTRY'),
         detail:
-          'The Task title must not be empty.'
+          this.translateService.instant('MESSAGES.EMPTY_TITLE')
       });
 
 
@@ -606,8 +633,8 @@ openTask(id: number): void {
 
     this.messageService.add({
       severity: 'success',
-      summary: 'successful',
-      detail: 'Task was added.'
+      summary: this.translateService.instant('MESSAGES.SUCCESS'),
+      detail: this.translateService.instant('MESSAGES.ADDED')
     });
 
     this.resetTaskForm();
@@ -708,9 +735,9 @@ openTask(id: number): void {
 
       this.messageService.add({
         severity: 'warn',
-        summary: 'Invalid entry',
+        summary: this.translateService.instant('MESSAGES.INVALID_ENTRY'),
         detail:
-          'Please check the mandatory fields and the email address.'
+          this.translateService.instant('MESSAGES.CHECK_FIELDS')
       });
 
       return;
@@ -730,9 +757,9 @@ openTask(id: number): void {
 
       this.messageService.add({
         severity: 'warn',
-        summary: 'Invalid entry',
+        summary: this.translateService.instant('MESSAGES.INVALID_ENTRY'),
         detail:
-          'The Task title must not be empty.'
+          this.translateService.instant('MESSAGES.EMPTY_TITLE')
       });
 
 
@@ -810,8 +837,8 @@ openTask(id: number): void {
 
     this.messageService.add({
       severity: 'success',
-      summary: 'Saved',
-      detail: 'Task was updated.'
+      summary: this.translateService.instant('MESSAGES.SAVED'),
+      detail: this.translateService.instant('MESSAGES.UPDATED')
     });
 
   }
@@ -908,13 +935,13 @@ openTask(id: number): void {
 
       summary:
         newStatus === TaskStatus.Completed
-          ? 'Completed'
-          : 'Reopend',
+          ? this.translateService.instant('MESSAGES.COMPLETED')
+          : this.translateService.instant('MESSAGES.REOPENED'),
             // ? : – the so-called ternary operator, a shorthand form of an if/else statement.
       detail:
         newStatus === TaskStatus.Completed
-          ? 'Task was completed.'
-          : 'Task was reopened.'
+          ? this.translateService.instant('MESSAGES.COMPLETED_DETAIL')
+          : this.translateService.instant('MESSAGES.REOPENED_DETAIL')
            // ? : – the so-called ternary operator, a shorthand form of an if/else statement.
     });
 
@@ -946,18 +973,18 @@ openTask(id: number): void {
       this.confirmationService.confirm({
 
         header:
-          'Bulk deletion',
+          this.translateService.instant('DIALOG.BULK_DELETE'),
 
         message:
-          `Would you really like to delete ${selectedTasks.length} selected Task(s) ?`,
+          this.translateService.instant('DIALOG.BULK_DELETE_MESSAGE', { count: selectedTasks.length }),
 
           icon:
           'pi pi-exclamation-triangle',
         acceptLabel:
-          'Yes',
+          this.translateService.instant('DIALOG.YES'),
 
           rejectLabel:
-          'No',
+          this.translateService.instant('DIALOG.NO'),
 
           acceptButtonStyleClass:
           'p-button-danger',
@@ -1020,9 +1047,9 @@ if (
 
           this.messageService.add({
             severity: 'success',
-            summary: 'Deleted',
+            summary: this.translateService.instant('MESSAGES.DELETED'),
             detail:
-              `${selectedTasks.length} Task(s) was/were deletd.`
+              this.translateService.instant('MESSAGES.BULK_DELETED', { count: selectedTasks.length })
 
           });
 
@@ -1071,8 +1098,8 @@ if (this.selectedTaskId === id) {
 
     this.messageService.add({
       severity: 'info',
-      summary: 'Deleted',
-      detail: 'Task was deleted.'
+      summary: this.translateService.instant('MESSAGES.DELETED'),
+      detail: this.translateService.instant('MESSAGES.DELETED_DETAIL')
 
     });
 

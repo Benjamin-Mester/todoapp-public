@@ -1,0 +1,312 @@
+/* ============================================================
+   PAGE LAYOUT
+   ============================================================ */
+
+.task-detail-page {
+  min-height: 100vh;
+  padding: 2rem;
+  background-color: #f1f5f9;
+}
+
+.task-detail-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+
+/* ============================================================
+   TOOLBAR
+   ============================================================ */
+
+.task-detail-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+}
+
+.task-detail-toolbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+
+/* ============================================================
+   TASK HEADER
+   ============================================================ */
+
+.task-detail-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--p-content-border-color, #e2e8f0);
+}
+
+.task-detail-header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
+  overflow-wrap: anywhere;
+}
+
+.task-id {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.task-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+
+/* ============================================================
+   TASK DETAIL HEADING
+   ============================================================ */
+
+.task-detail-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+}
+
+.task-detail-heading > p-button {
+  margin-left: auto;
+}
+
+
+/* ============================================================
+   TASK INFORMATION
+   ============================================================ */
+
+.task-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detail-label {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.detail-label i {
+  margin-right: 0.4rem;
+}
+
+.detail-value {
+  font-size: 1rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   DESCRIPTION
+   ============================================================ */
+
+.description-section {
+  border-top: 1px solid var(--p-content-border-color, #e2e8f0);
+  padding-top: 1.5rem;
+}
+
+.description-section h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.description-content {
+  background-color: #f8fafc;
+  border-radius: 8px;
+  padding: 1.25rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   EDIT FORM
+   ============================================================ */
+
+.task-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.task-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.edit-field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.edit-field input,
+.edit-field textarea {
+  width: 100%;
+}
+
+.edit-field textarea {
+  resize: vertical;
+}
+
+
+/* ============================================================
+   VALIDATION
+   ============================================================ */
+
+.validation-error {
+  color: #dc2626;
+  font-size: 0.8rem;
+}
+
+
+/* ============================================================
+   EDIT ACTIONS
+   ============================================================ */
+
+.task-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--p-content-border-color, #e2e8f0);
+}
+
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+
+.task-detail-page.dark-mode {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+.dark-mode .task-id,
+.dark-mode .detail-label {
+  color: #94a3b8;
+}
+
+.dark-mode .detail-value {
+  color: #f1f5f9;
+}
+
+.dark-mode .task-detail-header {
+  border-bottom-color: #334155;
+}
+
+.dark-mode .description-section {
+  border-top-color: #334155;
+}
+
+.dark-mode .description-content {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+.dark-mode p-card {
+  --p-card-background: #1e293b;
+  --p-card-color: #f1f5f9;
+}
+
+.dark-mode .validation-error {
+  color: #fca5a5;
+}
+
+.dark-mode .task-edit-actions {
+  border-top-color: #334155;
+}
+
+
+/* ============================================================
+   THEME TRANSITION
+   ============================================================ */
+
+.task-detail-page,
+.description-content {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* ============================================================
+   TASK DETAIL ACTIONS
+   ============================================================ */
+
+.task-detail-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--p-content-border-color, #e2e8f0);
+}
+
+.dark-mode .task-detail-actions {
+  border-top-color: #334155;
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+  .task-detail-page {
+    padding: 1rem;
+  }
+
+  .task-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .task-detail-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .task-edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task-edit-actions {
+    justify-content: flex-start;
+  }
+
+}
