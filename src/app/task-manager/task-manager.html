@@ -287,7 +287,7 @@
           <!-- =====================================================
                DUE DATE
                ===================================================== -->
-          <div>
+          <div class="create-task-due-date">
 
             <label
               for="taskDueDate"
@@ -314,7 +314,7 @@
           <!-- =====================================================
                ADD TASK
                ===================================================== -->
-          <div class="create-task-actions">
+          <div class="create-task-actions" data-testid="create-task-actions">
 
             <p-button
               type="button"
@@ -347,7 +347,7 @@
     <p-table
       [value]="tasks"
       [tableStyle]="{
-        'min-width': '86rem'
+        'min-width': '74rem'
       }"
     >
 
@@ -365,7 +365,7 @@
             {{ 'OVERVIEW.TITLE' | translate }}
           </th>
 
-          <th>
+          <th class="task-description-column">
             {{ 'OVERVIEW.DESCRIPTION' | translate }}
           </th>
 
@@ -393,7 +393,7 @@
             {{ 'OVERVIEW.STATUS' | translate }}
           </th>
 
-          <th>
+          <th class="task-actions-column">
             {{ 'OVERVIEW.ACTIONS' | translate }}
           </th>
 
@@ -418,7 +418,7 @@
   "
 
   [class.task-completed]="
-    task.status === TaskStatus.Completed &&
+    isTaskCompleted(task) &&
     editingTaskId !== task.id
   "
 
@@ -452,7 +452,7 @@
               <span
                 [ngClass]="{
                   'line-through text-gray-500':
-                    task.status === TaskStatus.Completed
+                    isTaskCompleted(task)
                 }"
               >
                 {{ task.name }}
@@ -492,19 +492,19 @@
           <!-- ===================================================
                DESCRIPTION
                =================================================== -->
-          <td>
+          <td class="task-description-column">
 
             @if (editingTaskId !== task.id) {
 
-              {{ task.description }}
+              <div class="task-description-preview">{{ task.description }}</div>
 
             } @else {
 
               <textarea
                 pTextarea
                 [formControl]="editForm.controls.description"
-                rows="1"
-                class="w-full">
+                rows="3"
+                class="w-full task-description-editor">
               </textarea>
 
             }
@@ -724,26 +724,32 @@
           <!-- ===================================================
                ACTIONS
                =================================================== -->
-          <td (click)="$event.stopPropagation()">
+          <td class="task-actions-column" (click)="$event.stopPropagation()">
 
-            <div class="flex gap-2">
+            <div class="task-row-actions" data-testid="task-row-actions">
 
 
               @if (editingTaskId !== task.id) {
 
                 <p-button
+                  type="button"
+                  styleClass="task-row-action-button"
                   icon="pi pi-eye"
                   severity="info"
                   [outlined]="true"
+                  size="small"
                   [disabled]="editingTaskId !== null"
-                  [title]="'OVERVIEW.DETAILS' | translate"
+                  [attr.title]="'OVERVIEW.DETAILS' | translate"
                   [ariaLabel]="'OVERVIEW.DETAILS' | translate"
                   (onClick)="openTaskDetails(task.id)">
                 </p-button>
 
 
                 <p-button
-                  [label]="'OVERVIEW.EDIT' | translate"
+                  type="button"
+                  styleClass="task-row-action-button"
+                  [attr.title]="'OVERVIEW.EDIT' | translate"
+                  [ariaLabel]="'OVERVIEW.EDIT' | translate"
                   icon="pi pi-pencil"
                   severity="secondary"
                   size="small"
@@ -752,21 +758,28 @@
 
 
                 <p-button
+                  type="button"
+                  styleClass="task-row-action-button"
 
-                  [label]="
-                    (task.status === TaskStatus.Completed
+                  [attr.title]="
+                    (isTaskCompleted(task)
+                      ? 'OVERVIEW.REOPEN'
+                      : 'OVERVIEW.COMPLETE') | translate
+                  "
+                  [ariaLabel]="
+                    (isTaskCompleted(task)
                       ? 'OVERVIEW.REOPEN'
                       : 'OVERVIEW.COMPLETE') | translate
                   "
 
                   [icon]="
-                    task.status === TaskStatus.Completed
+                    isTaskCompleted(task)
                       ? 'pi pi-undo'
                       : 'pi pi-check'
                   "
 
                   [severity]="
-                    task.status === TaskStatus.Completed
+                    isTaskCompleted(task)
                       ? 'secondary'
                       : 'success'
                   "
@@ -779,7 +792,10 @@
 
 
                 <p-button
-                  [label]="'OVERVIEW.DELETE' | translate"
+                  type="button"
+                  styleClass="task-row-action-button"
+                  [attr.title]="'OVERVIEW.DELETE' | translate"
+                  [ariaLabel]="'OVERVIEW.DELETE' | translate"
                   icon="pi pi-trash"
                   severity="danger"
                   size="small"
@@ -791,7 +807,10 @@
 
 
                 <p-button
-                  [label]="'OVERVIEW.SAVE' | translate"
+                  type="button"
+                  styleClass="task-row-action-button"
+                  [attr.title]="'OVERVIEW.SAVE' | translate"
+                  [ariaLabel]="'OVERVIEW.SAVE' | translate"
                   icon="pi pi-check"
                   severity="success"
                   size="small"
@@ -800,7 +819,10 @@
 
 
                 <p-button
-                  [label]="'OVERVIEW.CANCEL' | translate"
+                  type="button"
+                  styleClass="task-row-action-button"
+                  [attr.title]="'OVERVIEW.CANCEL' | translate"
+                  [ariaLabel]="'OVERVIEW.CANCEL' | translate"
                   icon="pi pi-times"
                   severity="secondary"
                   size="small"

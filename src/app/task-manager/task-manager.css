@@ -186,21 +186,91 @@ tr.task-clickable:not(.task-highlighted):hover > td {
   min-width: 0;
 }
 
-.create-task-full-width,
-.create-task-actions {
+.create-task-full-width {
   grid-column: 1 / -1;
+}
+
+.create-task-due-date {
+  display: flex;
+  flex-direction: column;
+  align-self: end;
+}
+
+.create-task-due-date > p-datepicker,
+.create-task-actions > p-button {
+  display: flex;
 }
 
 .create-task-actions {
   display: flex;
+  align-self: end;
+  align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 0.5rem;
 }
 
 @media (max-width: 640px) {
   .create-task-form-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .create-task-actions {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+  }
+}
+
+/* ============================================================
+   COMPACT TASK TABLE - DESCRIPTION
+   ============================================================ */
+
+.task-description-column {
+  width: 300px;
+  max-width: 300px;
+}
+
+.task-description-preview {
+  max-width: 300px;
+  line-height: 1.4;
+  max-height: 4.2em;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.task-description-editor {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   COMPACT TASK TABLE - ICON ACTIONS
+   ============================================================ */
+
+.task-actions-column {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.task-row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+}
+
+.task-row-actions ::ng-deep .task-row-action-button {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  flex-shrink: 0;
 }

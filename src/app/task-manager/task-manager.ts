@@ -317,8 +317,17 @@ toggleLanguage(): void {
   // ENUMS FOR TEMPLATE
   // ============================================================
 
-  TaskPriority = TaskPriority;
-  TaskStatus = TaskStatus;
+TaskPriority = TaskPriority;
+
+// ============================================================
+// TASK COMPLETION CHECK
+// ============================================================
+
+isTaskCompleted(task: TaskInterface): boolean {
+
+  return task.status === TaskStatus.Completed;
+
+}
 
   // ============================================================
   // DEPENDENCY INJECTION
