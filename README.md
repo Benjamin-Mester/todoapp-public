@@ -1,11 +1,11 @@
 # TodoApp
 
-![Version](https://img.shields.io/badge/version-1.3.0-blue)
+![Version](https://img.shields.io/badge/version-1.3.1-blue)
 ![Angular](https://img.shields.io/badge/Angular-20-DD0031)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6)
 ![PrimeNG](https://img.shields.io/badge/PrimeNG-20-green)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-blue)
-![Tests](https://img.shields.io/badge/tests-96-brightgreen)
+![Tests](https://img.shields.io/badge/tests-101-brightgreen)
 
 A modern multilingual task management application built with
 **Angular, TypeScript, and PrimeNG**.
@@ -49,6 +49,7 @@ No installation or user account is required.
 - Modal task creation form instead of a permanently visible input form
 - More space for viewing and managing existing tasks
 - Responsive two-column form, switching to one column on smaller screens
+- Due date field and dialog action buttons aligned on the same row on wider screens
 - Close the dialog automatically after successful task creation
 - Keep the dialog open when validation fails
 - Cancel or close the dialog to discard unsaved input
@@ -61,6 +62,7 @@ No installation or user account is required.
 - Dedicated detail page for individual tasks
 - Access individual tasks through their unique URL
 - Display all relevant task information
+- Display full task descriptions with intentional line breaks preserved and without template-generated leading blank lines
 - Edit tasks directly within the detail view
 - Save or cancel changes
 - Change task status directly from the detail view
@@ -120,6 +122,10 @@ when switching the interface language.
 - Interactive PrimeNG components
 - Visual status and priority indicators
 - Hover effects for clickable task rows
+- Compact icon-only task action buttons with consistent sizing
+- Localized tooltips and accessible button names in English and French
+- Task description previews limited to three lines and a maximum width of 300 px
+- Long words wrap within description previews; full descriptions remain available when viewing or editing tasks
 - Toast notifications
 - Confirmation dialogs
 - Form validation feedback
@@ -324,23 +330,30 @@ The translation tests verify:
 - Availability of translation keys referenced by the application
 - Availability of dynamic task status and priority translations
 
-### Test Suite – Version 1.3.0
+### Test Suite – Version 1.3.1
 
 | Test suite | Number of tests |
 | --- | ---: |
 | App and routing | 4 |
-| TaskManagerComponent | 9 |
+| TaskManagerComponent | 14 |
 | TaskDetail | 38 |
 | TaskService | 17 |
 | ThemeService | 12 |
 | LanguageService | 7 |
 | UnsavedChangesGuard | 4 |
 | Translation consistency | 5 |
-| **Total** | **96** |
+| **Total** | **101** |
 
 The task creation dialog is covered by eight additional tests for
 initial visibility, opening, required fields, invalid email addresses,
 whitespace-only titles, successful creation, cancellation, and close events.
+
+Five additional task manager tests cover icon-only actions with accessible
+names, dynamic translation of action titles and accessible names, the reopen
+icon for completed tasks, inline editing and cancellation, and preservation
+of full task descriptions.
+
+The current suite contains 96 Angular unit tests and 5 translation tests.
 
 ### Testing History
 
@@ -349,6 +362,7 @@ whitespace-only titles, successful creation, cancellation, and close events.
 | v1.1.0 | 4 |
 | v1.2.0 | 88 |
 | v1.3.0 | 96 |
+| v1.3.1 | 101 |
 
 The expanded test suite helps prevent regressions and supports
 the continuous development of the application.
@@ -411,6 +425,21 @@ npx ng deploy --base-href=/todoapp-public/
 The compiled application is published to the gh-pages branch.
 
 ## 📋 Release History
+
+### v1.3.1 – Task Manager UI Refinements
+
+- Compact icon-only task actions for viewing, editing, completing, reopening, and deleting tasks
+- Consistent button sizing and localized tooltips and accessible names
+- Limited description previews with wrapping for long text
+- Full task descriptions preserved in storage, detail view, and editing forms
+- Reduced minimum table width for a more compact task overview
+- Improved alignment of the due date field and action buttons in the task creation dialog
+- Responsive single-column layout on smaller screens
+- Fixed unwanted leading blank lines in the detail view description
+- Consistent behavior in English and French and in light and dark mode
+- Five additional Angular unit tests
+- A total of 101 automated tests (96 Angular unit tests and 5 translation tests)
+- No additional npm dependencies required
 
 ### v1.3.0 – Modal Task Creation and Improved Overview
 
