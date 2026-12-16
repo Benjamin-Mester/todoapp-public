@@ -1,0 +1,106 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Gestor de tareas"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "ID de la tarea en la URL:",
+    "TITLE": "Título de la tarea",
+    "DESCRIPTION": "Descripción",
+    "EMAIL": "Correo electrónico",
+    "PRIORITY": "Prioridad",
+    "ASSIGNED_TO": "Asignar a",
+    "TASK_FROM": "Tarea solicitada por",
+    "DUE_DATE": "Fecha de vencimiento",
+    "STATUS": "Estado",
+    "ACTIONS": "Acciones",
+    "EMPTY": "Todavía no hay tareas.",
+    "ADD": "Añadir tarea",
+    "DETAILS": "Ver detalles de la tarea",
+    "EDIT": "Editar",
+    "DELETE": "Eliminar",
+    "SAVE": "Guardar",
+    "CANCEL": "Cancelar",
+    "REOPEN": "Reabrir",
+    "COMPLETE": "Completar",
+    "CREATE_NEW_TASK": "Crear nueva tarea"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Introduce el título de la tarea",
+    "DESCRIPTION": "Introduce una descripción",
+    "EMAIL": "Introduce una dirección de correo electrónico",
+    "NAME": "Introduce un nombre o departamento",
+    "DATE": "Selecciona una fecha"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "El título de la tarea es obligatorio.",
+    "EMAIL_REQUIRED": "La dirección de correo electrónico es obligatoria.",
+    "EMAIL_INVALID": "Introduce una dirección de correo electrónico válida."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "ID de tarea no válido",
+    "INVALID_ID_DETAIL": "La URL no contiene un ID de tarea válido.",
+    "NOT_FOUND": "Tarea no encontrada",
+    "INVALID_ENTRY": "Datos no válidos",
+    "CHECK_FIELDS": "Comprueba los campos obligatorios y la dirección de correo electrónico.",
+    "EMPTY_TITLE": "El título de la tarea no puede estar vacío.",
+    "SUCCESS": "Operación correcta",
+    "ADDED": "Se ha añadido la tarea.",
+    "SAVED": "Guardado",
+    "UPDATED": "Se ha actualizado la tarea.",
+    "COMPLETED": "Completada",
+    "REOPENED": "Reabierta",
+    "COMPLETED_DETAIL": "Se ha completado la tarea.",
+    "REOPENED_DETAIL": "Se ha reabierto la tarea.",
+    "DELETED": "Eliminada",
+    "DELETED_DETAIL": "Se ha eliminado la tarea.",
+    "NOT_FOUND_DETAIL": "No existe ninguna tarea con el ID {{id}}.",
+    "BULK_DELETED": "Número de tareas eliminadas: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Eliminación múltiple",
+    "YES": "Sí",
+    "NO": "No",
+    "BULK_DELETE_MESSAGE": "¿Quieres eliminar las tareas seleccionadas ({{count}})?",
+    "DELETE_TASK": "Eliminar tarea",
+    "DELETE_TASK_MESSAGE": "¿Quieres eliminar esta tarea?",
+    "UNSAVED_CHANGES": "Cambios sin guardar",
+    "UNSAVED_CHANGES_MESSAGE": "Tienes cambios sin guardar. ¿Seguro que quieres salir de esta página?",
+    "LEAVE": "Salir",
+    "STAY": "Quedarse"
+  },
+  "PRIORITY": {
+    "low": "Baja",
+    "medium": "Media",
+    "high": "Alta"
+  },
+  "STATUS": {
+    "pending": "Pendiente",
+    "in_progress": "En curso",
+    "completed": "Completada"
+  },
+  "THEME": {
+    "LIGHT": "Modo claro",
+    "DARK": "Modo oscuro"
+  },
+  "DETAIL": {
+    "BACK": "Volver a la lista de tareas",
+    "HEADING": "Detalles de la tarea",
+    "EDIT": "Editar tarea",
+    "ID": "ID de la tarea",
+    "ASSIGNED_TO": "Asignada a",
+    "CREATION_DATE": "Fecha de creación",
+    "NO_DESCRIPTION": "No hay ninguna descripción disponible.",
+    "DELETE": "Eliminar tarea",
+    "REOPEN": "Reabrir tarea",
+    "COMPLETE": "Completar tarea",
+    "SAVE": "Guardar cambios",
+    "PRIORITY": "Prioridad: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Página no encontrada",
+    "PAGE_NOT_FOUND_DETAIL": "La página solicitada no existe. Se te ha redirigido a la lista de tareas."
+  },
+  "LANGUAGE": {
+    "SELECT": "Seleccionar idioma"
+  }
+}

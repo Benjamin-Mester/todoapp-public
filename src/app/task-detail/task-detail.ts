@@ -39,6 +39,8 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { CanLeaveComponent } from '../guards/unsaved-changes-guard';
 
+import { LanguageSelector } from '../language-selector/language-selector';
+
 @Component({
   selector: 'app-task-detail',
   imports: [
@@ -52,7 +54,8 @@ import { CanLeaveComponent } from '../guards/unsaved-changes-guard';
     SelectModule,
     DatePickerModule,
     ConfirmDialogModule,
-    TranslatePipe
+    TranslatePipe,
+    LanguageSelector
   ],
   templateUrl: './task-detail.html',
   styleUrl: './task-detail.css',
@@ -180,13 +183,6 @@ private readonly themeService = inject(ThemeService);
 readonly languageService = inject(LanguageService);
 readonly language = this.languageService.language;
 
-readonly languageLabel = computed(() =>
-  this.language() === 'en' ? 'Français' : 'English'
-);
-
-toggleLanguage(): void {
-  this.languageService.toggleLanguage();
-}
 
 readonly theme = this.themeService.theme;
 

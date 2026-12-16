@@ -3,7 +3,15 @@ import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { PrimeNG } from 'primeng/config';
 import { vi } from 'vitest';
 
-import { LanguageService } from './language';
+import { LanguageService, SUPPORTED_LANGUAGES, isAppLanguage } from './language';
+
+const additionalLanguages = [
+  { code: 'it', hello: 'Ciao', today: 'Oggi', clear: 'Cancella', monday: 'lunedì', january: 'gennaio' },
+  { code: 'es', hello: 'Hola', today: 'Hoy', clear: 'Borrar', monday: 'lunes', january: 'enero' },
+  { code: 'pt', hello: 'Olá', today: 'Hoje', clear: 'Limpar', monday: 'segunda-feira', january: 'janeiro' },
+  { code: 'nl', hello: 'Hallo', today: 'Vandaag', clear: 'Wissen', monday: 'maandag', january: 'januari' },
+  { code: 'ro', hello: 'Salut', today: 'Astăzi', clear: 'Șterge', monday: 'luni', january: 'ianuarie' }
+] as const;
 
 describe('LanguageService', () => {
 
@@ -29,6 +37,10 @@ describe('LanguageService', () => {
     translate.setTranslation('en', { TEST: 'Hello {{name}}' });
     translate.setTranslation('fr', { TEST: 'Bonjour {{name}}' });
 
+    for (const locale of additionalLanguages) {
+      translate.setTranslation(locale.code, { TEST: locale.hello + ' {{name}}' });
+    }
+
     primeNG = TestBed.inject(PrimeNG);
   });
 
@@ -52,7 +64,7 @@ describe('LanguageService', () => {
   it('should default to English when no language is stored', () => {
     const service = TestBed.inject(LanguageService);
     expect(service.language()).toBe('en');
-    expect(service.isFrench()).toBe(false);
+
     expect(localStorage.getItem('language')).toBe('en');
     expect(document.documentElement.lang).toBe('en');
   });
@@ -61,7 +73,6 @@ describe('LanguageService', () => {
     localStorage.setItem('language', 'fr');
     const service = TestBed.inject(LanguageService);
     expect(service.language()).toBe('fr');
-    expect(service.isFrench()).toBe(true);
     expect(document.documentElement.lang).toBe('fr');
   });
 
@@ -72,18 +83,23 @@ describe('LanguageService', () => {
     expect(localStorage.getItem('language')).toBe('en');
   });
 
-  it('should toggle the language and persist the selection', () => {
-    const service = TestBed.inject(LanguageService);
-    service.toggleLanguage();
-    expect(service.language()).toBe('fr');
-    expect(localStorage.getItem('language')).toBe('fr');
-    expect(document.documentElement.lang).toBe('fr');
+  it('should switch between English and French and persist the selection', () => {
 
-    service.toggleLanguage();
-    expect(service.language()).toBe('en');
-    expect(localStorage.getItem('language')).toBe('en');
-    expect(document.documentElement.lang).toBe('en');
-  });
+  const service = TestBed.inject(LanguageService);
+
+  service.setLanguage('fr');
+
+  expect(service.language()).toBe('fr');
+  expect(localStorage.getItem('language')).toBe('fr');
+  expect(document.documentElement.lang).toBe('fr');
+
+  service.setLanguage('en');
+
+  expect(service.language()).toBe('en');
+  expect(localStorage.getItem('language')).toBe('en');
+  expect(document.documentElement.lang).toBe('en');
+
+});
 
   it('should apply and restore the PrimeNG calendar locale', () => {
     const localeSpy = vi.spyOn(primeNG, 'setTranslation');
@@ -124,5 +140,68 @@ describe('LanguageService', () => {
     service.setLanguage('fr');
     expect(service.translate('TEST', { name: 'Benjamin' })).toBe('Bonjour Benjamin');
   });
+
+  it('should expose exactly seven supported language codes', () => {
+    expect(SUPPORTED_LANGUAGES).toEqual(['en', 'fr', 'it', 'es', 'pt', 'nl', 'ro']);
+
+    for (const code of SUPPORTED_LANGUAGES) {
+      expect(isAppLanguage(code)).toBe(true);
+    }
+
+    expect(isAppLanguage('xx')).toBe(false);
+    expect(isAppLanguage(null)).toBe(false);
+    expect(isAppLanguage('constructor')).toBe(false);
+  });
+
+  for (const locale of additionalLanguages) {
+    it('should restore ' + locale.code + ' from localStorage', () => {
+      localStorage.setItem('language', locale.code);
+      const localeSpy = vi.spyOn(primeNG, 'setTranslation');
+      const service = TestBed.inject(LanguageService);
+
+      expect(service.language()).toBe(locale.code);
+      expect(localStorage.getItem('language')).toBe(locale.code);
+      expect(document.documentElement.lang).toBe(locale.code);
+      expect(localeSpy).toHaveBeenLastCalledWith(expect.objectContaining({
+        today: locale.today,
+        firstDayOfWeek: 1
+      }));
+    });
+
+    it('should switch to ' + locale.code + ', persist it and localize the calendar', () => {
+      const localeSpy = vi.spyOn(primeNG, 'setTranslation');
+      const service = TestBed.inject(LanguageService);
+      service.setLanguage(locale.code);
+
+      expect(service.language()).toBe(locale.code);
+      expect(localStorage.getItem('language')).toBe(locale.code);
+      expect(document.documentElement.lang).toBe(locale.code);
+      expect(service.translate('TEST', { name: 'Benjamin' })).toBe(locale.hello + ' Benjamin');
+
+      const calendar = localeSpy.mock.calls.at(-1)?.[0];
+      expect(calendar).toEqual(expect.objectContaining({
+        firstDayOfWeek: 1,
+        today: locale.today,
+        clear: locale.clear,
+        dateFormat: 'dd.mm.yy'
+      }));
+      expect(calendar?.dayNames).toHaveLength(7);
+      expect(calendar?.dayNamesShort).toHaveLength(7);
+      expect(calendar?.dayNamesMin).toHaveLength(7);
+      expect(calendar?.monthNames).toHaveLength(12);
+      expect(calendar?.monthNamesShort).toHaveLength(12);
+      expect(calendar?.dayNames?.[1]).toBe(locale.monday);
+      expect(calendar?.monthNames?.[0]).toBe(locale.january);
+
+      service.setLanguage('en');
+      expect(service.language()).toBe('en');
+      expect(localStorage.getItem('language')).toBe('en');
+      expect(document.documentElement.lang).toBe('en');
+      expect(localeSpy).toHaveBeenLastCalledWith(expect.objectContaining({
+        today: 'Today',
+        firstDayOfWeek: 0
+      }));
+    });
+  }
 
 });

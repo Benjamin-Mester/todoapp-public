@@ -99,5 +99,8 @@
   "ROUTING": {
     "PAGE_NOT_FOUND": "Page Not Found",
     "PAGE_NOT_FOUND_DETAIL": "The requested page does not exist. You have been redirected to the task overview."
+  },
+  "LANGUAGE": {
+    "SELECT": "Select language"
   }
 }

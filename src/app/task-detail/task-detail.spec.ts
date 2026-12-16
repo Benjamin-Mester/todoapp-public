@@ -33,6 +33,8 @@ import {
 import { vi } from 'vitest';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 
+import { By } from '@angular/platform-browser';
+
 describe('TaskDetail', () => {
 
   let component: TaskDetail;
@@ -1166,35 +1168,59 @@ describe('TaskDetail', () => {
 
   });
 
-  it('should switch the task detail language without changing task data', () => {
-    component.toggleLanguage();
-    fixture.detectChanges();
+it('should switch the task detail language without changing task data', () => {
 
-    expect(component.language()).toBe('fr');
-    expect(component.languageLabel()).toBe('English');
-    expect(localStorage.getItem('language')).toBe('fr');
-    expect(fixture.nativeElement.textContent).toContain('Détails de la tâche');
-    expect(component.task?.name).toBe(testTask.name);
+  const languageSelect = fixture.debugElement.query(
+    By.css('app-language-selector p-select')
+  );
 
-    component.toggleLanguage();
-    fixture.detectChanges();
+  expect(languageSelect).toBeTruthy();
 
-    expect(component.language()).toBe('en');
-    expect(fixture.nativeElement.textContent).toContain('Task Details');
-  });
+  languageSelect.triggerEventHandler('ngModelChange', 'fr');
 
-  it('should display the delete confirmation in French', () => {
-    component.toggleLanguage();
-    const confirmSpy = vi.spyOn(TestBed.inject(ConfirmationService), 'confirm');
-    component.deleteTask();
+  fixture.detectChanges();
 
-    expect(confirmSpy).toHaveBeenCalledWith(
-      expect.objectContaining({
-        header: 'Supprimer la tâche',
-        acceptLabel: 'Oui',
-        rejectLabel: 'Non'
-      })
-    );
-  });
+  expect(component.language()).toBe('fr');
+
+  expect(localStorage.getItem('language')).toBe('fr');
+
+  expect(fixture.nativeElement.textContent)
+    .toContain('Détails de la tâche');
+
+  expect(component.task?.name).toBe(testTask.name);
+
+  languageSelect.triggerEventHandler('ngModelChange', 'en');
+
+  fixture.detectChanges();
+
+  expect(component.language()).toBe('en');
+
+  expect(fixture.nativeElement.textContent)
+    .toContain('Task Details');
+
+  expect(component.task?.name).toBe(testTask.name);
+
+});
+
+it('should display the delete confirmation in French', () => {
+
+  component.languageService.setLanguage('fr');
+
+  const confirmSpy = vi.spyOn(
+    TestBed.inject(ConfirmationService),
+    'confirm'
+  );
+
+  component.deleteTask();
+
+  expect(confirmSpy).toHaveBeenCalledWith(
+    expect.objectContaining({
+      header: 'Supprimer la tâche',
+      acceptLabel: 'Oui',
+      rejectLabel: 'Non'
+    })
+  );
+
+});
 
 });

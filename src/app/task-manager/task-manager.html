@@ -9,7 +9,7 @@
 
   <p-card [header]="'APP.TASK_MANAGER' | translate">
 
-<div class="mb-4">
+<div class="mb-4 flex flex-wrap items-center gap-3">
 
   <p-button
     [label]="themeLabel() | translate"
@@ -18,13 +18,7 @@
     (onClick)="toggleTheme()">
   </p-button>
 
-<p-button
-  [label]="languageLabel()"
-  icon="pi pi-globe"
-  severity="secondary"
-  [outlined]="true"
-  (onClick)="toggleLanguage()">
-</p-button>
+<app-language-selector></app-language-selector>
 
 </div>
 
@@ -59,23 +53,35 @@
       </p-button>
     </div>
 
-    <p-dialog
-      [header]="'OVERVIEW.CREATE_NEW_TASK' | translate"
-      [visible]="createTaskDialogVisible"
-      (visibleChange)="onCreateTaskDialogVisibilityChange($event)"
-      [modal]="true"
-      [draggable]="false"
-      [resizable]="false"
-      [dismissableMask]="false"
-      [closeOnEscape]="true"
-      [style]="{ width: '44rem', maxWidth: '95vw' }"
-      [breakpoints]="{ '640px': '95vw' }"
-      appendTo="body">
+   <p-dialog
+  [header]="'OVERVIEW.CREATE_NEW_TASK' | translate"
+  [visible]="createTaskDialogVisible"
+  (visibleChange)="onCreateTaskDialogVisibilityChange($event)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [dismissableMask]="false"
+  [closeOnEscape]="true"
+  [style]="{ width: '44rem', maxWidth: '95vw' }"
+  [breakpoints]="{ '640px': '95vw' }"
+  appendTo="body">
 
-      <form
-        [formGroup]="taskForm"
-        (ngSubmit)="addTask()"
-      >
+  <!-- =====================================================
+       LANGUAGE SELECTOR
+       ===================================================== -->
+
+  <div
+    class="flex justify-end mb-4"
+    data-testid="create-task-language-selector">
+
+    <app-language-selector></app-language-selector>
+
+  </div>
+
+  <form
+    [formGroup]="taskForm"
+    (ngSubmit)="addTask()"
+  >
 
         <div class="create-task-form-grid">
 

@@ -1,0 +1,29 @@
+<p-select
+  [options]="options"
+  [ngModel]="language()"
+  (ngModelChange)="selectLanguage($event)"
+  [ngModelOptions]="{ standalone: true }"
+  optionLabel="name"
+  optionValue="code"
+  [ariaLabel]="'LANGUAGE.SELECT' | translate"
+  [checkmark]="true"
+  [showClear]="false"
+  [style]="{ width: '11rem', maxWidth: '100%' }">
+
+  <ng-template #selectedItem let-option>
+    @if (option) {
+      <span class="language-option">
+        <img class="language-flag" [src]="option.flag" alt="" aria-hidden="true">
+        <span [attr.lang]="option.code">{{ option.name }}</span>
+      </span>
+    }
+  </ng-template>
+
+  <ng-template #item let-option>
+    <span class="language-option">
+      <img class="language-flag" [src]="option.flag" alt="" aria-hidden="true">
+      <span [attr.lang]="option.code">{{ option.name }}</span>
+    </span>
+  </ng-template>
+
+</p-select>

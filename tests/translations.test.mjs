@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
+const languages = ['en', 'fr', 'it', 'es', 'pt', 'nl', 'ro'];
+
 function readLanguage(language) {
   const path = join(root, 'public', 'i18n', language + '.json');
   return JSON.parse(readFileSync(path, 'utf8'));
@@ -58,35 +60,50 @@ function sourceFiles(directory) {
     });
 }
 
-test('English and French contain valid, non-empty translation strings', () => {
-  assert.ok(translations('en').size > 0);
-  assert.ok(translations('fr').size > 0);
-});
-
-test('English and French have identical translation key sets', () => {
-  const en = translations('en');
-  const fr = translations('fr');
-  const missingInFrench = [...en.keys()].filter(key => !fr.has(key));
-  const missingInEnglish = [...fr.keys()].filter(key => !en.has(key));
-
-  assert.deepEqual(missingInFrench, [], 'Missing French translations');
-  assert.deepEqual(missingInEnglish, [], 'Missing English translations');
-});
-
-test('Interpolation parameters match between English and French', () => {
-  const en = translations('en');
-  const fr = translations('fr');
-
-  for (const [key, value] of en) {
-    assert.ok(fr.has(key), 'Missing French translation: ' + key);
-    assert.deepEqual(parameters(value), parameters(fr.get(key)),
-      'Interpolation mismatch: ' + key);
+test('All seven languages contain valid, non-empty translation strings', () => {
+  for (const language of languages) {
+    assert.ok(translations(language).size > 0, 'Empty catalog: ' + language);
   }
 });
 
-test('Literal translation keys in application source exist in both languages', () => {
+test('All supported languages have identical translation key sets', () => {
   const en = translations('en');
-  const fr = translations('fr');
+
+  for (const language of languages) {
+    const catalog = translations(language);
+
+    assert.deepEqual(
+      [...en.keys()].filter(key => !catalog.has(key)),
+      [],
+      'Missing translations in ' + language
+    );
+    assert.deepEqual(
+      [...catalog.keys()].filter(key => !en.has(key)),
+      [],
+      'Unexpected translations in ' + language
+    );
+  }
+});
+
+test('Interpolation parameters match across all supported languages', () => {
+  const en = translations('en');
+
+  for (const language of languages) {
+    const catalog = translations(language);
+
+    for (const [key, value] of en) {
+      assert.ok(catalog.has(key), language + ': Missing translation: ' + key);
+      assert.deepEqual(
+        parameters(value),
+        parameters(catalog.get(key)),
+        language + ': Interpolation mismatch: ' + key
+      );
+    }
+  }
+});
+
+test('Literal translation keys in application source exist in all supported languages', () => {
+  const catalogs = languages.map(language => [language, translations(language)]);
   const missing = new Set();
 
   // Match the project's GROUP.key convention in TypeScript and HTML.
@@ -98,15 +115,16 @@ test('Literal translation keys in application source exist in both languages', (
 
     for (const match of source.matchAll(keyPattern)) {
       const key = match[1];
-      if (!en.has(key)) missing.add('en: ' + key + ' (' + file + ')');
-      if (!fr.has(key)) missing.add('fr: ' + key + ' (' + file + ')');
+      for (const [language, catalog] of catalogs) {
+        if (!catalog.has(key)) missing.add(language + ': ' + key + ' (' + file + ')');
+      }
     }
   }
 
   assert.deepEqual([...missing], [], 'Missing literal translation keys');
 });
 
-test('Dynamic task status and priority keys exist in both languages', () => {
+test('Dynamic task status and priority keys exist in all supported languages', () => {
   const requiredKeys = [
     'STATUS.pending',
     'STATUS.in_progress',
@@ -116,7 +134,7 @@ test('Dynamic task status and priority keys exist in both languages', () => {
     'PRIORITY.high'
   ];
 
-  for (const language of ['en', 'fr']) {
+  for (const language of languages) {
     const values = translations(language);
 
     for (const key of requiredKeys) {
