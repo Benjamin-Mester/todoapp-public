@@ -21,6 +21,11 @@ import { TaskManagerComponent } from './task-manager';
 import { TaskService } from '../services/task';
 import { TaskInterface, TaskPriority, TaskStatus } from '../task.model';
 
+import { LanguageService } from '../services/language';
+
+import { By } from '@angular/platform-browser';
+
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
 describe('TaskManagerComponent', () => {
 
@@ -46,9 +51,11 @@ describe('TaskManagerComponent', () => {
 
       providers: [
 
-        MessageService,
+  provideNoopAnimations(),
 
-        ConfirmationService,
+  MessageService,
+
+  ConfirmationService,
 
         {
           provide: TaskService,
@@ -221,53 +228,91 @@ describe('TaskManagerComponent', () => {
   });
 
   it('should translate action titles and accessible names when language changes', async () => {
-    const translate = TestBed.inject(TranslateService);
-    const previousLanguage = component.language();
 
-    translate.setTranslation('en', {
-      OVERVIEW: {
-        DETAILS: 'View Task Details',
-        EDIT: 'Edit',
-        COMPLETE: 'Complete',
-        DELETE: 'Delete'
-      }
-    }, true);
-    translate.setTranslation('fr', {
-      OVERVIEW: {
-        DETAILS: 'Voir les détails de la tâche',
-        EDIT: 'Modifier',
-        COMPLETE: 'Terminer',
-        DELETE: 'Supprimer'
-      }
-    }, true);
+  const translate = TestBed.inject(TranslateService);
 
-    try {
-      component.languageService.setLanguage('en');
-      createTestTask();
-      await fixture.whenStable();
-      fixture.detectChanges();
+  const languageService = TestBed.inject(LanguageService);
 
-      const expectedEnglish = ['View Task Details', 'Edit', 'Complete', 'Delete'];
-      expect(rowActionButtons().map(button => button.getAttribute('aria-label')))
-        .toEqual(expectedEnglish);
+  const previousLanguage = languageService.language();
 
-      component.languageService.setLanguage('fr');
-      await fixture.whenStable();
-      fixture.detectChanges();
-
-      const expectedFrench = ['Voir les détails de la tâche', 'Modifier', 'Terminer', 'Supprimer'];
-      expect(rowActionButtons().map(button => button.getAttribute('aria-label')))
-        .toEqual(expectedFrench);
-
-      const hosts = (fixture.nativeElement as HTMLElement).querySelectorAll(
-        '[data-testid="task-row-actions"] p-button'
-      );
-      expect(Array.from(hosts).map(host => host.getAttribute('title')))
-        .toEqual(expectedFrench);
-    } finally {
-      component.languageService.setLanguage(previousLanguage);
+  translate.setTranslation('en', {
+    OVERVIEW: {
+      DETAILS: 'View Task Details',
+      EDIT: 'Edit',
+      COMPLETE: 'Complete',
+      DELETE: 'Delete'
     }
-  });
+  }, true);
+
+  translate.setTranslation('fr', {
+    OVERVIEW: {
+      DETAILS: 'Voir les détails de la tâche',
+      EDIT: 'Modifier',
+      COMPLETE: 'Terminer',
+      DELETE: 'Supprimer'
+    }
+  }, true);
+
+  try {
+
+    languageService.setLanguage('en');
+
+    createTestTask();
+
+    await fixture.whenStable();
+
+    fixture.detectChanges();
+
+    const expectedEnglish = [
+      'View Task Details',
+      'Edit',
+      'Complete',
+      'Delete'
+    ];
+
+    expect(
+      rowActionButtons().map(
+        button => button.getAttribute('aria-label')
+      )
+    ).toEqual(expectedEnglish);
+
+
+    languageService.setLanguage('fr');
+
+    await fixture.whenStable();
+
+    fixture.detectChanges();
+
+    const expectedFrench = [
+      'Voir les détails de la tâche',
+      'Modifier',
+      'Terminer',
+      'Supprimer'
+    ];
+
+    expect(
+      rowActionButtons().map(
+        button => button.getAttribute('aria-label')
+      )
+    ).toEqual(expectedFrench);
+
+
+    const hosts = (fixture.nativeElement as HTMLElement)
+      .querySelectorAll('[data-testid="task-row-actions"] p-button');
+
+    expect(
+      Array.from(hosts).map(
+        host => host.getAttribute('title')
+      )
+    ).toEqual(expectedFrench);
+
+  } finally {
+
+    languageService.setLanguage(previousLanguage);
+
+  }
+
+});
 
   it('should display the reopen icon for completed tasks', () => {
     const task = createTestTask();
@@ -317,5 +362,67 @@ describe('TaskManagerComponent', () => {
     expect(editor.value).toBe(description);
     expect(component.editForm.controls.description.value).toBe(description);
   });
+
+  it('should change the language inside the creation dialog without losing form data', async () => {
+
+  const languageService = TestBed.inject(LanguageService);
+
+  const previousLanguage = languageService.language();
+
+  try {
+
+    languageService.setLanguage('en');
+
+    component.openCreateTaskDialog();
+
+    component.taskForm.patchValue({
+      title: 'Test task',
+      description: 'Test description',
+      email: 'test@example.com',
+      priority: TaskPriority.High
+    });
+
+    fixture.detectChanges();
+
+    await fixture.whenStable();
+
+    fixture.detectChanges();
+
+    const previousFormValue = component.taskForm.getRawValue();
+
+    const languageSelect = fixture.debugElement.query(
+      By.css('[data-testid="create-task-language-selector"] p-select')
+    );
+
+    expect(languageSelect).toBeTruthy();
+
+    languageSelect.triggerEventHandler('ngModelChange', 'fr');
+
+    fixture.detectChanges();
+
+    await fixture.whenStable();
+
+    fixture.detectChanges();
+
+    expect(languageService.language()).toBe('fr');
+
+    expect(localStorage.getItem('language')).toBe('fr');
+
+    expect(component.createTaskDialogVisible).toBe(true);
+
+    expect(component.taskForm.getRawValue())
+      .toEqual(previousFormValue);
+
+    expect(storedTasks.length).toBe(0);
+
+  } finally {
+
+    component.closeCreateTaskDialog();
+
+    languageService.setLanguage(previousLanguage);
+
+  }
+
+});
 
 });

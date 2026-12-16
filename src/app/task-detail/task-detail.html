@@ -36,13 +36,8 @@
           (onClick)="toggleTheme()">
         </p-button>
 
-        <p-button
-          [label]="languageLabel()"
-          icon="pi pi-globe"
-          severity="secondary"
-          [outlined]="true"
-          (onClick)="toggleLanguage()">
-        </p-button>
+        <app-language-selector></app-language-selector>
+
         </div>
 
       </div>

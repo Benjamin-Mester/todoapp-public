@@ -1,0 +1,106 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Gestionar de sarcini"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "ID-ul sarcinii din URL:",
+    "TITLE": "Titlul sarcinii",
+    "DESCRIPTION": "Descriere",
+    "EMAIL": "Adresă de e-mail",
+    "PRIORITY": "Prioritate",
+    "ASSIGNED_TO": "Atribuie către",
+    "TASK_FROM": "Sarcină solicitată de",
+    "DUE_DATE": "Data scadentă",
+    "STATUS": "Stare",
+    "ACTIONS": "Acțiuni",
+    "EMPTY": "Nu există încă sarcini.",
+    "ADD": "Adaugă sarcină",
+    "DETAILS": "Vezi detaliile sarcinii",
+    "EDIT": "Editează",
+    "DELETE": "Șterge",
+    "SAVE": "Salvează",
+    "CANCEL": "Anulează",
+    "REOPEN": "Redeschide",
+    "COMPLETE": "Finalizează",
+    "CREATE_NEW_TASK": "Creează o sarcină nouă"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Introdu titlul sarcinii",
+    "DESCRIPTION": "Introdu o descriere",
+    "EMAIL": "Introdu o adresă de e-mail",
+    "NAME": "Introdu un nume sau departament",
+    "DATE": "Selectează o dată"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Titlul sarcinii este obligatoriu.",
+    "EMAIL_REQUIRED": "Adresa de e-mail este obligatorie.",
+    "EMAIL_INVALID": "Introdu o adresă de e-mail validă."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "ID de sarcină nevalid",
+    "INVALID_ID_DETAIL": "URL-ul nu conține un ID de sarcină valid.",
+    "NOT_FOUND": "Sarcină negăsită",
+    "INVALID_ENTRY": "Date nevalide",
+    "CHECK_FIELDS": "Verifică câmpurile obligatorii și adresa de e-mail.",
+    "EMPTY_TITLE": "Titlul sarcinii nu poate fi gol.",
+    "SUCCESS": "Succes",
+    "ADDED": "Sarcina a fost adăugată.",
+    "SAVED": "Salvat",
+    "UPDATED": "Sarcina a fost actualizată.",
+    "COMPLETED": "Finalizată",
+    "REOPENED": "Redeschisă",
+    "COMPLETED_DETAIL": "Sarcina a fost finalizată.",
+    "REOPENED_DETAIL": "Sarcina a fost redeschisă.",
+    "DELETED": "Ștearsă",
+    "DELETED_DETAIL": "Sarcina a fost ștearsă.",
+    "NOT_FOUND_DETAIL": "Nu există nicio sarcină cu ID-ul {{id}}.",
+    "BULK_DELETED": "Număr de sarcini șterse: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Ștergere multiplă",
+    "YES": "Da",
+    "NO": "Nu",
+    "BULK_DELETE_MESSAGE": "Sigur vrei să ștergi sarcinile selectate ({{count}})?",
+    "DELETE_TASK": "Șterge sarcina",
+    "DELETE_TASK_MESSAGE": "Sigur vrei să ștergi această sarcină?",
+    "UNSAVED_CHANGES": "Modificări nesalvate",
+    "UNSAVED_CHANGES_MESSAGE": "Ai modificări nesalvate. Sigur vrei să părăsești această pagină?",
+    "LEAVE": "Părăsește pagina",
+    "STAY": "Rămâi"
+  },
+  "PRIORITY": {
+    "low": "Scăzută",
+    "medium": "Medie",
+    "high": "Ridicată"
+  },
+  "STATUS": {
+    "pending": "În așteptare",
+    "in_progress": "În curs",
+    "completed": "Finalizată"
+  },
+  "THEME": {
+    "LIGHT": "Mod luminos",
+    "DARK": "Mod întunecat"
+  },
+  "DETAIL": {
+    "BACK": "Înapoi la lista de sarcini",
+    "HEADING": "Detaliile sarcinii",
+    "EDIT": "Editează sarcina",
+    "ID": "ID-ul sarcinii",
+    "ASSIGNED_TO": "Atribuită către",
+    "CREATION_DATE": "Data creării",
+    "NO_DESCRIPTION": "Nu există nicio descriere disponibilă.",
+    "DELETE": "Șterge sarcina",
+    "REOPEN": "Redeschide sarcina",
+    "COMPLETE": "Finalizează sarcina",
+    "SAVE": "Salvează modificările",
+    "PRIORITY": "Prioritate: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Pagină negăsită",
+    "PAGE_NOT_FOUND_DETAIL": "Pagina solicitată nu există. Ai fost redirecționat către lista de sarcini."
+  },
+  "LANGUAGE": {
+    "SELECT": "Selectează limba"
+  }
+}

@@ -54,6 +54,8 @@ import { LanguageService } from '../services/language';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
+import { LanguageSelector } from '../language-selector/language-selector';
+
 @Component({
   selector: 'app-task-manager',
 
@@ -73,7 +75,8 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
     CardModule,
     ConfirmDialogModule,
     DialogModule,
-    TranslatePipe
+    TranslatePipe,
+    LanguageSelector
   ],
 
   templateUrl: './task-manager.html',
@@ -101,23 +104,6 @@ readonly theme = this.themeService.theme;
 
 private readonly translateService = inject(TranslateService);
 
-readonly languageService =
-  inject(LanguageService);
-
-readonly language =
-  this.languageService.language;
-
-readonly languageLabel = computed(() =>
-  this.language() === 'en'
-    ? 'Français'
-    : 'English'
-);
-
-toggleLanguage(): void {
-
-  this.languageService.toggleLanguage();
-
-}
 
   // ============================================================
   // COMPUTED THEME VALUES

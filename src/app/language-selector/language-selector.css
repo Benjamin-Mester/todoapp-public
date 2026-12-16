@@ -1,0 +1,39 @@
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+.language-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+
+.language-flag {
+  display: block;
+  width: 1.65rem;
+  height: 1.2rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+
+:host-context(.dark-mode) ::ng-deep .p-select {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+:host-context(.dark-mode) ::ng-deep .p-select-label {
+  color: #f1f5f9;
+}
+
+:host-context(.dark-mode) ::ng-deep .p-select-dropdown {
+  color: #94a3b8;
+}

@@ -1,0 +1,106 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Taakbeheer"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Taak-ID in de URL:",
+    "TITLE": "Taaktitel",
+    "DESCRIPTION": "Beschrijving",
+    "EMAIL": "E-mailadres",
+    "PRIORITY": "Prioriteit",
+    "ASSIGNED_TO": "Toewijzen aan",
+    "TASK_FROM": "Taak aangevraagd door",
+    "DUE_DATE": "Vervaldatum",
+    "STATUS": "Status",
+    "ACTIONS": "Acties",
+    "EMPTY": "Er zijn nog geen taken.",
+    "ADD": "Taak toevoegen",
+    "DETAILS": "Taakdetails bekijken",
+    "EDIT": "Bewerken",
+    "DELETE": "Verwijderen",
+    "SAVE": "Opslaan",
+    "CANCEL": "Annuleren",
+    "REOPEN": "Heropenen",
+    "COMPLETE": "Voltooien",
+    "CREATE_NEW_TASK": "Nieuwe taak aanmaken"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Voer de taaktitel in",
+    "DESCRIPTION": "Voer een beschrijving in",
+    "EMAIL": "Voer een e-mailadres in",
+    "NAME": "Voer een naam of afdeling in",
+    "DATE": "Selecteer een datum"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "De taaktitel is verplicht.",
+    "EMAIL_REQUIRED": "Het e-mailadres is verplicht.",
+    "EMAIL_INVALID": "Voer een geldig e-mailadres in."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Ongeldige taak-ID",
+    "INVALID_ID_DETAIL": "De URL bevat geen geldige taak-ID.",
+    "NOT_FOUND": "Taak niet gevonden",
+    "INVALID_ENTRY": "Ongeldige invoer",
+    "CHECK_FIELDS": "Controleer de verplichte velden en het e-mailadres.",
+    "EMPTY_TITLE": "De taaktitel mag niet leeg zijn.",
+    "SUCCESS": "Gelukt",
+    "ADDED": "De taak is toegevoegd.",
+    "SAVED": "Opgeslagen",
+    "UPDATED": "De taak is bijgewerkt.",
+    "COMPLETED": "Voltooid",
+    "REOPENED": "Heropend",
+    "COMPLETED_DETAIL": "De taak is voltooid.",
+    "REOPENED_DETAIL": "De taak is heropend.",
+    "DELETED": "Verwijderd",
+    "DELETED_DETAIL": "De taak is verwijderd.",
+    "NOT_FOUND_DETAIL": "Er bestaat geen taak met ID {{id}}.",
+    "BULK_DELETED": "Aantal verwijderde taken: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Meerdere taken verwijderen",
+    "YES": "Ja",
+    "NO": "Nee",
+    "BULK_DELETE_MESSAGE": "Weet je zeker dat je de geselecteerde taken ({{count}}) wilt verwijderen?",
+    "DELETE_TASK": "Taak verwijderen",
+    "DELETE_TASK_MESSAGE": "Weet je zeker dat je deze taak wilt verwijderen?",
+    "UNSAVED_CHANGES": "Niet-opgeslagen wijzigingen",
+    "UNSAVED_CHANGES_MESSAGE": "Je hebt niet-opgeslagen wijzigingen. Weet je zeker dat je deze pagina wilt verlaten?",
+    "LEAVE": "Verlaten",
+    "STAY": "Blijven"
+  },
+  "PRIORITY": {
+    "low": "Laag",
+    "medium": "Gemiddeld",
+    "high": "Hoog"
+  },
+  "STATUS": {
+    "pending": "In afwachting",
+    "in_progress": "In uitvoering",
+    "completed": "Voltooid"
+  },
+  "THEME": {
+    "LIGHT": "Lichte modus",
+    "DARK": "Donkere modus"
+  },
+  "DETAIL": {
+    "BACK": "Terug naar het takenoverzicht",
+    "HEADING": "Taakdetails",
+    "EDIT": "Taak bewerken",
+    "ID": "Taak-ID",
+    "ASSIGNED_TO": "Toegewezen aan",
+    "CREATION_DATE": "Aanmaakdatum",
+    "NO_DESCRIPTION": "Geen beschrijving beschikbaar.",
+    "DELETE": "Taak verwijderen",
+    "REOPEN": "Taak heropenen",
+    "COMPLETE": "Taak voltooien",
+    "SAVE": "Wijzigingen opslaan",
+    "PRIORITY": "Prioriteit: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Pagina niet gevonden",
+    "PAGE_NOT_FOUND_DETAIL": "De gevraagde pagina bestaat niet. Je bent doorgestuurd naar het takenoverzicht."
+  },
+  "LANGUAGE": {
+    "SELECT": "Taal selecteren"
+  }
+}

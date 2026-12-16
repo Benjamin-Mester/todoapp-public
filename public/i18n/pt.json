@@ -1,0 +1,106 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Gestor de tarefas"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "ID da tarefa no URL:",
+    "TITLE": "Título da tarefa",
+    "DESCRIPTION": "Descrição",
+    "EMAIL": "Endereço de e-mail",
+    "PRIORITY": "Prioridade",
+    "ASSIGNED_TO": "Atribuir a",
+    "TASK_FROM": "Tarefa solicitada por",
+    "DUE_DATE": "Data limite",
+    "STATUS": "Estado",
+    "ACTIONS": "Ações",
+    "EMPTY": "Ainda não existem tarefas.",
+    "ADD": "Adicionar tarefa",
+    "DETAILS": "Ver detalhes da tarefa",
+    "EDIT": "Editar",
+    "DELETE": "Eliminar",
+    "SAVE": "Guardar",
+    "CANCEL": "Cancelar",
+    "REOPEN": "Reabrir",
+    "COMPLETE": "Concluir",
+    "CREATE_NEW_TASK": "Criar nova tarefa"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Introduza o título da tarefa",
+    "DESCRIPTION": "Introduza uma descrição",
+    "EMAIL": "Introduza um endereço de e-mail",
+    "NAME": "Introduza um nome ou departamento",
+    "DATE": "Selecione uma data"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "O título da tarefa é obrigatório.",
+    "EMAIL_REQUIRED": "O endereço de e-mail é obrigatório.",
+    "EMAIL_INVALID": "Introduza um endereço de e-mail válido."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "ID de tarefa inválido",
+    "INVALID_ID_DETAIL": "O URL não contém um ID de tarefa válido.",
+    "NOT_FOUND": "Tarefa não encontrada",
+    "INVALID_ENTRY": "Dados inválidos",
+    "CHECK_FIELDS": "Verifique os campos obrigatórios e o endereço de e-mail.",
+    "EMPTY_TITLE": "O título da tarefa não pode estar vazio.",
+    "SUCCESS": "Sucesso",
+    "ADDED": "A tarefa foi adicionada.",
+    "SAVED": "Guardado",
+    "UPDATED": "A tarefa foi atualizada.",
+    "COMPLETED": "Concluída",
+    "REOPENED": "Reaberta",
+    "COMPLETED_DETAIL": "A tarefa foi concluída.",
+    "REOPENED_DETAIL": "A tarefa foi reaberta.",
+    "DELETED": "Eliminada",
+    "DELETED_DETAIL": "A tarefa foi eliminada.",
+    "NOT_FOUND_DETAIL": "Não existe nenhuma tarefa com o ID {{id}}.",
+    "BULK_DELETED": "Número de tarefas eliminadas: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Eliminação múltipla",
+    "YES": "Sim",
+    "NO": "Não",
+    "BULK_DELETE_MESSAGE": "Tem a certeza de que pretende eliminar as tarefas selecionadas ({{count}})?",
+    "DELETE_TASK": "Eliminar tarefa",
+    "DELETE_TASK_MESSAGE": "Tem a certeza de que pretende eliminar esta tarefa?",
+    "UNSAVED_CHANGES": "Alterações não guardadas",
+    "UNSAVED_CHANGES_MESSAGE": "Tem alterações não guardadas. Tem a certeza de que pretende sair desta página?",
+    "LEAVE": "Sair",
+    "STAY": "Ficar"
+  },
+  "PRIORITY": {
+    "low": "Baixa",
+    "medium": "Média",
+    "high": "Alta"
+  },
+  "STATUS": {
+    "pending": "Pendente",
+    "in_progress": "Em curso",
+    "completed": "Concluída"
+  },
+  "THEME": {
+    "LIGHT": "Modo claro",
+    "DARK": "Modo escuro"
+  },
+  "DETAIL": {
+    "BACK": "Voltar à lista de tarefas",
+    "HEADING": "Detalhes da tarefa",
+    "EDIT": "Editar tarefa",
+    "ID": "ID da tarefa",
+    "ASSIGNED_TO": "Atribuída a",
+    "CREATION_DATE": "Data de criação",
+    "NO_DESCRIPTION": "Não existe descrição disponível.",
+    "DELETE": "Eliminar tarefa",
+    "REOPEN": "Reabrir tarefa",
+    "COMPLETE": "Concluir tarefa",
+    "SAVE": "Guardar alterações",
+    "PRIORITY": "Prioridade: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Página não encontrada",
+    "PAGE_NOT_FOUND_DETAIL": "A página solicitada não existe. Foi redirecionado para a lista de tarefas."
+  },
+  "LANGUAGE": {
+    "SELECT": "Selecionar idioma"
+  }
+}

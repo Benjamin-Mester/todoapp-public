@@ -1,11 +1,11 @@
 # TodoApp
 
-![Version](https://img.shields.io/badge/version-1.3.1-blue)
+![Version](https://img.shields.io/badge/version-1.4.0-blue)
 ![Angular](https://img.shields.io/badge/Angular-20-DD0031)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6)
 ![PrimeNG](https://img.shields.io/badge/PrimeNG-20-green)
-![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-blue)
-![Tests](https://img.shields.io/badge/tests-101-brightgreen)
+![Languages](https://img.shields.io/badge/languages-7-blue)
+![Tests](https://img.shields.io/badge/tests-119-brightgreen)
 
 A modern multilingual task management application built with
 **Angular, TypeScript, and PrimeNG**.
@@ -54,7 +54,9 @@ No installation or user account is required.
 - Keep the dialog open when validation fails
 - Cancel or close the dialog to discard unsaved input
 - Reset the form before creating another task
-- English and French dialog labels
+- Translated dialog labels in all seven supported languages
+- Integrated flag-based language selector in the creation dialog
+- Preserve entered form data when changing the interface language
 - Light and dark mode compatibility
 
 ### Task Detail View
@@ -87,12 +89,24 @@ No installation or user account is required.
 
 ### Multilingual Support
 
-The application supports two interface languages:
+The application supports seven interface languages:
 
-| Language | Code |
-| --- | --- |
-| English | EN |
-| French | FR |
+| Language | Native name | Code |
+| --- | --- | --- |
+| 🇬🇧 English | English | en |
+| 🇫🇷 French | Français | fr |
+| 🇮🇹 Italian | Italiano | it |
+| 🇪🇸 Spanish | Español | es |
+| 🇵🇹 Portuguese (Portugal) | Português | pt |
+| 🇳🇱 Dutch | Nederlands | nl |
+| 🇷🇴 Romanian | Română | ro |
+
+- Reusable flag-based dropdown with native language names
+- Language selection available in the task overview, detail view, and task creation dialog
+- Shared language state across all three views
+- Locally stored flag graphics with license and attribution files
+- Type-safe language codes and validation of stored language preferences
+- Automatic update of the document language attribute
 
 - Switch languages dynamically without reloading the application
 - Automatically remember the selected language
@@ -110,7 +124,8 @@ The application supports two interface languages:
 - Automated translation consistency checks
 
 User-entered task names and descriptions remain unchanged
-when switching the interface language.
+when switching the interface language. Unsaved input in the task creation
+dialog is also preserved during a language change.
 
 ### User Experience
 
@@ -123,7 +138,7 @@ when switching the interface language.
 - Visual status and priority indicators
 - Hover effects for clickable task rows
 - Compact icon-only task action buttons with consistent sizing
-- Localized tooltips and accessible button names in English and French
+- Localized tooltips and accessible button names across all seven supported languages
 - Task description previews limited to three lines and a maximum width of 300 px
 - Long words wrap within description previews; full descriptions remain available when viewing or editing tasks
 - Toast notifications
@@ -165,6 +180,7 @@ application state, routing, and persistent storage.
 | App | Root component, language initialization and router outlet |
 | TaskManagerComponent | Task overview, modal task creation and management |
 | TaskDetail | Dedicated task detail and editing view |
+| LanguageSelector | Reusable language dropdown with flags and native names |
 
 ### Services
 
@@ -172,7 +188,7 @@ application state, routing, and persistent storage.
 | --- | --- |
 | TaskService | Task management and LocalStorage persistence |
 | ThemeService | Centralized light and dark mode management |
-| LanguageService | Language selection and localization |
+| LanguageService | Shared language state, locale configuration, translation access, and persistence |
 
 ### Additional Application Layers
 
@@ -182,23 +198,55 @@ application state, routing, and persistent storage.
 | Application configuration | Global providers and library configuration |
 | Router configuration | Navigation and route handling |
 | Navigation guard | Protection against losing unsaved changes |
-| Translation resources | English and French interface translations |
+| Translation resources | Seven JSON-based interface translations |
+| Flag assets | Local flag images and license information |
 | Unit tests | Verification of application functionality |
 | Translation tests | Verification of translation completeness and consistency |
+
+The shared LanguageService serves all instances of LanguageSelector.
+The service coordinates ngx-translate, PrimeNG calendar localization,
+LocalStorage persistence, and the HTML document language attribute.
+The previous English/French-only toggle has been removed.
+
+Flag graphics are included locally; see
+[flag attribution](public/flags/README.txt),
+[Apache license](public/flags/APACHE-LICENSE.txt), and
+[Noto copyright information](public/flags/NOTO-COPYRIGHT.txt).
 
 ## 📂 Project Structure
 
 ```text
 todoapp-public/
 ├── public/
+│   ├── flags/
+│   │   ├── gb.png
+│   │   ├── fr.png
+│   │   ├── it.png
+│   │   ├── es.png
+│   │   ├── pt.png
+│   │   ├── nl.png
+│   │   ├── ro.png
+│   │   ├── APACHE-LICENSE.txt
+│   │   ├── NOTO-COPYRIGHT.txt
+│   │   └── README.txt
 │   └── i18n/
 │       ├── en.json
-│       └── fr.json
+│       ├── fr.json
+│       ├── it.json
+│       ├── es.json
+│       ├── pt.json
+│       ├── nl.json
+│       └── ro.json
 ├── src/
 │   ├── app/
 │   │   ├── guards/
 │   │   │   ├── unsaved-changes-guard.ts
 │   │   │   └── unsaved-changes-guard.spec.ts
+│   │   ├── language-selector/
+│   │   │   ├── language-selector.ts
+│   │   │   ├── language-selector.html
+│   │   │   ├── language-selector.css
+│   │   │   └── language-selector.spec.ts
 │   │   ├── services/
 │   │   │   ├── language.ts
 │   │   │   ├── language.spec.ts
@@ -330,30 +378,34 @@ The translation tests verify:
 - Availability of translation keys referenced by the application
 - Availability of dynamic task status and priority translations
 
-### Test Suite – Version 1.3.1
+### Test Suite – Version 1.4.0
 
 | Test suite | Number of tests |
 | --- | ---: |
 | App and routing | 4 |
-| TaskManagerComponent | 14 |
+| TaskManagerComponent | 15 |
 | TaskDetail | 38 |
 | TaskService | 17 |
 | ThemeService | 12 |
-| LanguageService | 7 |
+| LanguageService | 18 |
+| LanguageSelector | 6 |
 | UnsavedChangesGuard | 4 |
+| **Angular unit tests** | **114** |
 | Translation consistency | 5 |
-| **Total** | **101** |
+| **Total** | **119** |
 
-The task creation dialog is covered by eight additional tests for
-initial visibility, opening, required fields, invalid email addresses,
-whitespace-only titles, successful creation, cancellation, and close events.
+The suite covers all seven supported languages, persistence of language
+preferences, fallback behavior, calendar localization, native language
+names, local flag paths, accessible dropdown labels, and shared language
+state.
 
-Five additional task manager tests cover icon-only actions with accessible
-names, dynamic translation of action titles and accessible names, the reopen
-icon for completed tasks, inline editing and cancellation, and preservation
-of full task descriptions.
+The task creation dialog is tested for validation, cancellation,
+successful task creation, and preservation of unsaved input when the
+language changes. Existing task-management, navigation, and theme tests
+remain in place.
 
-The current suite contains 96 Angular unit tests and 5 translation tests.
+The current suite contains 114 Angular unit tests across eight test
+files and 5 additional translation tests.
 
 ### Testing History
 
@@ -363,6 +415,7 @@ The current suite contains 96 Angular unit tests and 5 translation tests.
 | v1.2.0 | 88 |
 | v1.3.0 | 96 |
 | v1.3.1 | 101 |
+| v1.4.0 | 119 |
 
 The expanded test suite helps prevent regressions and supports
 the continuous development of the application.
@@ -425,6 +478,24 @@ npx ng deploy --base-href=/todoapp-public/
 The compiled application is published to the gh-pages branch.
 
 ## 📋 Release History
+
+### v1.4.0 – Extended Multilingual Support
+
+- Five additional languages: Italian, Spanish, Portuguese, Dutch, and Romanian
+- Seven supported interface languages in total
+- Reusable standalone flag-based language selector with native language names
+- Language selection in the task overview, detail view, and task creation dialog
+- Shared language state and persistent language preferences
+- Preserve unsaved form data when switching languages in the creation dialog
+- Localized calendars and date pickers for all seven languages
+- Type-safe language codes and fallback handling
+- Automatic document language updates
+- Local flag assets with license and copyright information
+- Removal of the legacy English/French toggle
+- Translation key and interpolation consistency tests across all seven languages
+- 18 additional Angular unit tests
+- A total of 119 automated tests (114 Angular unit tests and 5 translation tests)
+- No additional npm dependencies required for this feature
 
 ### v1.3.1 – Task Manager UI Refinements
 
@@ -522,9 +593,9 @@ for published versions.
 
 Potential future improvements include:
 
-- Additional interface languages
-- Advanced task filtering and searching
-- Task sorting and grouping
+- Planned for v1.5.0: task searching, sorting, and filtering
+- Task grouping
+- Additional interface languages as needed
 - Dashboard and task statistics
 - Task categories and tags
 - Data import and export

@@ -1,8 +1,7 @@
 import {
   Injectable,
   inject,
-  signal,
-  computed
+  signal
 } from '@angular/core';
 
 import { TranslateService } from '@ngx-translate/core';
@@ -13,7 +12,15 @@ import { PrimeNG } from 'primeng/config';
 // SUPPORTED LANGUAGES
 // ============================================================
 
-export type AppLanguage = 'en' | 'fr';
+export const SUPPORTED_LANGUAGES = [
+  'en', 'fr', 'it', 'es', 'pt', 'nl', 'ro'
+] as const;
+
+export type AppLanguage = typeof SUPPORTED_LANGUAGES[number];
+
+export function isAppLanguage(value: unknown): value is AppLanguage {
+  return SUPPORTED_LANGUAGES.some(language => language === value);
+}
 
 // PrimeNG calendar locale. Weekday arrays always start with Sunday.
 const CALENDAR_LOCALES = {
@@ -58,6 +65,111 @@ const CALENDAR_LOCALES = {
     nextYear: 'Année suivante',
     prevDecade: 'Décennie précédente',
     nextDecade: 'Décennie suivante'
+  },
+  it: {
+    dayNames: ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'],
+    dayNamesShort: ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'],
+    dayNamesMin: ['Do', 'Lu', 'Ma', 'Me', 'Gi', 'Ve', 'Sa'],
+    monthNames: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+    monthNamesShort: ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'],
+    firstDayOfWeek: 1,
+    dateFormat: 'dd.mm.yy',
+    today: 'Oggi',
+    clear: 'Cancella',
+    weekHeader: 'Sett.',
+    chooseDate: 'Scegli una data',
+    chooseMonth: 'Scegli un mese',
+    chooseYear: 'Scegli un anno',
+    prevMonth: 'Mese precedente',
+    nextMonth: 'Mese successivo',
+    prevYear: 'Anno precedente',
+    nextYear: 'Anno successivo',
+    prevDecade: 'Decennio precedente',
+    nextDecade: 'Decennio successivo'
+  },
+  es: {
+    dayNames: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
+    dayNamesShort: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'],
+    dayNamesMin: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'],
+    monthNames: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+    monthNamesShort: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
+    firstDayOfWeek: 1,
+    dateFormat: 'dd.mm.yy',
+    today: 'Hoy',
+    clear: 'Borrar',
+    weekHeader: 'Sem.',
+    chooseDate: 'Seleccionar fecha',
+    chooseMonth: 'Seleccionar mes',
+    chooseYear: 'Seleccionar año',
+    prevMonth: 'Mes anterior',
+    nextMonth: 'Mes siguiente',
+    prevYear: 'Año anterior',
+    nextYear: 'Año siguiente',
+    prevDecade: 'Década anterior',
+    nextDecade: 'Década siguiente'
+  },
+  pt: {
+    dayNames: ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'],
+    dayNamesShort: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'],
+    dayNamesMin: ['Do', 'Se', 'Te', 'Qu', 'Qi', 'Sx', 'Sá'],
+    monthNames: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
+    monthNamesShort: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
+    firstDayOfWeek: 1,
+    dateFormat: 'dd.mm.yy',
+    today: 'Hoje',
+    clear: 'Limpar',
+    weekHeader: 'Sem.',
+    chooseDate: 'Selecionar data',
+    chooseMonth: 'Selecionar mês',
+    chooseYear: 'Selecionar ano',
+    prevMonth: 'Mês anterior',
+    nextMonth: 'Mês seguinte',
+    prevYear: 'Ano anterior',
+    nextYear: 'Ano seguinte',
+    prevDecade: 'Década anterior',
+    nextDecade: 'Década seguinte'
+  },
+  nl: {
+    dayNames: ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'],
+    dayNamesShort: ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'],
+    dayNamesMin: ['Zo', 'Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za'],
+    monthNames: ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'],
+    monthNamesShort: ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'],
+    firstDayOfWeek: 1,
+    dateFormat: 'dd.mm.yy',
+    today: 'Vandaag',
+    clear: 'Wissen',
+    weekHeader: 'Wk',
+    chooseDate: 'Datum kiezen',
+    chooseMonth: 'Maand kiezen',
+    chooseYear: 'Jaar kiezen',
+    prevMonth: 'Vorige maand',
+    nextMonth: 'Volgende maand',
+    prevYear: 'Vorig jaar',
+    nextYear: 'Volgend jaar',
+    prevDecade: 'Vorig decennium',
+    nextDecade: 'Volgend decennium'
+  },
+  ro: {
+    dayNames: ['duminică', 'luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă'],
+    dayNamesShort: ['dum', 'lun', 'mar', 'mie', 'joi', 'vin', 'sâm'],
+    dayNamesMin: ['Du', 'Lu', 'Ma', 'Mi', 'Jo', 'Vi', 'Sâ'],
+    monthNames: ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'],
+    monthNamesShort: ['ian', 'feb', 'mar', 'apr', 'mai', 'iun', 'iul', 'aug', 'sept', 'oct', 'nov', 'dec'],
+    firstDayOfWeek: 1,
+    dateFormat: 'dd.mm.yy',
+    today: 'Astăzi',
+    clear: 'Șterge',
+    weekHeader: 'Săpt.',
+    chooseDate: 'Alege data',
+    chooseMonth: 'Alege luna',
+    chooseYear: 'Alege anul',
+    prevMonth: 'Luna precedentă',
+    nextMonth: 'Luna următoare',
+    prevYear: 'Anul precedent',
+    nextYear: 'Anul următor',
+    prevDecade: 'Deceniul precedent',
+    nextDecade: 'Deceniul următor'
   }
 };
 
@@ -84,6 +196,9 @@ export class LanguageService {
 
   private readonly storageKey = 'language';
 
+  // Prevent a slower, superseded request from overwriting the selected locale.
+  private languageRequestId = 0;
+
 
   // ============================================================
   // LANGUAGE STATE
@@ -95,9 +210,6 @@ export class LanguageService {
   readonly language =
     this.languageState.asReadonly();
 
-  readonly isFrench = computed(() =>
-    this.language() === 'fr'
-  );
 
 
   // ============================================================
@@ -110,9 +222,7 @@ export class LanguageService {
       localStorage.getItem(this.storageKey);
 
     const initialLanguage: AppLanguage =
-      storedLanguage === 'fr'
-        ? 'fr'
-        : 'en';
+      isAppLanguage(storedLanguage) ? storedLanguage : 'en';
 
     this.setLanguage(initialLanguage);
 
@@ -125,9 +235,19 @@ export class LanguageService {
 
   setLanguage(language: AppLanguage): void {
 
+    if (!isAppLanguage(language)) {
+      return;
+    }
+
+    const requestId = ++this.languageRequestId;
+
     this.translateService.use(language).subscribe({
 
       next: () => {
+
+        if (requestId !== this.languageRequestId) {
+          return;
+        }
 
         this.primeNG.setTranslation(CALENDAR_LOCALES[language]);
 
@@ -144,6 +264,10 @@ export class LanguageService {
 
       error: error => {
 
+        if (requestId !== this.languageRequestId) {
+          return;
+        }
+
         console.error(
           'Failed to load language:',
           language,
@@ -156,21 +280,6 @@ export class LanguageService {
 
   }
 
-
-  // ============================================================
-  // TOGGLE LANGUAGE
-  // ============================================================
-
-  toggleLanguage(): void {
-
-    const newLanguage: AppLanguage =
-      this.language() === 'en'
-        ? 'fr'
-        : 'en';
-
-    this.setLanguage(newLanguage);
-
-  }
 
 
   // ============================================================
