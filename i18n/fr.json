@@ -99,5 +99,8 @@
   "ROUTING": {
     "PAGE_NOT_FOUND": "Page introuvable",
     "PAGE_NOT_FOUND_DETAIL": "La page demandée n’existe pas. Vous avez été redirigé vers la liste des tâches."
+  },
+  "LANGUAGE": {
+    "SELECT": "Sélectionner la langue"
   }
 }

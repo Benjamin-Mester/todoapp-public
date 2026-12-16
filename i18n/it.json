@@ -1,0 +1,106 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Gestione attività"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "ID dell’attività nell’URL:",
+    "TITLE": "Titolo dell’attività",
+    "DESCRIPTION": "Descrizione",
+    "EMAIL": "Indirizzo e-mail",
+    "PRIORITY": "Priorità",
+    "ASSIGNED_TO": "Assegna a",
+    "TASK_FROM": "Attività richiesta da",
+    "DUE_DATE": "Scadenza",
+    "STATUS": "Stato",
+    "ACTIONS": "Azioni",
+    "EMPTY": "Non ci sono ancora attività.",
+    "ADD": "Aggiungi attività",
+    "DETAILS": "Visualizza dettagli dell’attività",
+    "EDIT": "Modifica",
+    "DELETE": "Elimina",
+    "SAVE": "Salva",
+    "CANCEL": "Annulla",
+    "REOPEN": "Riapri",
+    "COMPLETE": "Completa",
+    "CREATE_NEW_TASK": "Crea una nuova attività"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Inserisci il titolo dell’attività",
+    "DESCRIPTION": "Inserisci una descrizione",
+    "EMAIL": "Inserisci l’indirizzo e-mail",
+    "NAME": "Inserisci un nome o un reparto",
+    "DATE": "Seleziona una data"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Il titolo dell’attività è obbligatorio.",
+    "EMAIL_REQUIRED": "L’indirizzo e-mail è obbligatorio.",
+    "EMAIL_INVALID": "Inserisci un indirizzo e-mail valido."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "ID attività non valido",
+    "INVALID_ID_DETAIL": "L’URL non contiene un ID attività valido.",
+    "NOT_FOUND": "Attività non trovata",
+    "INVALID_ENTRY": "Dati non validi",
+    "CHECK_FIELDS": "Controlla i campi obbligatori e l’indirizzo e-mail.",
+    "EMPTY_TITLE": "Il titolo dell’attività non può essere vuoto.",
+    "SUCCESS": "Operazione riuscita",
+    "ADDED": "L’attività è stata aggiunta.",
+    "SAVED": "Salvataggio riuscito",
+    "UPDATED": "L’attività è stata aggiornata.",
+    "COMPLETED": "Completata",
+    "REOPENED": "Riaperta",
+    "COMPLETED_DETAIL": "L’attività è stata completata.",
+    "REOPENED_DETAIL": "L’attività è stata riaperta.",
+    "DELETED": "Eliminazione riuscita",
+    "DELETED_DETAIL": "L’attività è stata eliminata.",
+    "NOT_FOUND_DETAIL": "Non esiste alcuna attività con ID {{id}}.",
+    "BULK_DELETED": "Numero di attività eliminate: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Eliminazione multipla",
+    "YES": "Sì",
+    "NO": "No",
+    "BULK_DELETE_MESSAGE": "Vuoi davvero eliminare le attività selezionate ({{count}})?",
+    "DELETE_TASK": "Elimina attività",
+    "DELETE_TASK_MESSAGE": "Vuoi davvero eliminare questa attività?",
+    "UNSAVED_CHANGES": "Modifiche non salvate",
+    "UNSAVED_CHANGES_MESSAGE": "Ci sono modifiche non salvate. Vuoi davvero lasciare questa pagina?",
+    "LEAVE": "Esci",
+    "STAY": "Resta"
+  },
+  "PRIORITY": {
+    "low": "Bassa",
+    "medium": "Media",
+    "high": "Alta"
+  },
+  "STATUS": {
+    "pending": "In attesa",
+    "in_progress": "In corso",
+    "completed": "Completata"
+  },
+  "THEME": {
+    "LIGHT": "Modalità chiara",
+    "DARK": "Modalità scura"
+  },
+  "DETAIL": {
+    "BACK": "Torna all’elenco delle attività",
+    "HEADING": "Dettagli dell’attività",
+    "EDIT": "Modifica attività",
+    "ID": "ID attività",
+    "ASSIGNED_TO": "Assegnata a",
+    "CREATION_DATE": "Data di creazione",
+    "NO_DESCRIPTION": "Nessuna descrizione disponibile.",
+    "DELETE": "Elimina attività",
+    "REOPEN": "Riapri attività",
+    "COMPLETE": "Completa attività",
+    "SAVE": "Salva modifiche",
+    "PRIORITY": "Priorità: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Pagina non trovata",
+    "PAGE_NOT_FOUND_DETAIL": "La pagina richiesta non esiste. Sei stato reindirizzato all’elenco delle attività."
+  },
+  "LANGUAGE": {
+    "SELECT": "Seleziona la lingua"
+  }
+}
