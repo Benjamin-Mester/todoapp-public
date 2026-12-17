@@ -123,5 +123,11 @@
     "TODAY": "Hoje",
     "NEXT_7_DAYS": "Próximos 7 dias",
     "NO_DUE_DATE": "Sem prazo"
+  },
+  "DASHBOARD": {
+    "TITLE": "Painel de tarefas",
+    "TOTAL": "Total de tarefas",
+    "OVERDUE": "Em atraso",
+    "COMPLETION_RATE": "Taxa de conclusão"
   }
 }
