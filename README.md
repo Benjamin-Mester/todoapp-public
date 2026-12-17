@@ -1,11 +1,11 @@
 # TodoApp
 
-![Version](https://img.shields.io/badge/version-1.5.0-blue)
+![Version](https://img.shields.io/badge/version-1.6.0-blue)
 ![Angular](https://img.shields.io/badge/Angular-20-DD0031)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6)
 ![PrimeNG](https://img.shields.io/badge/PrimeNG-20-green)
 ![Languages](https://img.shields.io/badge/languages-7-blue)
-![Tests](https://img.shields.io/badge/tests-172-brightgreen)
+![Tests](https://img.shields.io/badge/tests-187-brightgreen)
 
 A modern multilingual task management application built with
 **Angular, TypeScript, and PrimeNG**.
@@ -43,6 +43,33 @@ No installation or user account is required.
 - Validate required fields and email addresses
 - Automatically persist tasks using browser LocalStorage
 
+### Interactive Task Dashboard
+
+A collapsible dashboard above the task overview provides a real-time summary
+of the complete task collection.
+
+| Indicator | Information and action |
+| --- | --- |
+| Total tasks | Count all tasks; clear search and filters |
+| Pending | Count pending tasks; activate the Pending status filter |
+| In Progress | Count tasks in progress; activate the In Progress status filter |
+| Completed | Count completed tasks; activate the Completed status filter |
+| Overdue | Count overdue open tasks; activate the overdue date filter |
+| Due today | Count tasks due today; activate the today date filter |
+| Completion rate | Percentage of completed tasks with a visual progress bar |
+
+- Automatically update statistics after changes to the task collection
+- Calculate statistics independently of the currently visible task list
+- Dashboard shortcuts replace existing search and filter criteria while preserving the selected sort order
+- Highlight the dashboard indicator corresponding to the active filter, when applicable
+- Preserve selection safety when changing filters
+- Disable dashboard filter shortcuts during inline editing to protect unsaved changes
+- Review local calendar dates periodically; defer date-based visibility changes during inline editing
+- Responsive grid layout with a collapsible dashboard
+- Keyboard-accessible controls and light and dark mode compatibility
+- Localized labels and percentage formatting across all seven supported languages
+- Display a zero completion rate when no tasks exist
+
 ### Global Task Search
 
 - Real-time search across task titles, full descriptions, email addresses, assignees, and requesters
@@ -73,7 +100,7 @@ Five dropdown filters can be combined with each other and the global search:
 - Search and filters are temporarily disabled during inline editing to protect unsaved changes
 
 The stored task data is not changed by search or filtering.
-If the application remains open overnight, refresh the page to update relative date filters.
+The application periodically checks for a change of local calendar date and refreshes relative date filters, deferring changes while an inline editor is open.
 
 ### Interactive Column Sorting
 
@@ -234,7 +261,8 @@ application state, routing, and persistent storage.
 | Component | Responsibility |
 | --- | --- |
 | App | Root component, language initialization and router outlet |
-| TaskManagerComponent | Task overview, modal task creation, reactive search, filtering, sorting, and management |
+| TaskManagerComponent | Task overview, modal task creation, reactive search, filtering, sorting, dashboard integration, and management |
+| TaskDashboard | Reusable standalone dashboard with reactive statistics and interactive filter shortcuts |
 | TaskDetail | Dedicated task detail and editing view |
 | LanguageSelector | Reusable language dropdown with flags and native names |
 
@@ -253,6 +281,7 @@ application state, routing, and persistent storage.
 | Task model | TypeScript interfaces and enums |
 | Task filter utility | Pure functions for global search, person options, and combined task filtering |
 | Task sort utility | Pure, locale-aware sorting and semantic ordering of task fields |
+| Task dashboard statistics utility | Pure calculation of task totals, status counts, date-based counts, and completion ratio |
 | Filter toolbar stylesheet | Dedicated responsive styling for search and filter controls |
 | Application configuration | Global providers and library configuration |
 | Router configuration | Navigation and route handling |
@@ -273,6 +302,14 @@ selected filters, and sort state. The filtering and sorting utilities
 operate without mutating the stored tasks. The filter toolbar is styled
 in a separate stylesheet, keeping the component styles within the
 configured build budget without increasing the budget limits.
+
+TaskDashboard receives the full task collection and reference date through
+signal inputs. Its computed signals derive the displayed statistics, and
+an output event communicates selected shortcuts to TaskManagerComponent.
+The dashboard statistics utility reuses the established date-filter logic.
+A periodic calendar-date check runs outside the Angular zone; the timer is
+cleaned up using DestroyRef when the task manager is destroyed. Percentages
+are formatted according to the current interface language using Intl.NumberFormat.
 
 Flag graphics are included locally; see
 [flag attribution](public/flags/README.txt),
@@ -320,6 +357,12 @@ todoapp-public/
 │   │   │   ├── task.spec.ts
 │   │   │   ├── theme.ts
 │   │   │   └── theme.spec.ts
+│   │   ├── task-dashboard/
+│   │   │   ├── task-dashboard.ts
+│   │   │   ├── task-dashboard.html
+│   │   │   ├── task-dashboard.css
+│   │   │   ├── task-dashboard-stats.ts
+│   │   │   └── task-dashboard-stats.spec.ts
 │   │   ├── task-detail/
 │   │   │   ├── task-detail.ts
 │   │   │   ├── task-detail.html
@@ -423,7 +466,8 @@ dist/todoapp/
 
 The application includes automated tests for services,
 components, routing, navigation guards, language management,
-theme management, search, filtering, sorting, and translation resources.
+theme management, search, filtering, sorting, dashboard statistics and
+integration, and translation resources.
 
 ### Angular Unit Tests
 
@@ -449,12 +493,13 @@ The translation tests verify:
 - Availability of translation keys referenced by the application
 - Availability of dynamic task status and priority translations
 
-### Test Suite – Version 1.5.0
+### Test Suite – Version 1.6.0
 
 | Test suite | Number of tests |
 | --- | ---: |
 | App and routing | 4 |
-| TaskManagerComponent | 38 |
+| TaskManagerComponent | 47 |
+| Task dashboard statistics | 6 |
 | Task filtering utilities | 22 |
 | Task sorting utilities | 8 |
 | TaskDetail | 38 |
@@ -463,9 +508,9 @@ The translation tests verify:
 | LanguageService | 18 |
 | LanguageSelector | 6 |
 | UnsavedChangesGuard | 4 |
-| **Angular unit tests** | **167** |
+| **Angular unit tests** | **182** |
 | Translation consistency | 5 |
-| **Total** | **172** |
+| **Total** | **187** |
 
 The suite covers all seven supported languages, persistence of language
 preferences, fallback behavior, calendar localization, native language
@@ -484,8 +529,15 @@ ascending, descending, and original-order sorting. They also verify
 that filtering and sorting preserve the original tasks and protect
 unsaved inline edits.
 
-The current suite contains 167 Angular unit tests across ten test
-files and 5 additional translation tests, for a total of 172
+Dashboard tests cover empty task lists, status counts, overdue open tasks,
+tasks due today, completion ratios, and non-mutation of task data.
+Integration tests verify the complete-list statistics, filter shortcuts,
+sort preservation, updates after task creation or removal from the list,
+inline-editing protection, dashboard expansion and collapse, localized
+labels and percentages, and selection safety.
+
+The current suite contains 182 Angular unit tests across eleven test
+files and 5 additional translation tests, for a total of 187
 automated tests.
 
 ### Testing History
@@ -498,6 +550,7 @@ automated tests.
 | v1.3.1 | 101 |
 | v1.4.0 | 119 |
 | v1.5.0 | 172 |
+| v1.6.0 | 187 |
 
 The expanded test suite helps prevent regressions and supports
 the continuous development of the application.
@@ -560,6 +613,22 @@ npx ng deploy --base-href=/todoapp-public/
 The compiled application is published to the gh-pages branch.
 
 ## 📋 Release History
+
+### v1.6.0 – Interactive Task Dashboard
+
+- Interactive dashboard showing six task counts and a completion-rate progress bar
+- Counts based on the full task list, independent of filters
+- Dashboard shortcuts integrated with existing search and filter controls
+- Preserve sorting and safely deselect tasks hidden by a filter
+- Overdue counts exclude completed tasks; date comparisons use local calendar days
+- Periodic date refresh with timer cleanup and inline-editing protection
+- Collapsible, responsive dashboard with accessible controls
+- Seven translated interfaces and locale-aware percentage formatting
+- Dedicated standalone component and pure statistics utility
+- 15 additional automated tests: 6 statistics tests and 9 integration tests
+- A total of 187 automated tests (182 Angular unit tests and 5 translation tests)
+- No additional npm dependencies required
+- Continued use of Angular 20
 
 ### v1.5.0 – Advanced Task Search, Filtering and Sorting
 
@@ -699,7 +768,7 @@ Potential future improvements include:
 
 - Task grouping
 - Additional interface languages as needed
-- Dashboard and task statistics
+- Further dashboard enhancements and optional visual reports
 - Task categories and tags
 - Data import and export
 - Improved accessibility
