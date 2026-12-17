@@ -1,0 +1,97 @@
+/* Global task search */
+.task-search-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.task-search-field {
+  flex: 1 1 24rem;
+  min-width: 0;
+  max-width: 42rem;
+}
+
+.task-search-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.task-search-input {
+  position: relative;
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.task-search-input > i {
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.task-search-input > input {
+  width: 100%;
+  padding-left: 2.4rem;
+  box-sizing: border-box;
+}
+
+.task-search-count {
+  padding: 0.55rem 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .task-search-field {
+    max-width: none;
+  }
+}
+
+/* Status and priority filters */
+.task-filter-field {
+  flex: 1 1 10rem;
+  min-width: 0;
+  max-width: 16rem;
+}
+
+.task-filter-select {
+  width: 100%;
+  min-height: 2.5rem;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--p-form-field-color, #1f2937);
+  background: var(--p-form-field-background, #ffffff);
+  border: 1px solid var(--p-form-field-border-color, #cbd5e1);
+  border-radius: var(--p-form-field-border-radius, 6px);
+}
+
+.task-filter-select:focus-visible {
+  outline: 2px solid var(--p-primary-color, #059669);
+  outline-offset: 2px;
+}
+
+.task-filter-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.task-manager-page.dark-mode .task-filter-select {
+  color-scheme: dark;
+  color: #f1f5f9;
+  background: #1e293b;
+  border-color: #475569;
+}
+
+@media (max-width: 640px) {
+  .task-filter-field {
+    max-width: none;
+  }
+}

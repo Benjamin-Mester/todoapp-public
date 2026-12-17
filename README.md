@@ -1,11 +1,11 @@
 # TodoApp
 
-![Version](https://img.shields.io/badge/version-1.4.0-blue)
+![Version](https://img.shields.io/badge/version-1.5.0-blue)
 ![Angular](https://img.shields.io/badge/Angular-20-DD0031)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6)
 ![PrimeNG](https://img.shields.io/badge/PrimeNG-20-green)
 ![Languages](https://img.shields.io/badge/languages-7-blue)
-![Tests](https://img.shields.io/badge/tests-119-brightgreen)
+![Tests](https://img.shields.io/badge/tests-172-brightgreen)
 
 A modern multilingual task management application built with
 **Angular, TypeScript, and PrimeNG**.
@@ -42,6 +42,62 @@ No installation or user account is required.
 - Select and delete multiple tasks with confirmation
 - Validate required fields and email addresses
 - Automatically persist tasks using browser LocalStorage
+
+### Global Task Search
+
+- Real-time search across task titles, full descriptions, email addresses, assignees, and requesters
+- Case-insensitive and accent-insensitive matching
+- Multiple search terms combined across searchable fields
+- Dynamic result counter showing matching tasks and the total task count
+- Clear the search independently of the other filters
+
+### Advanced Task Filtering
+
+Five dropdown filters can be combined with each other and the global search:
+
+| Filter | Available selections |
+| --- | --- |
+| Status | All statuses, Pending, In Progress, Completed |
+| Priority | All priorities, Low, Medium, High |
+| Assigned to | All assignees, Unassigned, existing assignees |
+| Task from | All requesters, No requester, existing requesters |
+| Due date | All due dates, overdue open tasks, due today, next 7 days, no due date |
+
+- Assignee and requester options are generated from the stored tasks
+- Overdue dates are evaluated by local calendar day and exclude completed tasks
+- The next seven days include today and the following six days
+- Reset all search and filter criteria with one action
+- Distinguish an empty task list from a search or filter with no matching tasks
+- Automatically deselect hidden tasks and restrict bulk deletion to visible tasks
+- Translated filter labels and messages in all seven supported languages
+- Search and filters are temporarily disabled during inline editing to protect unsaved changes
+
+The stored task data is not changed by search or filtering.
+If the application remains open overnight, refresh the page to update relative date filters.
+
+### Interactive Column Sorting
+
+Click any sortable table header to cycle through ascending, descending,
+and original task order.
+
+| Column | Sorting behavior |
+| --- | --- |
+| Task title | Locale-aware alphabetical and natural numeric ordering |
+| Description | Locale-aware alphabetical ordering |
+| E-Mail | Locale-aware alphabetical ordering |
+| Priority | Low → Medium → High |
+| Assigned to | Locale-aware alphabetical ordering |
+| Task from | Locale-aware alphabetical ordering |
+| Due date | Chronological ordering |
+| Status | Pending → In Progress → Completed |
+
+- Sort the currently visible tasks without mutating the original stored list
+- Missing values remain at the end in both sort directions
+- Equal values retain their original relative order
+- Preserve task selections when changing the sort order
+- Resetting the search and filters preserves the selected sort order
+- Accessible table header buttons and sort state indicators
+- Disable sorting while inline editing is in progress
 
 ### Task Creation Dialog
 
@@ -178,7 +234,7 @@ application state, routing, and persistent storage.
 | Component | Responsibility |
 | --- | --- |
 | App | Root component, language initialization and router outlet |
-| TaskManagerComponent | Task overview, modal task creation and management |
+| TaskManagerComponent | Task overview, modal task creation, reactive search, filtering, sorting, and management |
 | TaskDetail | Dedicated task detail and editing view |
 | LanguageSelector | Reusable language dropdown with flags and native names |
 
@@ -195,6 +251,9 @@ application state, routing, and persistent storage.
 | Layer | Responsibility |
 | --- | --- |
 | Task model | TypeScript interfaces and enums |
+| Task filter utility | Pure functions for global search, person options, and combined task filtering |
+| Task sort utility | Pure, locale-aware sorting and semantic ordering of task fields |
+| Filter toolbar stylesheet | Dedicated responsive styling for search and filter controls |
 | Application configuration | Global providers and library configuration |
 | Router configuration | Navigation and route handling |
 | Navigation guard | Protection against losing unsaved changes |
@@ -207,6 +266,13 @@ The shared LanguageService serves all instances of LanguageSelector.
 The service coordinates ngx-translate, PrimeNG calendar localization,
 LocalStorage persistence, and the HTML document language attribute.
 The previous English/French-only toggle has been removed.
+
+The task overview uses Angular signals and computed values to derive
+the visible task list from the complete task list, search query,
+selected filters, and sort state. The filtering and sorting utilities
+operate without mutating the stored tasks. The filter toolbar is styled
+in a separate stylesheet, keeping the component styles within the
+configured build budget without increasing the budget limits.
 
 Flag graphics are included locally; see
 [flag attribution](public/flags/README.txt),
@@ -263,7 +329,12 @@ todoapp-public/
 │   │   │   ├── task-manager.ts
 │   │   │   ├── task-manager.html
 │   │   │   ├── task-manager.css
-│   │   │   └── task-manager.spec.ts
+│   │   │   ├── task-manager.spec.ts
+│   │   │   ├── task-filter.ts
+│   │   │   ├── task-filter.spec.ts
+│   │   │   ├── task-filter-toolbar.css
+│   │   │   ├── task-sort.ts
+│   │   │   └── task-sort.spec.ts
 │   │   ├── todo/
 │   │   ├── app.ts
 │   │   ├── app.html
@@ -352,7 +423,7 @@ dist/todoapp/
 
 The application includes automated tests for services,
 components, routing, navigation guards, language management,
-theme management, and translation resources.
+theme management, search, filtering, sorting, and translation resources.
 
 ### Angular Unit Tests
 
@@ -378,21 +449,23 @@ The translation tests verify:
 - Availability of translation keys referenced by the application
 - Availability of dynamic task status and priority translations
 
-### Test Suite – Version 1.4.0
+### Test Suite – Version 1.5.0
 
 | Test suite | Number of tests |
 | --- | ---: |
 | App and routing | 4 |
-| TaskManagerComponent | 15 |
+| TaskManagerComponent | 38 |
+| Task filtering utilities | 22 |
+| Task sorting utilities | 8 |
 | TaskDetail | 38 |
 | TaskService | 17 |
 | ThemeService | 12 |
 | LanguageService | 18 |
 | LanguageSelector | 6 |
 | UnsavedChangesGuard | 4 |
-| **Angular unit tests** | **114** |
+| **Angular unit tests** | **167** |
 | Translation consistency | 5 |
-| **Total** | **119** |
+| **Total** | **172** |
 
 The suite covers all seven supported languages, persistence of language
 preferences, fallback behavior, calendar localization, native language
@@ -404,8 +477,16 @@ successful task creation, and preservation of unsaved input when the
 language changes. Existing task-management, navigation, and theme tests
 remain in place.
 
-The current suite contains 114 Angular unit tests across eight test
-files and 5 additional translation tests.
+The search, filtering, and sorting tests cover accent-insensitive search,
+multiple search terms, combined filters, calendar-date comparisons,
+dynamic person options, no-match states, selection safety, and
+ascending, descending, and original-order sorting. They also verify
+that filtering and sorting preserve the original tasks and protect
+unsaved inline edits.
+
+The current suite contains 167 Angular unit tests across ten test
+files and 5 additional translation tests, for a total of 172
+automated tests.
 
 ### Testing History
 
@@ -416,6 +497,7 @@ files and 5 additional translation tests.
 | v1.3.0 | 96 |
 | v1.3.1 | 101 |
 | v1.4.0 | 119 |
+| v1.5.0 | 172 |
 
 The expanded test suite helps prevent regressions and supports
 the continuous development of the application.
@@ -478,6 +560,28 @@ npx ng deploy --base-href=/todoapp-public/
 The compiled application is published to the gh-pages branch.
 
 ## 📋 Release History
+
+### v1.5.0 – Advanced Task Search, Filtering and Sorting
+
+- Global real-time task search with case-insensitive and accent-insensitive matching
+- Multiple search terms and a dynamic result counter
+- Five combinable filters for status, priority, assignee, requester, and due date
+- Dynamic person options derived from existing tasks
+- Overdue, today, next seven days, and no-due-date selections
+- Reset all search and filter criteria with one action
+- Three-state sorting across eight table columns
+- Locale-aware text sorting, semantic priority and status ordering, and chronological date sorting
+- Missing values remain last in both sort directions
+- Preservation of the original stored task order
+- Protection against accidental bulk deletion of hidden tasks
+- Search, filtering, and sorting disabled during inline editing
+- Full multilingual support across seven languages
+- Dedicated filtering and sorting utilities
+- Separate filter toolbar stylesheet; component CSS budget respected without raising the limits
+- 53 additional automated tests
+- A total of 172 automated tests (167 Angular unit tests and 5 translation tests)
+- No additional npm dependencies required
+- Continued use of Angular 20
 
 ### v1.4.0 – Extended Multilingual Support
 
@@ -593,7 +697,6 @@ for published versions.
 
 Potential future improvements include:
 
-- Planned for v1.5.0: task searching, sorting, and filtering
 - Task grouping
 - Additional interface languages as needed
 - Dashboard and task statistics

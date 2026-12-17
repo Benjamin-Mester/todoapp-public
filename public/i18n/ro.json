@@ -102,5 +102,26 @@
   },
   "LANGUAGE": {
     "SELECT": "Selectează limba"
+  },
+  "SEARCH": {
+    "LABEL": "Caută sarcini",
+    "PLACEHOLDER": "Caută după titlu, descriere, e-mail sau persoane…",
+    "CLEAR": "Șterge căutarea",
+    "RESULT_COUNT": "{{visible}} din {{total}} sarcini",
+    "NO_RESULTS": "Nu s-au găsit sarcini corespunzătoare."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Toate stările",
+    "ALL_PRIORITIES": "Toate prioritățile",
+    "RESET": "Resetează filtrele",
+    "ALL_ASSIGNEES": "Toate persoanele desemnate",
+    "UNASSIGNED": "Neatribuită",
+    "ALL_REQUESTERS": "Toți solicitanții",
+    "NO_REQUESTER": "Fără solicitant",
+    "ALL_DATES": "Toate termenele",
+    "OVERDUE": "Întârziate (sarcini deschise)",
+    "TODAY": "Astăzi",
+    "NEXT_7_DAYS": "Următoarele 7 zile",
+    "NO_DUE_DATE": "Fără termen"
   }
 }

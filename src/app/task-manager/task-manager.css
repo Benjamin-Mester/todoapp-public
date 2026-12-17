@@ -274,3 +274,26 @@ tr.task-clickable:not(.task-highlighted):hover > td {
   padding: 0;
   flex-shrink: 0;
 }
+
+/* Keyboard-accessible sortable table headers */
+.task-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.task-sort-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.task-sort-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}

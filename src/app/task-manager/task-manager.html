@@ -347,11 +347,161 @@
     </p-dialog>
 
 
+    <!-- Global search and result count -->
+    <div class="task-search-toolbar">
+      <div class="task-search-field">
+        <label for="taskSearch" class="block mb-2 font-semibold">
+          {{ 'SEARCH.LABEL' | translate }}
+        </label>
+
+        <div class="task-search-controls">
+          <span class="task-search-input">
+            <i class="pi pi-search" aria-hidden="true"></i>
+            <input
+              #taskSearchInput
+              id="taskSearch"
+              data-testid="task-search-input"
+              pInputText
+              type="search"
+              [placeholder]="'SEARCH.PLACEHOLDER' | translate"
+              [value]="searchQuery()"
+              [disabled]="editingTaskId !== null"
+              (input)="setSearchQuery(taskSearchInput.value)"
+            />
+          </span>
+
+          <p-button
+            data-testid="clear-task-search"
+            type="button"
+            icon="pi pi-times"
+            [label]="'SEARCH.CLEAR' | translate"
+            severity="secondary"
+            [outlined]="true"
+            [disabled]="!searchQuery() || editingTaskId !== null"
+            (onClick)="clearSearch()">
+          </p-button>
+        </div>
+      </div>
+
+      <div class="task-filter-field">
+        <label for="taskStatusFilter" class="block mb-2 font-semibold">
+          {{ 'OVERVIEW.STATUS' | translate }}
+        </label>
+        <select
+          #statusSelect
+          id="taskStatusFilter"
+          data-testid="task-status-filter"
+          class="task-filter-select"
+          [value]="statusFilter() ?? ''"
+          [disabled]="editingTaskId !== null"
+          (change)="setStatusFilter(statusSelect.value)">
+          <option value="">{{ 'FILTER.ALL_STATUSES' | translate }}</option>
+          @for (option of statusOptions; track option.value) {
+            <option [value]="option.value">{{ option.label | translate }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="task-filter-field">
+        <label for="taskPriorityFilter" class="block mb-2 font-semibold">
+          {{ 'OVERVIEW.PRIORITY' | translate }}
+        </label>
+        <select
+          #prioritySelect
+          id="taskPriorityFilter"
+          data-testid="task-priority-filter"
+          class="task-filter-select"
+          [value]="priorityFilter() ?? ''"
+          [disabled]="editingTaskId !== null"
+          (change)="setPriorityFilter(prioritySelect.value)">
+          <option value="">{{ 'FILTER.ALL_PRIORITIES' | translate }}</option>
+          @for (option of priorityOptions; track option.value) {
+            <option [value]="option.value">{{ option.label | translate }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="task-filter-field">
+        <label for="taskAssignedFilter" class="block mb-2 font-semibold">
+          {{ 'DETAIL.ASSIGNED_TO' | translate }}
+        </label>
+        <select
+          #assignedSelect
+          id="taskAssignedFilter"
+          data-testid="task-assigned-filter"
+          class="task-filter-select"
+          [value]="personFilterValue(assignedFilter())"
+          [disabled]="editingTaskId !== null"
+          (change)="setPersonFilter('assignedTo', assignedSelect.value)">
+          <option value="">{{ 'FILTER.ALL_ASSIGNEES' | translate }}</option>
+          <option value="person:">{{ 'FILTER.UNASSIGNED' | translate }}</option>
+          @for (person of assignedOptions(); track person) {
+            <option [value]="personFilterValue(person)" [selected]="assignedFilter() === person">{{ person }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="task-filter-field">
+        <label for="taskRequesterFilter" class="block mb-2 font-semibold">
+          {{ 'OVERVIEW.TASK_FROM' | translate }}
+        </label>
+        <select
+          #requesterSelect
+          id="taskRequesterFilter"
+          data-testid="task-requester-filter"
+          class="task-filter-select"
+          [value]="personFilterValue(requesterFilter())"
+          [disabled]="editingTaskId !== null"
+          (change)="setPersonFilter('taskFrom', requesterSelect.value)">
+          <option value="">{{ 'FILTER.ALL_REQUESTERS' | translate }}</option>
+          <option value="person:">{{ 'FILTER.NO_REQUESTER' | translate }}</option>
+          @for (person of requesterOptions(); track person) {
+            <option [value]="personFilterValue(person)" [selected]="requesterFilter() === person">{{ person }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="task-filter-field">
+        <label for="taskDueFilter" class="block mb-2 font-semibold">
+          {{ 'OVERVIEW.DUE_DATE' | translate }}
+        </label>
+        <select
+          #dueSelect
+          id="taskDueFilter"
+          data-testid="task-due-filter"
+          class="task-filter-select"
+          [value]="dueFilter() ?? ''"
+          [disabled]="editingTaskId !== null"
+          (change)="setDueFilter(dueSelect.value)">
+          <option value="">{{ 'FILTER.ALL_DATES' | translate }}</option>
+          @for (option of dueOptions; track option.value) {
+            <option [value]="option.value">{{ option.label | translate }}</option>
+          }
+        </select>
+      </div>
+
+      <p-button
+        data-testid="reset-task-filters"
+        type="button"
+        icon="pi pi-filter-slash"
+        [label]="'FILTER.RESET' | translate"
+        severity="secondary"
+        [outlined]="true"
+        [disabled]="(!searchQuery() && !hasActiveFilters()) || editingTaskId !== null"
+        (onClick)="resetFilters()">
+      </p-button>
+
+      <span class="task-search-count" data-testid="task-search-count"
+        role="status" aria-live="polite">
+        {{ 'SEARCH.RESULT_COUNT' | translate: { visible: visibleTasks().length, total: tasks.length } }}
+      </span>
+    </div>
+
     <!-- =========================================================
          TASK TABLE
          ========================================================= -->
     <p-table
-      [value]="tasks"
+      [value]="visibleTasks()"
       [tableStyle]="{
         'min-width': '74rem'
       }"
@@ -367,36 +517,84 @@
 
           <th></th>
 
-          <th>
-            {{ 'OVERVIEW.TITLE' | translate }}
+          <th scope="col" [attr.aria-sort]="sortAria('name')">
+            <button type="button" class="task-sort-button"
+              data-testid="sort-name"
+              [disabled]="editingTaskId !== null"
+              (click)="toggleSort('name')">
+              {{ 'OVERVIEW.TITLE' | translate }}
+              <i [class]="sortIcon('name')" aria-hidden="true"></i>
+            </button>
           </th>
 
-          <th class="task-description-column">
-            {{ 'OVERVIEW.DESCRIPTION' | translate }}
+          <th class="task-description-column" scope="col" [attr.aria-sort]="sortAria('description')">
+            <button type="button" class="task-sort-button"
+              data-testid="sort-description"
+              [disabled]="editingTaskId !== null"
+              (click)="toggleSort('description')">
+              {{ 'OVERVIEW.DESCRIPTION' | translate }}
+              <i [class]="sortIcon('description')" aria-hidden="true"></i>
+            </button>
           </th>
 
-          <th>
-            {{ 'OVERVIEW.EMAIL' | translate }}
+          <th scope="col" [attr.aria-sort]="sortAria('email')">
+            <button type="button" class="task-sort-button"
+              data-testid="sort-email"
+              [disabled]="editingTaskId !== null"
+              (click)="toggleSort('email')">
+              {{ 'OVERVIEW.EMAIL' | translate }}
+              <i [class]="sortIcon('email')" aria-hidden="true"></i>
+            </button>
           </th>
 
-          <th>
-            {{ 'OVERVIEW.PRIORITY' | translate }}
+          <th scope="col" [attr.aria-sort]="sortAria('priority')">
+            <button type="button" class="task-sort-button"
+              data-testid="sort-priority"
+              [disabled]="editingTaskId !== null"
+              (click)="toggleSort('priority')">
+              {{ 'OVERVIEW.PRIORITY' | translate }}
+              <i [class]="sortIcon('priority')" aria-hidden="true"></i>
+            </button>
           </th>
 
-          <th>
-            {{ 'OVERVIEW.ASSIGNED_TO' | translate }}
+          <th scope="col" [attr.aria-sort]="sortAria('assignedTo')">
+            <button type="button" class="task-sort-button"
+              data-testid="sort-assignedTo"
+              [disabled]="editingTaskId !== null"
+              (click)="toggleSort('assignedTo')">
+              {{ 'OVERVIEW.ASSIGNED_TO' | translate }}
+              <i [class]="sortIcon('assignedTo')" aria-hidden="true"></i>
+            </button>
           </th>
 
-          <th>
-            {{ 'OVERVIEW.TASK_FROM' | translate }}
+          <th scope="col" [attr.aria-sort]="sortAria('taskFrom')">
+            <button type="button" class="task-sort-button"
+              data-testid="sort-taskFrom"
+              [disabled]="editingTaskId !== null"
+              (click)="toggleSort('taskFrom')">
+              {{ 'OVERVIEW.TASK_FROM' | translate }}
+              <i [class]="sortIcon('taskFrom')" aria-hidden="true"></i>
+            </button>
           </th>
 
-          <th>
-            {{ 'OVERVIEW.DUE_DATE' | translate }}
+          <th scope="col" [attr.aria-sort]="sortAria('dueDate')">
+            <button type="button" class="task-sort-button"
+              data-testid="sort-dueDate"
+              [disabled]="editingTaskId !== null"
+              (click)="toggleSort('dueDate')">
+              {{ 'OVERVIEW.DUE_DATE' | translate }}
+              <i [class]="sortIcon('dueDate')" aria-hidden="true"></i>
+            </button>
           </th>
 
-          <th>
-            {{ 'OVERVIEW.STATUS' | translate }}
+          <th scope="col" [attr.aria-sort]="sortAria('status')">
+            <button type="button" class="task-sort-button"
+              data-testid="sort-status"
+              [disabled]="editingTaskId !== null"
+              (click)="toggleSort('status')">
+              {{ 'OVERVIEW.STATUS' | translate }}
+              <i [class]="sortIcon('status')" aria-hidden="true"></i>
+            </button>
           </th>
 
           <th class="task-actions-column">
@@ -854,9 +1052,9 @@
 
         <tr>
 
-          <td colspan="10">
+          <td colspan="10" data-testid="task-empty-message">
 
-            {{ 'OVERVIEW.EMPTY' | translate }}
+            {{ (hasActiveFilters() ? 'SEARCH.NO_RESULTS' : 'OVERVIEW.EMPTY') | translate }}
 
           </td>
 

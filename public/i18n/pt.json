@@ -102,5 +102,26 @@
   },
   "LANGUAGE": {
     "SELECT": "Selecionar idioma"
+  },
+  "SEARCH": {
+    "LABEL": "Pesquisar tarefas",
+    "PLACEHOLDER": "Pesquisar título, descrição, e-mail ou pessoas…",
+    "CLEAR": "Limpar pesquisa",
+    "RESULT_COUNT": "{{visible}} de {{total}} tarefas",
+    "NO_RESULTS": "Não foram encontradas tarefas correspondentes."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Todos os estados",
+    "ALL_PRIORITIES": "Todas as prioridades",
+    "RESET": "Repor filtros",
+    "ALL_ASSIGNEES": "Todos os responsáveis",
+    "UNASSIGNED": "Por atribuir",
+    "ALL_REQUESTERS": "Todos os solicitantes",
+    "NO_REQUESTER": "Sem solicitante",
+    "ALL_DATES": "Todos os prazos",
+    "OVERDUE": "Em atraso (tarefas abertas)",
+    "TODAY": "Hoje",
+    "NEXT_7_DAYS": "Próximos 7 dias",
+    "NO_DUE_DATE": "Sem prazo"
   }
 }

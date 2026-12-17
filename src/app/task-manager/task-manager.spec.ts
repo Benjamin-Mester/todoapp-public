@@ -24,6 +24,7 @@ import { TaskInterface, TaskPriority, TaskStatus } from '../task.model';
 import { LanguageService } from '../services/language';
 
 import { By } from '@angular/platform-browser';
+import { vi } from 'vitest';
 
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
@@ -61,7 +62,10 @@ describe('TaskManagerComponent', () => {
           provide: TaskService,
           useValue: {
             getTasks: () => [...storedTasks],
-            addTask: (task: TaskInterface) => storedTasks.push(task)
+            addTask: (task: TaskInterface) => storedTasks.push(task),
+            deleteTasks: (ids: number[]) => {
+              storedTasks = storedTasks.filter(task => !ids.includes(task.id));
+            }
           }
         },
 
@@ -424,5 +428,485 @@ describe('TaskManagerComponent', () => {
   }
 
 });
+
+
+  // ============================================================
+  // GLOBAL TASK SEARCH
+  // ============================================================
+
+  function seedSearchTasks(): void {
+    storedTasks = [
+      {
+        id: 101,
+        name: 'Prepare invoice',
+        description: 'Check the final amount',
+        email: 'alex@example.com',
+        assignedTo: 'Alex',
+        taskFrom: 'Maria',
+        creationDate: new Date(2026, 11, 17),
+        dueDate: null,
+        status: TaskStatus.Pending,
+        priority: TaskPriority.High
+      },
+      {
+        id: 102,
+        name: 'Review application',
+        description: 'Inspect the code',
+        email: 'dev@example.com',
+        assignedTo: 'Benjamin',
+        creationDate: new Date(2026, 11, 17),
+        dueDate: null,
+        status: TaskStatus.Pending,
+        priority: TaskPriority.Medium
+      }
+    ];
+    component.tasks = [...storedTasks];
+    fixture.detectChanges();
+  }
+
+  function searchInput(): HTMLInputElement {
+    return fixture.nativeElement.querySelector('[data-testid="task-search-input"]');
+  }
+
+  function enterSearch(value: string): void {
+    const input = searchInput();
+    input.value = value;
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+  }
+
+  function registerSearchTranslations(): void {
+    const translate = TestBed.inject(TranslateService);
+    const language = TestBed.inject(LanguageService).language();
+
+    translate.setTranslation(language, {
+      SEARCH: {
+        LABEL: 'Search tasks',
+        PLACEHOLDER: 'Search tasks...',
+        CLEAR: 'Clear search',
+        RESULT_COUNT: '{{visible}} of {{total}} tasks',
+        NO_RESULTS: 'No matching tasks'
+      },
+      OVERVIEW: { EMPTY: 'No tasks available yet.' }
+    }, true);
+
+    fixture.detectChanges();
+  }
+
+  it('should filter rendered rows and show the result count without changing stored tasks', () => {
+    seedSearchTasks();
+    registerSearchTranslations();
+
+    expect(rowActionButtons().length).toBe(8);
+
+    enterSearch('  ALEX  ');
+
+    expect(component.visibleTasks().map(task => task.id)).toEqual([101]);
+    expect(rowActionButtons().length).toBe(4);
+    expect(component.tasks.length).toBe(2);
+    expect(storedTasks.length).toBe(2);
+    expect(fixture.nativeElement.querySelector('[data-testid="task-search-count"]').textContent)
+      .toContain('1 of 2 tasks');
+  });
+
+  it('should restore all rows when clearing the search', () => {
+    seedSearchTasks();
+    enterSearch('invoice');
+
+    const clearButton: HTMLButtonElement = fixture.nativeElement.querySelector(
+      '[data-testid="clear-task-search"] button'
+    );
+    clearButton.click();
+    fixture.detectChanges();
+
+    expect(component.searchQuery()).toBe('');
+    expect(searchInput().value).toBe('');
+    expect(component.visibleTasks().length).toBe(2);
+    expect(rowActionButtons().length).toBe(8);
+  });
+
+  it('should distinguish no search matches from an empty task list', () => {
+    seedSearchTasks();
+    registerSearchTranslations();
+    enterSearch('notfound');
+
+    expect(component.visibleTasks()).toEqual([]);
+    expect(fixture.nativeElement.querySelector('[data-testid="task-empty-message"]').textContent)
+      .toContain('No matching tasks');
+
+    component.tasks = [];
+    component.clearSearch();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[data-testid="task-empty-message"]').textContent)
+      .toContain('No tasks available yet.');
+  });
+
+  it('should deselect only rows hidden by a search', () => {
+    seedSearchTasks();
+    component.getSelectionControl(101).setValue(true);
+    component.getSelectionControl(102).setValue(true);
+
+    enterSearch('invoice');
+
+    expect(component.getSelectionControl(101).value).toBe(true);
+    expect(component.getSelectionControl(102).value).toBe(false);
+  });
+
+  it('should exclude hidden rows from bulk deletion even if a stale selection exists', () => {
+    seedSearchTasks();
+    enterSearch('invoice');
+
+    component.getSelectionControl(101).setValue(true);
+    // Simulate an unexpected stale selection outside the visible table.
+    component.getSelectionControl(102).setValue(true);
+
+    const confirmationService = TestBed.inject(ConfirmationService);
+    const confirmSpy = vi.spyOn(confirmationService, 'confirm');
+
+    try {
+      component.deleteTask(101);
+      expect(confirmSpy).toHaveBeenCalledTimes(1);
+
+      const confirmation = confirmSpy.mock.calls[0][0];
+      expect(confirmation.accept).toBeTruthy();
+      confirmation.accept?.();
+
+      expect(storedTasks.map(task => task.id)).toEqual([102]);
+      expect(component.tasks.map(task => task.id)).toEqual([102]);
+    } finally {
+      confirmSpy.mockRestore();
+    }
+  });
+
+  it('should disable search during inline editing to preserve unsaved input', () => {
+    seedSearchTasks();
+    enterSearch('invoice');
+
+    component.startEdit(101);
+    component.editForm.controls.title.setValue('Unsaved title');
+    fixture.detectChanges();
+
+    expect(searchInput().disabled).toBe(true);
+    component.setSearchQuery('application');
+
+    expect(component.searchQuery()).toBe('invoice');
+    expect(component.editForm.controls.title.value).toBe('Unsaved title');
+    expect(component.editingTaskId).toBe(101);
+
+    component.cancelEdit();
+    fixture.detectChanges();
+    expect(searchInput().disabled).toBe(false);
+  });
+
+
+
+  // ============================================================
+  // STATUS AND PRIORITY FILTERS
+  // ============================================================
+
+  function seedFilterTasks(): void {
+    seedSearchTasks();
+    storedTasks = [
+      storedTasks[0],
+      { ...storedTasks[1], status: TaskStatus.Completed },
+      { ...storedTasks[0], id: 103, name: 'Archive invoice',
+        status: TaskStatus.Completed, priority: TaskPriority.High }
+    ];
+    component.tasks = [...storedTasks];
+    fixture.detectChanges();
+  }
+
+  function filterSelect(kind: 'status' | 'priority'): HTMLSelectElement {
+    return fixture.nativeElement.querySelector('[data-testid="task-' + kind + '-filter"]');
+  }
+
+  function chooseFilter(kind: 'status' | 'priority', value: string): void {
+    const select = filterSelect(kind);
+    select.value = value;
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+  }
+
+  it('should display all rows initially and filter by status', () => {
+    seedFilterTasks();
+    expect(filterSelect('status').value).toBe('');
+    expect(filterSelect('priority').value).toBe('');
+    expect(rowActionButtons().length).toBe(12);
+
+    chooseFilter('status', TaskStatus.Completed);
+    expect(component.visibleTasks().map(task => task.id)).toEqual([102, 103]);
+    expect(rowActionButtons().length).toBe(8);
+    expect(storedTasks.length).toBe(3);
+  });
+
+  it('should filter by priority and combine it with status and search', () => {
+    seedFilterTasks();
+    chooseFilter('priority', TaskPriority.High);
+    expect(component.visibleTasks().map(task => task.id)).toEqual([101, 103]);
+
+    chooseFilter('status', TaskStatus.Completed);
+    expect(component.visibleTasks().map(task => task.id)).toEqual([103]);
+
+    enterSearch('prepare');
+    expect(component.visibleTasks()).toEqual([]);
+    enterSearch('archive');
+    expect(component.visibleTasks().map(task => task.id)).toEqual([103]);
+  });
+
+  it('should show a no-results message for filters without matches', () => {
+    seedFilterTasks();
+    registerSearchTranslations();
+    chooseFilter('status', TaskStatus.Pending);
+    chooseFilter('priority', TaskPriority.Low);
+    expect(component.visibleTasks()).toEqual([]);
+    expect(fixture.nativeElement.querySelector('[data-testid="task-empty-message"]').textContent)
+      .toContain('No matching tasks');
+  });
+
+  it('should reset all three filters using the reset button', () => {
+    seedFilterTasks();
+    enterSearch('invoice');
+    chooseFilter('status', TaskStatus.Completed);
+    chooseFilter('priority', TaskPriority.High);
+
+    const reset: HTMLButtonElement = fixture.nativeElement.querySelector('[data-testid="reset-task-filters"] button');
+    reset.click();
+    fixture.detectChanges();
+
+    expect(component.searchQuery()).toBe('');
+    expect(component.statusFilter()).toBeNull();
+    expect(component.priorityFilter()).toBeNull();
+    expect(searchInput().value).toBe('');
+    expect(filterSelect('status').value).toBe('');
+    expect(filterSelect('priority').value).toBe('');
+    expect(component.visibleTasks().length).toBe(3);
+  });
+
+  it('should deselect tasks hidden by status or priority filters', () => {
+    seedFilterTasks();
+    for (const id of [101, 102, 103]) {
+      component.getSelectionControl(id).setValue(true);
+    }
+
+    chooseFilter('status', TaskStatus.Completed);
+    expect(component.getSelectionControl(101).value).toBe(false);
+    expect(component.getSelectionControl(102).value).toBe(true);
+    chooseFilter('priority', TaskPriority.High);
+    expect(component.getSelectionControl(102).value).toBe(false);
+    expect(component.getSelectionControl(103).value).toBe(true);
+  });
+
+  it('should disable filters and prevent reset while inline editing', () => {
+    seedFilterTasks();
+    chooseFilter('status', TaskStatus.Pending);
+    chooseFilter('priority', TaskPriority.High);
+    component.startEdit(101);
+    component.editForm.controls.title.setValue('Unsaved changes');
+    fixture.detectChanges();
+
+    expect(filterSelect('status').disabled).toBe(true);
+    expect(filterSelect('priority').disabled).toBe(true);
+    component.setStatusFilter(TaskStatus.Completed);
+    component.setPriorityFilter(TaskPriority.Low);
+    component.resetFilters();
+
+    expect(component.statusFilter()).toBe(TaskStatus.Pending);
+    expect(component.priorityFilter()).toBe(TaskPriority.High);
+    expect(component.editForm.controls.title.value).toBe('Unsaved changes');
+    component.cancelEdit();
+    fixture.detectChanges();
+    expect(filterSelect('status').disabled).toBe(false);
+    expect(filterSelect('priority').disabled).toBe(false);
+  });
+
+
+
+  // ============================================================
+  // PERSON AND DUE DATE FILTERS
+  // ============================================================
+
+  function seedPeopleDueTasks(): void {
+    seedFilterTasks();
+    const now = new Date();
+    const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    storedTasks = [
+      { ...storedTasks[0], dueDate: yesterday },
+      { ...storedTasks[1], dueDate: now, taskFrom: 'Development' },
+      { ...storedTasks[2], assignedTo: undefined, taskFrom: undefined, dueDate: null }
+    ];
+    component.tasks = [...storedTasks];
+    fixture.detectChanges();
+  }
+
+  function additionalSelect(kind: 'assigned' | 'requester' | 'due'): HTMLSelectElement {
+    return fixture.nativeElement.querySelector('[data-testid="task-' + kind + '-filter"]');
+  }
+
+  function chooseAdditional(kind: 'assigned' | 'requester' | 'due', value: string): void {
+    const select = additionalSelect(kind);
+    select.value = value;
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+  }
+
+  it('should populate assignee and requester dropdowns dynamically', () => {
+    seedPeopleDueTasks();
+    expect(Array.from(additionalSelect('assigned').options).map(option => option.value))
+      .toEqual(['', 'person:', 'person:Alex', 'person:Benjamin']);
+    expect(Array.from(additionalSelect('requester').options).map(option => option.value))
+      .toEqual(['', 'person:', 'person:Development', 'person:Maria']);
+    chooseAdditional('assigned', 'person:Alex');
+    expect(component.visibleTasks().map(task => task.id)).toEqual([101]);
+    chooseAdditional('requester', 'person:Development');
+    expect(component.visibleTasks()).toEqual([]);
+  });
+
+  it('should show unassigned tasks and tasks without requester', () => {
+    seedPeopleDueTasks();
+    chooseAdditional('assigned', 'person:');
+    chooseAdditional('requester', 'person:');
+    expect(component.visibleTasks().map(task => task.id)).toEqual([103]);
+  });
+
+  it('should filter due dates and combine all filters', () => {
+    seedPeopleDueTasks();
+    chooseAdditional('due', 'overdue');
+    expect(component.visibleTasks().map(task => task.id)).toEqual([101]);
+    chooseAdditional('due', 'today');
+    expect(component.visibleTasks().map(task => task.id)).toEqual([102]);
+    chooseAdditional('assigned', 'person:Benjamin');
+    chooseAdditional('requester', 'person:Development');
+    chooseFilter('status', TaskStatus.Completed);
+    chooseFilter('priority', TaskPriority.Medium);
+    enterSearch('application');
+    expect(component.visibleTasks().map(task => task.id)).toEqual([102]);
+    expect(rowActionButtons().length).toBe(4);
+  });
+
+  it('should clear the additional filters with the existing reset button', () => {
+    seedPeopleDueTasks();
+    chooseAdditional('assigned', 'person:Alex');
+    chooseAdditional('requester', 'person:Maria');
+    chooseAdditional('due', 'overdue');
+    const reset: HTMLButtonElement = fixture.nativeElement.querySelector('[data-testid="reset-task-filters"] button');
+    reset.click();
+    fixture.detectChanges();
+    expect(component.assignedFilter()).toBeNull();
+    expect(component.requesterFilter()).toBeNull();
+    expect(component.dueFilter()).toBeNull();
+    expect(additionalSelect('assigned').value).toBe('');
+    expect(additionalSelect('requester').value).toBe('');
+    expect(additionalSelect('due').value).toBe('');
+    expect(component.visibleTasks().length).toBe(3);
+  });
+
+  it('should deselect tasks hidden by additional filters', () => {
+    seedPeopleDueTasks();
+    component.getSelectionControl(101).setValue(true);
+    component.getSelectionControl(102).setValue(true);
+    chooseAdditional('assigned', 'person:Alex');
+    expect(component.getSelectionControl(101).value).toBe(true);
+    expect(component.getSelectionControl(102).value).toBe(false);
+  });
+
+  it('should prevent changing additional filters during inline edit', () => {
+    seedPeopleDueTasks();
+    chooseAdditional('assigned', 'person:Alex');
+    component.startEdit(101);
+    fixture.detectChanges();
+    expect(additionalSelect('assigned').disabled).toBe(true);
+    expect(additionalSelect('requester').disabled).toBe(true);
+    expect(additionalSelect('due').disabled).toBe(true);
+    component.setPersonFilter('assignedTo', 'person:Benjamin');
+    component.setPersonFilter('taskFrom', 'person:Development');
+    component.setDueFilter('none');
+    expect(component.assignedFilter()).toBe('Alex');
+    expect(component.requesterFilter()).toBeNull();
+    expect(component.dueFilter()).toBeNull();
+    component.cancelEdit();
+    fixture.detectChanges();
+    expect(additionalSelect('due').disabled).toBe(false);
+  });
+
+
+
+  // ============================================================
+  // COLUMN SORTING
+  // ============================================================
+
+  function sortButton(field: string): HTMLButtonElement {
+    return fixture.nativeElement.querySelector('[data-testid="sort-' + field + '"]');
+  }
+
+  function clickSort(field: string): void {
+    sortButton(field).click();
+    fixture.detectChanges();
+  }
+
+  it('should cycle through ascending, descending and original order', () => {
+    seedFilterTasks();
+    expect(component.visibleTasks().map(task => task.id)).toEqual([101, 102, 103]);
+    clickSort('name');
+    expect(component.visibleTasks().map(task => task.id)).toEqual([103, 101, 102]);
+    expect(sortButton('name').closest('th')?.getAttribute('aria-sort')).toBe('ascending');
+
+    clickSort('name');
+    expect(component.visibleTasks().map(task => task.id)).toEqual([102, 101, 103]);
+    expect(sortButton('name').closest('th')?.getAttribute('aria-sort')).toBe('descending');
+
+    clickSort('name');
+    expect(component.sort()).toBeNull();
+    expect(component.visibleTasks().map(task => task.id)).toEqual([101, 102, 103]);
+    expect(sortButton('name').closest('th')?.hasAttribute('aria-sort')).toBe(false);
+  });
+
+  it('should switch columns and sort only the filtered results', () => {
+    seedFilterTasks();
+    enterSearch('invoice');
+    chooseFilter('priority', TaskPriority.High);
+    clickSort('name');
+    expect(component.visibleTasks().map(task => task.id)).toEqual([103, 101]);
+
+    clickSort('status');
+    expect(component.visibleTasks().map(task => task.id)).toEqual([101, 103]);
+    expect(component.sort()).toEqual({ field: 'status', direction: 'asc' });
+    expect(sortButton('name').closest('th')?.hasAttribute('aria-sort')).toBe(false);
+    expect(component.tasks.map(task => task.id)).toEqual([101, 102, 103]);
+    expect(storedTasks.map(task => task.id)).toEqual([101, 102, 103]);
+  });
+
+  it('should preserve selected tasks when changing sort order', () => {
+    seedFilterTasks();
+    component.getSelectionControl(101).setValue(true);
+    clickSort('name');
+    expect(component.getSelectionControl(101).value).toBe(true);
+    expect(component.getSelectionControl(103).value).toBe(false);
+  });
+
+  it('should preserve the sort when the search and filters are reset', () => {
+    seedFilterTasks();
+    enterSearch('invoice');
+    clickSort('name');
+    component.resetFilters();
+    fixture.detectChanges();
+    expect(component.visibleTasks().map(task => task.id)).toEqual([103, 101, 102]);
+  });
+
+  it('should disable sorting and preserve unsaved input while editing', () => {
+    seedFilterTasks();
+    clickSort('name');
+    component.startEdit(101);
+    component.editForm.controls.title.setValue('Unsaved title');
+    fixture.detectChanges();
+
+    expect(sortButton('name').disabled).toBe(true);
+    component.toggleSort('priority');
+    expect(component.sort()).toEqual({ field: 'name', direction: 'asc' });
+    expect(component.editForm.controls.title.value).toBe('Unsaved title');
+    component.cancelEdit();
+    fixture.detectChanges();
+    expect(sortButton('name').disabled).toBe(false);
+  });
 
 });

@@ -102,5 +102,26 @@
   },
   "LANGUAGE": {
     "SELECT": "Seleziona la lingua"
+  },
+  "SEARCH": {
+    "LABEL": "Cerca attività",
+    "PLACEHOLDER": "Cerca titolo, descrizione, e-mail o persone…",
+    "CLEAR": "Cancella ricerca",
+    "RESULT_COUNT": "{{visible}} di {{total}} attività",
+    "NO_RESULTS": "Nessuna attività corrispondente."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Tutti gli stati",
+    "ALL_PRIORITIES": "Tutte le priorità",
+    "RESET": "Reimposta filtri",
+    "ALL_ASSIGNEES": "Tutti gli assegnatari",
+    "UNASSIGNED": "Non assegnata",
+    "ALL_REQUESTERS": "Tutti i richiedenti",
+    "NO_REQUESTER": "Nessun richiedente",
+    "ALL_DATES": "Tutte le scadenze",
+    "OVERDUE": "Scadute (attività aperte)",
+    "TODAY": "Oggi",
+    "NEXT_7_DAYS": "Prossimi 7 giorni",
+    "NO_DUE_DATE": "Senza scadenza"
   }
 }
