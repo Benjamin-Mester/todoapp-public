@@ -20,6 +20,13 @@
 
 <app-language-selector></app-language-selector>
 
+<app-task-transfer
+  [tasks]="tasks"
+  [disabled]="editingTaskId !== null || createTaskDialogVisible"
+  (importRequested)="importTasks($event)"
+  (replaceRequested)="replaceTasks($event)">
+</app-task-transfer>
+
 </div>
 
     <!-- =========================================================

@@ -57,6 +57,7 @@ import { sortTasks, type TaskSort, type TaskSortField } from './task-sort';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
+import { TaskTransfer } from '../task-transfer/task-transfer';
 import { TaskDashboard } from '../task-dashboard/task-dashboard';
 import type { DashboardFilter } from '../task-dashboard/task-dashboard-stats';
 
@@ -84,7 +85,8 @@ import { filterTasks, personOptions, type DueFilter, type PersonField } from './
     DialogModule,
     TranslatePipe,
     LanguageSelector,
-    TaskDashboard
+    TaskDashboard,
+    TaskTransfer
   ],
 
   templateUrl: './task-manager.html',
@@ -760,6 +762,61 @@ openTaskDetails(id: number): void {
 
   }
 
+  importTasks(imported: readonly TaskInterface[]): void {
+    if (this.editingTaskId !== null || this.createTaskDialogVisible) return;
+    try {
+      const count = this.taskService.mergeImportedTasks(imported);
+      this.refreshTasks();
+      this.messageService.add({
+        severity: 'success',
+        summary: this.translateService.instant('TRANSFER.IMPORT_SUCCESS'),
+        detail: this.translateService.instant('TRANSFER.IMPORT_DETAIL', { count })
+      });
+    } catch {
+      this.messageService.add({
+        severity: 'error',
+        summary: this.translateService.instant('TRANSFER.IMPORT_ERROR'),
+        detail: this.translateService.instant('TRANSFER.IMPORT_STORAGE_ERROR')
+      });
+    }
+  }
+
+  replaceTasks(imported: readonly TaskInterface[]): void {
+    if (this.editingTaskId !== null || this.createTaskDialogVisible) return;
+    let count: number;
+    try {
+      count = this.taskService.replaceImportedTasks(imported);
+    } catch {
+      this.messageService.add({
+        severity: 'error',
+        summary: this.translateService.instant('TRANSFER.IMPORT_ERROR'),
+        detail: this.translateService.instant('TRANSFER.IMPORT_STORAGE_ERROR')
+      });
+      return;
+    }
+
+    // Old row selections must never affect tasks from the restored backup.
+    this.taskSelectionControls.clear();
+    this.clearFilterStates();
+    this.refreshTasks();
+    if (this.selectedTaskId !== null && !this.tasks.some(task => task.id === this.selectedTaskId)) {
+      this.selectedTaskId = null;
+      this.router.navigate(['/'], { replaceUrl: true });
+    }
+    this.messageService.add({
+      severity: 'success',
+      summary: this.translateService.instant('TRANSFER.REPLACE_SUCCESS'),
+      detail: this.translateService.instant('TRANSFER.REPLACE_DETAIL', { count })
+    });
+  }
+
+  private nextTaskId(): number {
+    const ids = new Set(this.tasks.map(task => task.id));
+    let id = Date.now();
+    while (ids.has(id)) id++;
+    return id;
+  }
+
   // ============================================================
   // SELECTION CONTROL
   // ============================================================
@@ -854,7 +911,7 @@ openTaskDetails(id: number): void {
 
     const newTask: TaskInterface = {
       id:
-        Date.now(),
+        this.nextTaskId(),
 
         name:
         taskTitle,

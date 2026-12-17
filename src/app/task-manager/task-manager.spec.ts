@@ -18,6 +18,9 @@ import {
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 
 import { TaskManagerComponent } from './task-manager';
+import { TaskTransfer } from '../task-transfer/task-transfer';
+import { serializeTaskBackup } from '../task-transfer/task-json';
+import { TaskFileDownload } from '../task-transfer/task-file-download';
 import { TaskService } from '../services/task';
 import { TaskInterface, TaskPriority, TaskStatus } from '../task.model';
 
@@ -63,6 +66,16 @@ describe('TaskManagerComponent', () => {
           useValue: {
             getTasks: () => [...storedTasks],
             addTask: (task: TaskInterface) => storedTasks.push(task),
+            mergeImportedTasks: (tasks: TaskInterface[]) => {
+              const ids = new Set(storedTasks.map(task => task.id));
+              const additions = tasks.filter(task => !ids.has(task.id));
+              storedTasks.push(...additions);
+              return additions.length;
+            },
+            replaceImportedTasks: (tasks: TaskInterface[]) => {
+              storedTasks = [...tasks];
+              return tasks.length;
+            },
             deleteTasks: (ids: number[]) => {
               storedTasks = storedTasks.filter(task => !ids.includes(task.id));
             }
@@ -1031,6 +1044,332 @@ describe('TaskManagerComponent', () => {
     fixture.detectChanges();
     expect(dashboardButton('all').textContent).toContain('2');
     expect(dashboardButton('completed').textContent).toContain('1');
+  });
+
+  // ============================================================
+  // JSON TASK EXPORT
+  // ============================================================
+
+  function jsonExportButton(): HTMLButtonElement {
+    return fixture.nativeElement.querySelector('[data-testid="export-json"] button');
+  }
+
+  it('should export the complete task collection despite active filters', () => {
+    seedFilterTasks();
+    chooseFilter('status', TaskStatus.Completed);
+    expect(component.visibleTasks().length).toBe(2);
+
+    const save = vi.spyOn(TestBed.inject(TaskFileDownload), 'save').mockImplementation(() => {});
+    jsonExportButton().click();
+
+    expect(save).toHaveBeenCalledTimes(1);
+    const [content, filename, mimeType] = save.mock.calls[0];
+    const backup = JSON.parse(content);
+    expect(backup.tasks.map((task: TaskInterface) => task.id)).toEqual([101, 102, 103]);
+    expect(filename).toMatch(/^todoapp-backup-.*\.json$/);
+    expect(mimeType).toBe('application/json;charset=utf-8');
+    expect(component.visibleTasks().length).toBe(2);
+    expect(storedTasks.length).toBe(3);
+  });
+
+  it('should allow exporting an empty task list', () => {
+    const save = vi.spyOn(TestBed.inject(TaskFileDownload), 'save').mockImplementation(() => {});
+    jsonExportButton().click();
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(save.mock.calls[0][0]).tasks).toEqual([]);
+  });
+
+  it('should disable JSON export while editing or creating a task', () => {
+    seedFilterTasks();
+    const save = vi.spyOn(TestBed.inject(TaskFileDownload), 'save').mockImplementation(() => {});
+    component.startEdit(101);
+    fixture.detectChanges();
+    expect(jsonExportButton().disabled).toBe(true);
+    jsonExportButton().click();
+    expect(save).not.toHaveBeenCalled();
+    component.cancelEdit();
+    fixture.detectChanges();
+    expect(jsonExportButton().disabled).toBe(false);
+    component.openCreateTaskDialog();
+    fixture.detectChanges();
+    expect(jsonExportButton().disabled).toBe(true);
+    component.closeCreateTaskDialog();
+    fixture.detectChanges();
+    expect(jsonExportButton().disabled).toBe(false);
+  });
+
+  it('should report download errors without changing stored tasks', () => {
+    seedFilterTasks();
+    const save = vi.spyOn(TestBed.inject(TaskFileDownload), 'save').mockImplementation(() => {
+      throw new Error('Download unavailable');
+    });
+    const addMessage = vi.spyOn(TestBed.inject(MessageService), 'add');
+    jsonExportButton().click();
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(addMessage).toHaveBeenCalledWith(expect.objectContaining({ severity: 'error' }));
+    expect(storedTasks.length).toBe(3);
+  });
+
+  // ============================================================
+  // JSON TASK IMPORT
+  // ============================================================
+
+  function transfer(): TaskTransfer {
+    return fixture.debugElement.query(By.directive(TaskTransfer)).componentInstance;
+  }
+
+  function backupFile(content: string): File {
+    return { size: content.length, text: async () => content } as File;
+  }
+
+  it('should preview imports without changing tasks and merge only after confirmation', async () => {
+    seedFilterTasks();
+    const imported = [
+      { ...storedTasks[0], name: 'Same ID - preserve original' },
+      { ...storedTasks[0], id: 200, name: 'Imported task' }
+    ];
+    await transfer().readJsonFile(backupFile(serializeTaskBackup(imported)));
+    fixture.detectChanges();
+    expect(transfer().newCount()).toBe(1);
+    expect(transfer().duplicateCount()).toBe(1);
+    expect(storedTasks.length).toBe(3);
+    transfer().confirmImport();
+    fixture.detectChanges();
+    expect(storedTasks.length).toBe(4);
+    expect(component.tasks.find(task => task.id === 200)?.name).toBe('Imported task');
+    expect(component.tasks[0].name).not.toBe('Same ID - preserve original');
+    expect(dashboardButton('all').textContent).toContain('4');
+    expect(transfer().preview()).toBeNull();
+  });
+
+  it('should cancel a preview without changing saved tasks', async () => {
+    seedFilterTasks();
+    await transfer().readJsonFile(backupFile(serializeTaskBackup([{ ...storedTasks[0], id: 200 }])));
+    transfer().closePreview();
+    transfer().confirmImport();
+    expect(storedTasks.length).toBe(3);
+    expect(transfer().preview()).toBeNull();
+  });
+
+  it('should reject invalid JSON without opening a preview or changing tasks', async () => {
+    seedFilterTasks();
+    const message = vi.spyOn(TestBed.inject(MessageService), 'add');
+    await transfer().readJsonFile(backupFile('invalid JSON'));
+    expect(transfer().preview()).toBeNull();
+    expect(storedTasks.length).toBe(3);
+    expect(message).toHaveBeenCalledWith(expect.objectContaining({ severity: 'error' }));
+  });
+
+  it('should block import while editing and creating tasks', async () => {
+    seedFilterTasks();
+    component.startEdit(101);
+    fixture.detectChanges();
+    const file = backupFile(serializeTaskBackup([{ ...storedTasks[0], id: 200 }]));
+    await transfer().readJsonFile(file);
+    component.importTasks([{ ...storedTasks[0], id: 200 }]);
+    expect(transfer().preview()).toBeNull();
+    expect(storedTasks.length).toBe(3);
+    component.cancelEdit();
+    component.openCreateTaskDialog();
+    fixture.detectChanges();
+    component.importTasks([{ ...storedTasks[0], id: 200 }]);
+    expect(storedTasks.length).toBe(3);
+    component.closeCreateTaskDialog();
+  });
+
+  it('should not import again when all backup IDs already exist', async () => {
+    seedFilterTasks();
+    await transfer().readJsonFile(backupFile(serializeTaskBackup(storedTasks)));
+    expect(transfer().newCount()).toBe(0);
+    transfer().confirmImport();
+    expect(storedTasks.length).toBe(3);
+    transfer().closePreview();
+  });
+
+  it('should require a separate confirmation before replacing any tasks', async () => {
+    seedFilterTasks();
+    await transfer().readJsonFile(backupFile(serializeTaskBackup([{ ...storedTasks[0], id: 200 }])));
+    transfer().confirmReplacement();
+    expect(storedTasks.length).toBe(3);
+    transfer().requestReplacement();
+    expect(transfer().replacementPending()).toBe(true);
+    expect(storedTasks.length).toBe(3);
+    transfer().confirmImport();
+    expect(storedTasks.length).toBe(3);
+    transfer().confirmReplacement();
+    fixture.detectChanges();
+    expect(storedTasks.map(task => task.id)).toEqual([200]);
+    expect(dashboardButton('all').textContent).toContain('1');
+    expect(transfer().preview()).toBeNull();
+    expect(transfer().replacementPending()).toBe(false);
+  });
+
+  it('should allow cancelling the replacement confirmation and returning to merge preview', async () => {
+    seedFilterTasks();
+    await transfer().readJsonFile(backupFile(serializeTaskBackup([{ ...storedTasks[0], id: 200 }])));
+    transfer().requestReplacement();
+    transfer().cancelReplacement();
+    transfer().confirmReplacement();
+    expect(storedTasks.length).toBe(3);
+    expect(transfer().preview()).not.toBeNull();
+    expect(transfer().replacementPending()).toBe(false);
+    transfer().confirmImport();
+    expect(storedTasks.length).toBe(4);
+  });
+
+  it('should clear old row selections and filters after restoring a backup', async () => {
+    seedFilterTasks();
+    chooseFilter('status', TaskStatus.Completed);
+    component.getSelectionControl(102).setValue(true);
+    const restored = { ...storedTasks[1], name: 'Restored', status: TaskStatus.Pending };
+    await transfer().readJsonFile(backupFile(serializeTaskBackup([restored])));
+    transfer().requestReplacement();
+    transfer().confirmReplacement();
+    fixture.detectChanges();
+    expect(component.visibleTasks().map(task => task.id)).toEqual([102]);
+    expect(component.getSelectionControl(102).value).toBe(false);
+    expect(component.tasks[0].name).toBe('Restored');
+  });
+
+  it('should require explicit confirmation to restore an empty backup', async () => {
+    seedFilterTasks();
+    await transfer().readJsonFile(backupFile(serializeTaskBackup([])));
+    transfer().confirmImport();
+    expect(storedTasks.length).toBe(3);
+    transfer().requestReplacement();
+    expect(storedTasks.length).toBe(3);
+    transfer().confirmReplacement();
+    fixture.detectChanges();
+    expect(storedTasks.length).toBe(0);
+    expect(dashboardButton('all').textContent).toContain('0');
+  });
+
+  it('should block replacement while editing or creating a task', async () => {
+    seedFilterTasks();
+    await transfer().readJsonFile(backupFile(serializeTaskBackup([])));
+    transfer().requestReplacement();
+    component.startEdit(101);
+    fixture.detectChanges();
+    transfer().confirmReplacement();
+    component.replaceTasks([]);
+    expect(storedTasks.length).toBe(3);
+    component.cancelEdit();
+    component.openCreateTaskDialog();
+    fixture.detectChanges();
+    transfer().confirmReplacement();
+    component.replaceTasks([]);
+    expect(storedTasks.length).toBe(3);
+    component.closeCreateTaskDialog();
+    transfer().closePreview();
+  });
+
+  it('should preserve the displayed collection when restoring the backup fails', async () => {
+    seedFilterTasks();
+    const replace = vi.spyOn(TestBed.inject(TaskService), 'replaceImportedTasks').mockImplementation(() => {
+      throw new Error('Storage full');
+    });
+    const message = vi.spyOn(TestBed.inject(MessageService), 'add');
+    try {
+      await transfer().readJsonFile(backupFile(serializeTaskBackup([])));
+      transfer().requestReplacement();
+      transfer().confirmReplacement();
+      fixture.detectChanges();
+      expect(storedTasks.length).toBe(3);
+      expect(component.tasks.length).toBe(3);
+      expect(message).toHaveBeenCalledWith(expect.objectContaining({ severity: 'error' }));
+    } finally { replace.mockRestore(); }
+  });
+
+  // ============================================================
+  // CSV TASK EXPORT
+  // ============================================================
+
+  function csvExportButton(): HTMLButtonElement {
+    return fixture.nativeElement.querySelector('[data-testid="export-csv"] button');
+  }
+
+  it('should export all tasks as CSV even when filters are active', () => {
+    seedFilterTasks();
+    chooseFilter('status', TaskStatus.Completed);
+    expect(component.visibleTasks().length).toBe(2);
+
+    const save = vi.spyOn(TestBed.inject(TaskFileDownload), 'save').mockImplementation(() => {});
+    csvExportButton().click();
+
+    expect(save).toHaveBeenCalledTimes(1);
+    const [content, filename, mimeType] = save.mock.calls[0];
+    expect(content.startsWith('\uFEFF')).toBe(true);
+    expect(content).toContain('"101";');
+    expect(content).toContain('"102";');
+    expect(content).toContain('"103";');
+    expect(filename).toMatch(/^todoapp-tasks-.*\.csv$/);
+    expect(mimeType).toBe('text/csv;charset=utf-8');
+    expect(component.visibleTasks().length).toBe(2);
+    expect(storedTasks.length).toBe(3);
+  });
+
+  it('should export only the header when no tasks exist', () => {
+    const save = vi.spyOn(TestBed.inject(TaskFileDownload), 'save').mockImplementation(() => {});
+    csvExportButton().click();
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(save.mock.calls[0][0].split('\r\n').filter(Boolean).length).toBe(1);
+  });
+
+  it('should disable CSV export during editing or creation', () => {
+    seedFilterTasks();
+    const save = vi.spyOn(TestBed.inject(TaskFileDownload), 'save').mockImplementation(() => {});
+    component.startEdit(101);
+    fixture.detectChanges();
+    expect(csvExportButton().disabled).toBe(true);
+    transfer().exportCsv();
+    expect(save).not.toHaveBeenCalled();
+    component.cancelEdit();
+    component.openCreateTaskDialog();
+    fixture.detectChanges();
+    expect(csvExportButton().disabled).toBe(true);
+    transfer().exportCsv();
+    expect(save).not.toHaveBeenCalled();
+    component.closeCreateTaskDialog();
+    fixture.detectChanges();
+    expect(csvExportButton().disabled).toBe(false);
+  });
+
+  it('should report CSV download errors without changing tasks', () => {
+    seedFilterTasks();
+    const save = vi.spyOn(TestBed.inject(TaskFileDownload), 'save').mockImplementation(() => {
+      throw new Error('Download unavailable');
+    });
+    const message = vi.spyOn(TestBed.inject(MessageService), 'add');
+    csvExportButton().click();
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(message).toHaveBeenCalledWith(expect.objectContaining({ severity: 'error' }));
+    expect(storedTasks.length).toBe(3);
+  });
+
+  it('should export column labels and task status in the selected language', async () => {
+    seedFilterTasks();
+    const translate = TestBed.inject(TranslateService);
+    const language = TestBed.inject(LanguageService);
+    const previous = language.language();
+    translate.setTranslation('fr', {
+      OVERVIEW: { TITLE: 'Titre de la tâche' },
+      PRIORITY: { high: 'Élevée' },
+      STATUS: { completed: 'Terminée' }
+    }, true);
+    const save = vi.spyOn(TestBed.inject(TaskFileDownload), 'save').mockImplementation(() => {});
+    try {
+      language.setLanguage('fr');
+      await fixture.whenStable();
+      fixture.detectChanges();
+      csvExportButton().click();
+      const content = save.mock.calls[0][0];
+      expect(content).toContain('"Titre de la tâche"');
+      expect(content).toContain('"Élevée"');
+      expect(content).toContain('"Terminée"');
+    } finally {
+      language.setLanguage(previous);
+      await fixture.whenStable();
+    }
   });
 
 });

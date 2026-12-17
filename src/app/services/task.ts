@@ -62,6 +62,48 @@ export class TaskService {
     this.saveTasks();
   }
 
+  /**
+   * Add only IDs that are not already stored. Persist once before changing
+   * the in-memory list, so a failed storage write cannot partially import.
+   */
+  mergeImportedTasks(imported: readonly TaskInterface[]): number {
+    const ids = new Set(this.tasks.map(task => task.id));
+    const additions: TaskInterface[] = [];
+    for (const task of imported) {
+      if (ids.has(task.id)) continue;
+      ids.add(task.id);
+      additions.push({
+        ...task,
+        creationDate: new Date(task.creationDate.getTime()),
+        dueDate: task.dueDate === null ? null : new Date(task.dueDate.getTime())
+      });
+    }
+    if (!additions.length) return 0;
+    const next = [...this.tasks, ...additions];
+    localStorage.setItem(this.storageKey, JSON.stringify(next));
+    this.tasks = next;
+    return additions.length;
+  }
+
+  /** Replace the complete collection with validated backup data.
+   * Persist before changing memory; a failed write preserves existing tasks.
+   */
+  replaceImportedTasks(imported: readonly TaskInterface[]): number {
+    const ids = new Set<number>();
+    const next = imported.map(task => {
+      if (ids.has(task.id)) throw new Error('Duplicate task ID');
+      ids.add(task.id);
+      return {
+        ...task,
+        creationDate: new Date(task.creationDate.getTime()),
+        dueDate: task.dueDate === null ? null : new Date(task.dueDate.getTime())
+      };
+    });
+    localStorage.setItem(this.storageKey, JSON.stringify(next));
+    this.tasks = next;
+    return next.length;
+  }
+
   // ============================================================
   // UPDATE TASK
   // ============================================================
