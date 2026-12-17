@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
+import { vi } from 'vitest';
 import { TaskService } from './task';
 
 import {
@@ -375,6 +376,76 @@ describe('TaskService', () => {
 
     expect(task?.taskFrom).toBe('Development');
 
+  });
+
+  it('should merge new IDs without overwriting existing tasks', () => {
+    const existing = createTestTask(1);
+    service.addTask(existing);
+    expect(service.mergeImportedTasks([
+      { ...createTestTask(1), name: 'Conflicting name' },
+      createTestTask(2), createTestTask(2)
+    ])).toBe(1);
+    expect(service.getTaskById(1)).toEqual(existing);
+    expect(service.getTasks().map(task => task.id)).toEqual([1, 2]);
+    expect(new TaskService().getTasks().map(task => task.id)).toEqual([1, 2]);
+  });
+
+  it('should not write storage when the import adds no new tasks', () => {
+    service.addTask(createTestTask(1));
+    const write = vi.spyOn(Storage.prototype, 'setItem');
+    try {
+      expect(service.mergeImportedTasks([createTestTask(1)])).toBe(0);
+      expect(write).not.toHaveBeenCalled();
+    } finally { write.mockRestore(); }
+  });
+
+  it('should retain the original in-memory and persisted tasks when storage fails', () => {
+    service.addTask(createTestTask(1));
+    const before = localStorage.getItem('tasks');
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('Storage full');
+    });
+    try {
+      expect(() => service.mergeImportedTasks([createTestTask(2)])).toThrow();
+      expect(service.getTasks().map(task => task.id)).toEqual([1]);
+      expect(localStorage.getItem('tasks')).toBe(before);
+    } finally { write.mockRestore(); }
+  });
+
+  it('should replace all tasks with the backup and persist the new collection', () => {
+    service.addTask(createTestTask(1));
+    service.addTask(createTestTask(2));
+    const replacement = { ...createTestTask(1), name: 'Restored' };
+    expect(service.replaceImportedTasks([replacement, createTestTask(3)])).toBe(2);
+    expect(service.getTasks().map(task => task.id)).toEqual([1, 3]);
+    expect(service.getTaskById(1)?.name).toBe('Restored');
+    expect(new TaskService().getTasks()).toEqual([replacement, createTestTask(3)]);
+  });
+
+  it('should restore an empty backup as an empty collection', () => {
+    service.addTask(createTestTask(1));
+    expect(service.replaceImportedTasks([])).toBe(0);
+    expect(new TaskService().getTasks()).toEqual([]);
+  });
+
+  it('should reject duplicate IDs before changing the collection', () => {
+    service.addTask(createTestTask(1));
+    expect(() => service.replaceImportedTasks([createTestTask(2), createTestTask(2)])).toThrow();
+    expect(service.getTasks().map(task => task.id)).toEqual([1]);
+    expect(new TaskService().getTasks().map(task => task.id)).toEqual([1]);
+  });
+
+  it('should preserve original data when replacement cannot be persisted', () => {
+    service.addTask(createTestTask(1));
+    const before = localStorage.getItem('tasks');
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('Storage full');
+    });
+    try {
+      expect(() => service.replaceImportedTasks([createTestTask(2)])).toThrow();
+      expect(service.getTasks().map(task => task.id)).toEqual([1]);
+      expect(localStorage.getItem('tasks')).toBe(before);
+    } finally { write.mockRestore(); }
   });
 
 });
