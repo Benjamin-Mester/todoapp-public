@@ -909,4 +909,128 @@ describe('TaskManagerComponent', () => {
     expect(sortButton('name').disabled).toBe(false);
   });
 
+  // ============================================================
+  // TASK DASHBOARD
+  // ============================================================
+
+  function dashboardButton(kind: string): HTMLButtonElement {
+    return fixture.nativeElement.querySelector('[data-testid="dashboard-' + kind + '"]');
+  }
+
+  function clickDashboard(kind: string): void {
+    dashboardButton(kind).click();
+    fixture.detectChanges();
+  }
+
+  it('should show dashboard totals for the full list even when filtered', () => {
+    seedFilterTasks();
+    expect(dashboardButton('all').textContent).toContain('3');
+    expect(dashboardButton('completed').textContent).toContain('2');
+    chooseFilter('status', TaskStatus.Completed);
+    expect(dashboardButton('all').textContent).toContain('3');
+    expect(dashboardButton('completed').getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('should replace existing filters with the selected dashboard status and preserve sorting', () => {
+    seedFilterTasks();
+    enterSearch('invoice');
+    chooseFilter('priority', TaskPriority.High);
+    clickSort('name');
+    clickDashboard('completed');
+    expect(component.searchQuery()).toBe('');
+    expect(component.priorityFilter()).toBeNull();
+    expect(component.statusFilter()).toBe(TaskStatus.Completed);
+    expect(component.visibleTasks().map(task => task.id)).toEqual([103, 102]);
+    expect(component.sort()?.field).toBe('name');
+    clickDashboard('all');
+    expect(component.hasActiveFilters()).toBe(false);
+    expect(component.visibleTasks().length).toBe(3);
+  });
+
+  it('should use the existing overdue and due-today filters', () => {
+    seedPeopleDueTasks();
+    expect(dashboardButton('overdue').textContent).toContain('1');
+    expect(dashboardButton('today').textContent).toContain('1');
+    clickDashboard('overdue');
+    expect(component.visibleTasks().map(task => task.id)).toEqual([101]);
+    clickDashboard('today');
+    expect(component.visibleTasks().map(task => task.id)).toEqual([102]);
+  });
+
+  it('should update counts after creating a task', () => {
+    expect(dashboardButton('all').textContent).toContain('0');
+    component.openCreateTaskDialog();
+    component.taskForm.patchValue({ title: 'Dashboard task', email: 'test@example.com' });
+    component.addTask();
+    fixture.detectChanges();
+    expect(dashboardButton('all').textContent).toContain('1');
+    expect(dashboardButton('pending').textContent).toContain('1');
+  });
+
+  it('should disable dashboard shortcuts during inline editing', () => {
+    seedFilterTasks();
+    component.startEdit(101);
+    component.editForm.controls.title.setValue('Unsaved dashboard test');
+    fixture.detectChanges();
+    expect(dashboardButton('completed').disabled).toBe(true);
+    component.applyDashboardFilter('completed');
+    expect(component.statusFilter()).toBeNull();
+    expect(component.editForm.controls.title.value).toBe('Unsaved dashboard test');
+    component.cancelEdit();
+    fixture.detectChanges();
+    expect(dashboardButton('completed').disabled).toBe(false);
+  });
+
+  it('should collapse and expand the dashboard without changing filters', () => {
+    seedFilterTasks();
+    clickDashboard('completed');
+    clickDashboard('toggle');
+    expect(dashboardButton('toggle').getAttribute('aria-expanded')).toBe('false');
+    expect(fixture.nativeElement.querySelector('#task-dashboard-content').hidden).toBe(true);
+    expect(component.statusFilter()).toBe(TaskStatus.Completed);
+    clickDashboard('toggle');
+    expect(fixture.nativeElement.querySelector('#task-dashboard-content').hidden).toBe(false);
+  });
+
+  it('should use the selected language for dashboard labels and the progress percentage', async () => {
+    seedFilterTasks();
+    const translate = TestBed.inject(TranslateService);
+    const language = TestBed.inject(LanguageService);
+    const previousLanguage = language.language();
+    translate.setTranslation('en', { DASHBOARD: { TOTAL: 'Total tasks' } }, true);
+    translate.setTranslation('fr', { DASHBOARD: { TOTAL: 'Total des tâches' } }, true);
+    try {
+      language.setLanguage('en');
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(dashboardButton('all').textContent).toContain('Total tasks');
+      const completion = fixture.nativeElement.querySelector('[data-testid="dashboard-completion"]');
+      expect(completion.textContent).toContain('66.7');
+      language.setLanguage('fr');
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(dashboardButton('all').textContent).toContain('Total des tâches');
+      expect(completion.textContent).toContain('66,7');
+    } finally {
+      language.setLanguage(previousLanguage);
+    }
+  });
+
+  it('should retain only selected rows that match a dashboard shortcut', () => {
+    seedFilterTasks();
+    component.getSelectionControl(101).setValue(true);
+    component.getSelectionControl(102).setValue(true);
+    clickDashboard('completed');
+    expect(component.getSelectionControl(101).value).toBe(false);
+    expect(component.getSelectionControl(102).value).toBe(true);
+  });
+
+  it('should update the dashboard after a task is removed from the list', () => {
+    seedFilterTasks();
+    component.tasks = component.tasks.filter(task => task.id !== 103);
+    fixture.detectChanges();
+    expect(dashboardButton('all').textContent).toContain('2');
+    expect(dashboardButton('completed').textContent).toContain('1');
+  });
+
 });

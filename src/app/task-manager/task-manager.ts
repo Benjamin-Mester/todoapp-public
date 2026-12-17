@@ -1,6 +1,8 @@
 import {
   Component,
   OnInit,
+  DestroyRef,
+  NgZone,
   computed,
   signal,
   inject
@@ -55,6 +57,9 @@ import { sortTasks, type TaskSort, type TaskSortField } from './task-sort';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
+import { TaskDashboard } from '../task-dashboard/task-dashboard';
+import type { DashboardFilter } from '../task-dashboard/task-dashboard-stats';
+
 import { LanguageSelector } from '../language-selector/language-selector';
 import { filterTasks, personOptions, type DueFilter, type PersonField } from './task-filter';
 
@@ -78,7 +83,8 @@ import { filterTasks, personOptions, type DueFilter, type PersonField } from './
     ConfirmDialogModule,
     DialogModule,
     TranslatePipe,
-    LanguageSelector
+    LanguageSelector,
+    TaskDashboard
   ],
 
   templateUrl: './task-manager.html',
@@ -133,6 +139,24 @@ private readonly translateService = inject(TranslateService);
   // ============================================================
 
   private readonly tasksState = signal<TaskInterface[]>([]);
+  private readonly dashboardDateState = signal(new Date());
+  readonly dashboardDate = this.dashboardDateState.asReadonly();
+  private readonly dashboardDestroyRef = inject(DestroyRef);
+  private readonly dashboardZone = inject(NgZone);
+
+  private refreshDashboardDate(): void {
+    // Defer date-based visibility changes while an inline editor is open.
+    if (this.editingTaskId !== null) return;
+
+    const now = new Date();
+    const previous = this.dashboardDate();
+    if (now.toDateString() === previous.toDateString()) return;
+
+    this.dashboardZone.run(() => {
+      this.dashboardDateState.set(now);
+      this.clearHiddenSelections();
+    });
+  }
 
   // The full list remains the source for task management.
   get tasks(): TaskInterface[] {
@@ -205,6 +229,50 @@ private readonly translateService = inject(TranslateService);
   );
 
   private readonly languageService = inject(LanguageService);
+  readonly dashboardLocale = this.languageService.language;
+
+  readonly dashboardFilter = computed<DashboardFilter | null>(() => {
+    if (this.hasSearch() || this.priorityFilter() !== null ||
+        this.assignedFilter() !== null || this.requesterFilter() !== null) {
+      return null;
+    }
+
+    const status = this.statusFilter();
+    const due = this.dueFilter();
+    if (status === null && due === null) return 'all';
+    if (status === null && (due === 'overdue' || due === 'today')) return due;
+    if (due !== null) return null;
+    if (status === TaskStatus.Pending) return 'pending';
+    if (status === TaskStatus.InProgress) return 'in-progress';
+    if (status === TaskStatus.Completed) return 'completed';
+    return null;
+  });
+
+  // Dashboard shortcuts replace the existing filters, while preserving sorting.
+  applyDashboardFilter(filter: DashboardFilter): void {
+    if (this.editingTaskId !== null) return;
+
+    this.clearFilterStates();
+
+    switch (filter) {
+      case 'pending':
+        this.statusFilterState.set(TaskStatus.Pending);
+        break;
+      case 'in-progress':
+        this.statusFilterState.set(TaskStatus.InProgress);
+        break;
+      case 'completed':
+        this.statusFilterState.set(TaskStatus.Completed);
+        break;
+      case 'overdue':
+      case 'today':
+        this.dueFilterState.set(filter);
+        break;
+    }
+
+    this.clearHiddenSelections();
+  }
+
   private readonly sortState = signal<TaskSort | null>(null);
   readonly sort = this.sortState.asReadonly();
 
@@ -242,7 +310,8 @@ private readonly translateService = inject(TranslateService);
       {
         assignedTo: this.assignedFilter(),
         taskFrom: this.requesterFilter(),
-        due: this.dueFilter()
+        due: this.dueFilter(),
+        today: this.dashboardDate()
       }
     ), this.sort(), this.languageService.language())
   );
@@ -272,13 +341,17 @@ private readonly translateService = inject(TranslateService);
       return;
     }
 
+    this.clearFilterStates();
+    this.clearHiddenSelections();
+  }
+
+  private clearFilterStates(): void {
     this.searchState.set('');
     this.statusFilterState.set(null);
     this.priorityFilterState.set(null);
     this.assignedFilterState.set(null);
     this.requesterFilterState.set(null);
     this.dueFilterState.set(null);
-    this.clearHiddenSelections();
   }
 
   setSearchQuery(query: string): void {
@@ -519,6 +592,13 @@ ngOnInit(): void {
 
   // Load tasks from the TaskService.
   this.refreshTasks();
+
+  // Refresh calendar-based counts and filters after midnight, even without
+  // a task change. Keep the timer outside Angular and clean it up on destroy.
+  this.dashboardZone.runOutsideAngular(() => {
+    const timer = setInterval(() => this.refreshDashboardDate(), 30_000);
+    this.dashboardDestroyRef.onDestroy(() => clearInterval(timer));
+  });
 
 
   // Read the route parameter.

@@ -123,5 +123,11 @@
     "TODAY": "Vandaag",
     "NEXT_7_DAYS": "Komende 7 dagen",
     "NO_DUE_DATE": "Geen deadline"
+  },
+  "DASHBOARD": {
+    "TITLE": "Taakdashboard",
+    "TOTAL": "Totaal aantal taken",
+    "OVERDUE": "Te laat",
+    "COMPLETION_RATE": "Voltooiingspercentage"
   }
 }

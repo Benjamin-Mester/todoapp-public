@@ -1,0 +1,33 @@
+<section class="dashboard" aria-labelledby="task-dashboard-title">
+  <h2 class="dashboard-heading" id="task-dashboard-title">
+    <button type="button" class="dashboard-toggle"
+      data-testid="dashboard-toggle"
+      [attr.aria-expanded]="expanded()"
+      aria-controls="task-dashboard-content"
+      (click)="toggleExpanded()">
+      <span>{{ 'DASHBOARD.TITLE' | translate }}</span>
+      <i [class]="expanded() ? 'pi pi-chevron-up' : 'pi pi-chevron-down'" aria-hidden="true"></i>
+    </button>
+  </h2>
+  <div id="task-dashboard-content" [hidden]="!expanded()">
+    <div class="dashboard-grid">
+      @for (card of cards(); track card.filter) {
+        <button type="button" class="dashboard-card"
+          [attr.data-kind]="card.filter"
+          [attr.data-testid]="'dashboard-' + card.filter"
+          [attr.aria-pressed]="activeFilter() === card.filter"
+          [disabled]="disabled()"
+          (click)="selectFilter(card.filter)">
+          <i [class]="card.icon" aria-hidden="true"></i>
+          <span class="dashboard-value">{{ card.count }}</span>
+          <span>{{ card.label | translate }}</span>
+        </button>
+      }
+    </div>
+    <div class="dashboard-progress">
+      <label for="task-completion">{{ 'DASHBOARD.COMPLETION_RATE' | translate }}</label>
+      <strong data-testid="dashboard-completion">{{ completionLabel() }}</strong>
+      <progress id="task-completion" max="1" [value]="stats().completionRate"></progress>
+    </div>
+  </div>
+</section>

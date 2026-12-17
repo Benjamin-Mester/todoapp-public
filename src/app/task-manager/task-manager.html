@@ -40,6 +40,15 @@
     }
 
 
+    <app-task-dashboard
+      [tasks]="tasks"
+      [locale]="dashboardLocale()"
+      [today]="dashboardDate()"
+      [disabled]="editingTaskId !== null"
+      [activeFilter]="dashboardFilter()"
+      (filterSelected)="applyDashboardFilter($event)">
+    </app-task-dashboard>
+
     <!-- =========================================================
          CREATE TASK FORM
          ========================================================= -->

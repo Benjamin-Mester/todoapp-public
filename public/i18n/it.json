@@ -123,5 +123,11 @@
     "TODAY": "Oggi",
     "NEXT_7_DAYS": "Prossimi 7 giorni",
     "NO_DUE_DATE": "Senza scadenza"
+  },
+  "DASHBOARD": {
+    "TITLE": "Riepilogo attività",
+    "TOTAL": "Totale attività",
+    "OVERDUE": "Scadute",
+    "COMPLETION_RATE": "Percentuale di completamento"
   }
 }

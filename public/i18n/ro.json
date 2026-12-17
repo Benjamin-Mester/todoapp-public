@@ -123,5 +123,11 @@
     "TODAY": "Astăzi",
     "NEXT_7_DAYS": "Următoarele 7 zile",
     "NO_DUE_DATE": "Fără termen"
+  },
+  "DASHBOARD": {
+    "TITLE": "Tablou de bord al sarcinilor",
+    "TOTAL": "Total sarcini",
+    "OVERDUE": "Restante",
+    "COMPLETION_RATE": "Rată de finalizare"
   }
 }

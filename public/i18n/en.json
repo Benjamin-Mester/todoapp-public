@@ -123,5 +123,11 @@
     "TODAY": "Due today",
     "NEXT_7_DAYS": "Next 7 days",
     "NO_DUE_DATE": "No due date"
+  },
+  "DASHBOARD": {
+    "TITLE": "Task Dashboard",
+    "TOTAL": "Total tasks",
+    "OVERDUE": "Overdue",
+    "COMPLETION_RATE": "Completion rate"
   }
 }
