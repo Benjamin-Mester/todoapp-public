@@ -102,5 +102,26 @@
   },
   "LANGUAGE": {
     "SELECT": "Taal selecteren"
+  },
+  "SEARCH": {
+    "LABEL": "Taken zoeken",
+    "PLACEHOLDER": "Zoek op titel, beschrijving, e-mail of personen…",
+    "CLEAR": "Zoekopdracht wissen",
+    "RESULT_COUNT": "{{visible}} van {{total}} taken",
+    "NO_RESULTS": "Geen overeenkomende taken gevonden."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Alle statussen",
+    "ALL_PRIORITIES": "Alle prioriteiten",
+    "RESET": "Filters wissen",
+    "ALL_ASSIGNEES": "Alle toegewezen personen",
+    "UNASSIGNED": "Niet toegewezen",
+    "ALL_REQUESTERS": "Alle aanvragers",
+    "NO_REQUESTER": "Geen aanvrager",
+    "ALL_DATES": "Alle deadlines",
+    "OVERDUE": "Te laat (open taken)",
+    "TODAY": "Vandaag",
+    "NEXT_7_DAYS": "Komende 7 dagen",
+    "NO_DUE_DATE": "Geen deadline"
   }
 }

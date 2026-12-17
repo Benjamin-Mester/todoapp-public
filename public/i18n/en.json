@@ -102,5 +102,26 @@
   },
   "LANGUAGE": {
     "SELECT": "Select language"
+  },
+  "SEARCH": {
+    "LABEL": "Search tasks",
+    "PLACEHOLDER": "Search title, description, email or people…",
+    "CLEAR": "Clear search",
+    "RESULT_COUNT": "{{visible}} of {{total}} tasks",
+    "NO_RESULTS": "No matching tasks found."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "All statuses",
+    "ALL_PRIORITIES": "All priorities",
+    "RESET": "Reset filters",
+    "ALL_ASSIGNEES": "All assignees",
+    "UNASSIGNED": "Unassigned",
+    "ALL_REQUESTERS": "All requesters",
+    "NO_REQUESTER": "No requester",
+    "ALL_DATES": "All due dates",
+    "OVERDUE": "Overdue (open tasks)",
+    "TODAY": "Due today",
+    "NEXT_7_DAYS": "Next 7 days",
+    "NO_DUE_DATE": "No due date"
   }
 }

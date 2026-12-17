@@ -2,6 +2,7 @@ import {
   Component,
   OnInit,
   computed,
+  signal,
   inject
 } from '@angular/core';
 
@@ -49,12 +50,13 @@ import {
 } from '../services/task';
 
 import { ThemeService } from '../services/theme';
-
 import { LanguageService } from '../services/language';
+import { sortTasks, type TaskSort, type TaskSortField } from './task-sort';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { LanguageSelector } from '../language-selector/language-selector';
+import { filterTasks, personOptions, type DueFilter, type PersonField } from './task-filter';
 
 @Component({
   selector: 'app-task-manager',
@@ -81,7 +83,7 @@ import { LanguageSelector } from '../language-selector/language-selector';
 
   templateUrl: './task-manager.html',
 
-  styleUrls: ['./task-manager.css']
+  styleUrls: ['./task-manager.css', './task-filter-toolbar.css']
 })
 export class TaskManagerComponent implements OnInit {
 
@@ -130,7 +132,179 @@ private readonly translateService = inject(TranslateService);
   // TASK LIST
   // ============================================================
 
-  tasks: TaskInterface[] = [];
+  private readonly tasksState = signal<TaskInterface[]>([]);
+
+  // The full list remains the source for task management.
+  get tasks(): TaskInterface[] {
+    return this.tasksState();
+  }
+
+  set tasks(value: TaskInterface[]) {
+    this.tasksState.set([...value]);
+    this.clearHiddenSelections();
+  }
+
+  private readonly searchState = signal('');
+  readonly searchQuery = this.searchState.asReadonly();
+
+  readonly hasSearch = computed(() => this.searchQuery().trim().length > 0);
+
+  private readonly statusFilterState = signal<TaskStatus | null>(null);
+  private readonly priorityFilterState = signal<TaskPriority | null>(null);
+
+  readonly statusFilter = this.statusFilterState.asReadonly();
+  readonly priorityFilter = this.priorityFilterState.asReadonly();
+
+  private readonly assignedFilterState = signal<string | null>(null);
+  private readonly requesterFilterState = signal<string | null>(null);
+  private readonly dueFilterState = signal<DueFilter | null>(null);
+
+  readonly assignedFilter = this.assignedFilterState.asReadonly();
+  readonly requesterFilter = this.requesterFilterState.asReadonly();
+  readonly dueFilter = this.dueFilterState.asReadonly();
+
+  readonly assignedOptions = computed(() =>
+    personOptions(this.tasksState(), 'assignedTo', this.assignedFilter())
+  );
+  readonly requesterOptions = computed(() =>
+    personOptions(this.tasksState(), 'taskFrom', this.requesterFilter())
+  );
+
+  readonly dueOptions: { label: string; value: DueFilter }[] = [
+    { label: 'FILTER.OVERDUE', value: 'overdue' },
+    { label: 'FILTER.TODAY', value: 'today' },
+    { label: 'FILTER.NEXT_7_DAYS', value: 'next7' },
+    { label: 'FILTER.NO_DUE_DATE', value: 'none' }
+  ];
+
+  personFilterValue(value: string | null): string {
+    return value === null ? '' : 'person:' + value;
+  }
+
+  setPersonFilter(field: PersonField, value: string): void {
+    if (this.editingTaskId !== null) return;
+
+    const options = field === 'assignedTo' ? this.assignedOptions() : this.requesterOptions();
+    const person = value.startsWith('person:') ? value.slice(7) : null;
+    const selected = person === '' || (person !== null && options.includes(person)) ? person : null;
+    const state = field === 'assignedTo' ? this.assignedFilterState : this.requesterFilterState;
+    state.set(selected);
+    this.clearHiddenSelections();
+  }
+
+  setDueFilter(value: string): void {
+    if (this.editingTaskId !== null) return;
+
+    this.dueFilterState.set(this.dueOptions.find(option => option.value === value)?.value ?? null);
+    this.clearHiddenSelections();
+  }
+
+  readonly hasActiveFilters = computed(() =>
+    this.hasSearch() || this.statusFilter() !== null || this.priorityFilter() !== null ||
+    this.assignedFilter() !== null || this.requesterFilter() !== null || this.dueFilter() !== null
+  );
+
+  private readonly languageService = inject(LanguageService);
+  private readonly sortState = signal<TaskSort | null>(null);
+  readonly sort = this.sortState.asReadonly();
+
+  toggleSort(field: TaskSortField): void {
+    if (this.editingTaskId !== null) return;
+
+    const current = this.sort();
+    if (current?.field !== field) {
+      this.sortState.set({ field, direction: 'asc' });
+    } else if (current.direction === 'asc') {
+      this.sortState.set({ field, direction: 'desc' });
+    } else {
+      this.sortState.set(null);
+    }
+  }
+
+  sortIcon(field: TaskSortField): string {
+    const current = this.sort();
+    if (current?.field !== field) return 'pi pi-sort-alt';
+    return current.direction === 'asc' ? 'pi pi-sort-amount-up-alt' : 'pi pi-sort-amount-down';
+  }
+
+  sortAria(field: TaskSortField): 'ascending' | 'descending' | null {
+    const current = this.sort();
+    if (current?.field !== field) return null;
+    return current.direction === 'asc' ? 'ascending' : 'descending';
+  }
+
+  readonly visibleTasks = computed(() =>
+    sortTasks(filterTasks(
+      this.tasksState(),
+      this.searchQuery(),
+      this.statusFilter(),
+      this.priorityFilter(),
+      {
+        assignedTo: this.assignedFilter(),
+        taskFrom: this.requesterFilter(),
+        due: this.dueFilter()
+      }
+    ), this.sort(), this.languageService.language())
+  );
+
+  setStatusFilter(value: string): void {
+    if (this.editingTaskId !== null) {
+      return;
+    }
+
+    const option = this.statusOptions.find(option => option.value === value);
+    this.statusFilterState.set(option?.value ?? null);
+    this.clearHiddenSelections();
+  }
+
+  setPriorityFilter(value: string): void {
+    if (this.editingTaskId !== null) {
+      return;
+    }
+
+    const option = this.priorityOptions.find(option => option.value === value);
+    this.priorityFilterState.set(option?.value ?? null);
+    this.clearHiddenSelections();
+  }
+
+  resetFilters(): void {
+    if (this.editingTaskId !== null) {
+      return;
+    }
+
+    this.searchState.set('');
+    this.statusFilterState.set(null);
+    this.priorityFilterState.set(null);
+    this.assignedFilterState.set(null);
+    this.requesterFilterState.set(null);
+    this.dueFilterState.set(null);
+    this.clearHiddenSelections();
+  }
+
+  setSearchQuery(query: string): void {
+    // Do not hide an inline editor while unsaved changes exist.
+    if (this.editingTaskId !== null) {
+      return;
+    }
+
+    this.searchState.set(query);
+    this.clearHiddenSelections();
+  }
+
+  clearSearch(): void {
+    this.setSearchQuery('');
+  }
+
+  private clearHiddenSelections(): void {
+    const visibleIds = new Set(this.visibleTasks().map(task => task.id));
+
+    // Prevent invisible rows from participating in a bulk deletion.
+    for (const [id, control] of this.taskSelectionControls) {
+      if (!visibleIds.has(id) && control.value) {
+        control.setValue(false);
+      }
+    }
+  }
 
   // ============================================================
   // BULK SELECTION
@@ -976,7 +1150,7 @@ openTaskDetails(id: number): void {
     deleteTask(id: number): void {
 
     const selectedTasks =
-      this.tasks.filter(task =>
+      this.visibleTasks().filter(task =>
 
         this
           .getSelectionControl(task.id)

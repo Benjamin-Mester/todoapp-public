@@ -102,5 +102,26 @@
   },
   "LANGUAGE": {
     "SELECT": "Sélectionner la langue"
+  },
+  "SEARCH": {
+    "LABEL": "Rechercher des tâches",
+    "PLACEHOLDER": "Rechercher un titre, une description, un e-mail ou une personne…",
+    "CLEAR": "Effacer la recherche",
+    "RESULT_COUNT": "{{visible}} sur {{total}} tâches",
+    "NO_RESULTS": "Aucune tâche correspondante."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Tous les statuts",
+    "ALL_PRIORITIES": "Toutes les priorités",
+    "RESET": "Réinitialiser les filtres",
+    "ALL_ASSIGNEES": "Toutes les personnes assignées",
+    "UNASSIGNED": "Non attribuée",
+    "ALL_REQUESTERS": "Tous les demandeurs",
+    "NO_REQUESTER": "Sans demandeur",
+    "ALL_DATES": "Toutes les échéances",
+    "OVERDUE": "En retard (tâches ouvertes)",
+    "TODAY": "Aujourd’hui",
+    "NEXT_7_DAYS": "7 prochains jours",
+    "NO_DUE_DATE": "Sans échéance"
   }
 }
