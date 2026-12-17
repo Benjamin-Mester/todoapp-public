@@ -102,5 +102,26 @@
   },
   "LANGUAGE": {
     "SELECT": "Seleccionar idioma"
+  },
+  "SEARCH": {
+    "LABEL": "Buscar tareas",
+    "PLACEHOLDER": "Buscar título, descripción, correo electrónico o personas…",
+    "CLEAR": "Borrar búsqueda",
+    "RESULT_COUNT": "{{visible}} de {{total}} tareas",
+    "NO_RESULTS": "No se encontraron tareas coincidentes."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Todos los estados",
+    "ALL_PRIORITIES": "Todas las prioridades",
+    "RESET": "Restablecer filtros",
+    "ALL_ASSIGNEES": "Todas las personas asignadas",
+    "UNASSIGNED": "Sin asignar",
+    "ALL_REQUESTERS": "Todos los solicitantes",
+    "NO_REQUESTER": "Sin solicitante",
+    "ALL_DATES": "Todos los vencimientos",
+    "OVERDUE": "Vencidas (tareas abiertas)",
+    "TODAY": "Hoy",
+    "NEXT_7_DAYS": "Próximos 7 días",
+    "NO_DUE_DATE": "Sin fecha de vencimiento"
   }
 }
