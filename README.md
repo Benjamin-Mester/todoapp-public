@@ -1,11 +1,11 @@
 # TodoApp
 
-![Version](https://img.shields.io/badge/version-1.6.0-blue)
+![Version](https://img.shields.io/badge/version-1.7.0-blue)
 ![Angular](https://img.shields.io/badge/Angular-20-DD0031)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6)
 ![PrimeNG](https://img.shields.io/badge/PrimeNG-20-green)
 ![Languages](https://img.shields.io/badge/languages-7-blue)
-![Tests](https://img.shields.io/badge/tests-187-brightgreen)
+![Tests](https://img.shields.io/badge/tests-241-brightgreen)
 
 A modern multilingual task management application built with
 **Angular, TypeScript, and PrimeNG**.
@@ -42,6 +42,82 @@ No installation or user account is required.
 - Select and delete multiple tasks with confirmation
 - Validate required fields and email addresses
 - Automatically persist tasks using browser LocalStorage
+
+### Task Import, Export and Backup Restoration
+
+Manage the complete task collection using the transfer controls above
+the task overview. The files are prepared and read locally in the
+browser; no server or account is required.
+
+| Action | Purpose |
+| --- | --- |
+| Export JSON | Download a versioned backup of every saved task |
+| Import JSON | Preview a backup and add new tasks without overwriting existing IDs |
+| Replace all tasks | Restore the entire collection from a validated backup after a separate confirmation |
+| Export CSV (all tasks) | Download the complete task collection for spreadsheet-based reporting and analysis |
+
+#### JSON Backup Export
+
+- Export all stored tasks regardless of active search, filters, or sorting
+- Preserve task IDs, titles, descriptions, email addresses, status, priority, assignees, requesters, and date values
+- Use a language-independent JSON structure with a format identifier, schema version, and export timestamp
+- Preserve optional fields and null due dates; serialize dates in ISO format
+- Generate timestamped, Windows-compatible backup filenames
+- Allow empty task collections to be backed up
+
+#### JSON Import and Validation
+
+- Select a local JSON backup file (maximum 10 MiB)
+- Validate the format identifier, schema version, export date, task properties, status, priority, and date values
+- Reject malformed backups, invalid records, and duplicate IDs within a backup without importing partial data
+- Restore valid serialized dates as Date objects
+- Preview the total tasks, new tasks, and IDs already present
+- Add new IDs only; skip existing IDs without overwriting their data
+- Disable confirmation when there are no new tasks to merge
+- Cancel an import without changing stored tasks
+- Refresh the task overview and dashboard after a successful import
+
+#### Full Backup Restoration
+
+For a complete restoration, select **Replace all tasks…** in the import
+preview. A separate confirmation displays the current and replacement
+task counts and warns about data loss.
+
+- Replace the complete stored task collection with validated backup data
+- Allow an explicit replacement with an empty backup, with an additional warning
+- Provide a JSON export option in the confirmation dialog to save current tasks before proceeding
+- Allow returning to the non-destructive import preview without changing data
+- Persist the new collection before updating the in-memory state; a failed storage write leaves existing tasks unchanged
+- Clear old row selections and search/filter criteria after successful restoration
+- Preserve the selected sort order and update dashboard statistics
+
+**Important:** Tasks missing from a restored backup are deleted, and
+existing IDs are replaced with the backup values. Export and keep a
+current JSON backup before confirming replacement. The backup download
+is optional and is not automatically performed.
+
+#### CSV Export for Microsoft Excel
+
+- Export every saved task, even when search or filters are active
+- Include ten columns: task ID, title, description, email, priority, assignee, requester, creation date, due date, and status
+- Translate column headers, status values, and priority values into the current interface language
+- Use UTF-8 with a byte order mark (BOM), semicolon-separated cells and CRLF record endings
+- Quote cells, escape embedded quotes, and preserve multiline descriptions and special characters
+- Prefix formula-like cell values with an apostrophe to reduce unintended spreadsheet formula execution
+- Format dates using local calendar dates in YYYY-MM-DD format; leave missing due dates empty
+- Support an empty task list by exporting the header row only
+- Generate timestamped CSV filenames
+
+If Excel does not automatically separate the columns, import the file
+using **Data → From Text/CSV**, choosing UTF-8 and a semicolon delimiter.
+CSV is intended for analysis and reporting, not as a lossless backup:
+date fields are exported without times, spreadsheet applications may
+interpret values automatically, and formula-like text may be prefixed.
+Use JSON for backup and restoration.
+
+All transfer buttons, messages, and confirmation dialogs support the
+seven interface languages. Import and export are disabled during
+inline editing or task creation to protect unsaved changes.
 
 ### Interactive Task Dashboard
 
@@ -263,6 +339,7 @@ application state, routing, and persistent storage.
 | App | Root component, language initialization and router outlet |
 | TaskManagerComponent | Task overview, modal task creation, reactive search, filtering, sorting, dashboard integration, and management |
 | TaskDashboard | Reusable standalone dashboard with reactive statistics and interactive filter shortcuts |
+| TaskTransfer | Reusable standalone transfer controls, JSON import preview, replacement confirmation, and JSON/CSV export |
 | TaskDetail | Dedicated task detail and editing view |
 | LanguageSelector | Reusable language dropdown with flags and native names |
 
@@ -270,7 +347,8 @@ application state, routing, and persistent storage.
 
 | Service | Responsibility |
 | --- | --- |
-| TaskService | Task management and LocalStorage persistence |
+| TaskService | Task management, atomic persistence of merged or replaced backup tasks, and LocalStorage storage |
+| TaskFileDownload | Browser-only file download through a Blob and temporary object URL |
 | ThemeService | Centralized light and dark mode management |
 | LanguageService | Shared language state, locale configuration, translation access, and persistence |
 
@@ -282,6 +360,9 @@ application state, routing, and persistent storage.
 | Task filter utility | Pure functions for global search, person options, and combined task filtering |
 | Task sort utility | Pure, locale-aware sorting and semantic ordering of task fields |
 | Task dashboard statistics utility | Pure calculation of task totals, status counts, date-based counts, and completion ratio |
+| JSON backup utility | Versioned backup serialization and timestamped JSON filenames |
+| JSON import validator | Validation of backup structure, task values, dates and unique IDs |
+| CSV export utility | Localized spreadsheet export, date formatting, quoting and formula-like value handling |
 | Filter toolbar stylesheet | Dedicated responsive styling for search and filter controls |
 | Application configuration | Global providers and library configuration |
 | Router configuration | Navigation and route handling |
@@ -310,6 +391,14 @@ The dashboard statistics utility reuses the established date-filter logic.
 A periodic calendar-date check runs outside the Angular zone; the timer is
 cleaned up using DestroyRef when the task manager is destroyed. Percentages
 are formatted according to the current interface language using Intl.NumberFormat.
+
+TaskTransfer receives the full task collection through signal inputs
+and emits confirmed import or replacement requests to TaskManagerComponent.
+The JSON and CSV utilities are independent of Angular components, and
+TaskFileDownload handles browser download requests. The task service
+writes imported or restored collections to LocalStorage before updating
+its in-memory state. New task IDs are checked against existing IDs to
+avoid collisions with imported tasks.
 
 Flag graphics are included locally; see
 [flag attribution](public/flags/README.txt),
@@ -378,6 +467,16 @@ todoapp-public/
 │   │   │   ├── task-filter-toolbar.css
 │   │   │   ├── task-sort.ts
 │   │   │   └── task-sort.spec.ts
+│   │   ├── task-transfer/
+│   │   │   ├── task-transfer.ts
+│   │   │   ├── task-transfer.html
+│   │   │   ├── task-file-download.ts
+│   │   │   ├── task-json.ts
+│   │   │   ├── task-json.spec.ts
+│   │   │   ├── task-import-validator.ts
+│   │   │   ├── task-import-validator.spec.ts
+│   │   │   ├── task-csv.ts
+│   │   │   └── task-csv.spec.ts
 │   │   ├── todo/
 │   │   ├── app.ts
 │   │   ├── app.html
@@ -467,7 +566,8 @@ dist/todoapp/
 The application includes automated tests for services,
 components, routing, navigation guards, language management,
 theme management, search, filtering, sorting, dashboard statistics and
-integration, and translation resources.
+integration, JSON backup serialization, import validation, restoration,
+CSV export, and translation resources.
 
 ### Angular Unit Tests
 
@@ -493,24 +593,27 @@ The translation tests verify:
 - Availability of translation keys referenced by the application
 - Availability of dynamic task status and priority translations
 
-### Test Suite – Version 1.6.0
+### Test Suite – Version 1.7.0
 
 | Test suite | Number of tests |
 | --- | ---: |
 | App and routing | 4 |
-| TaskManagerComponent | 47 |
+| TaskManagerComponent | 67 |
 | Task dashboard statistics | 6 |
 | Task filtering utilities | 22 |
 | Task sorting utilities | 8 |
 | TaskDetail | 38 |
-| TaskService | 17 |
+| TaskService | 24 |
+| JSON backup serialization | 7 |
+| JSON import validation | 11 |
+| CSV export | 9 |
 | ThemeService | 12 |
 | LanguageService | 18 |
 | LanguageSelector | 6 |
 | UnsavedChangesGuard | 4 |
-| **Angular unit tests** | **182** |
+| **Angular unit tests** | **236** |
 | Translation consistency | 5 |
-| **Total** | **187** |
+| **Total** | **241** |
 
 The suite covers all seven supported languages, persistence of language
 preferences, fallback behavior, calendar localization, native language
@@ -536,8 +639,18 @@ sort preservation, updates after task creation or removal from the list,
 inline-editing protection, dashboard expansion and collapse, localized
 labels and percentages, and selection safety.
 
-The current suite contains 182 Angular unit tests across eleven test
-files and 5 additional translation tests, for a total of 187
+Transfer tests cover versioned JSON serialization, multilingual data,
+empty collections, date restoration, malformed or unsupported backups,
+invalid task fields, duplicate IDs, merge-only imports, and full
+replacement. They also verify separate confirmation, cancellation,
+persistence failure handling, safe selection reset, dashboard updates,
+and blocking transfers during unsaved edits. CSV tests cover localized
+headers and values, UTF-8 BOM, semicolons, quoting, multiline content,
+formula-like text mitigation, optional fields, calendar dates and
+timestamped filenames.
+
+The current suite contains 236 Angular unit tests across fourteen test
+files and 5 additional translation tests, for a total of 241
 automated tests.
 
 ### Testing History
@@ -551,6 +664,7 @@ automated tests.
 | v1.4.0 | 119 |
 | v1.5.0 | 172 |
 | v1.6.0 | 187 |
+| v1.7.0 | 241 |
 
 The expanded test suite helps prevent regressions and supports
 the continuous development of the application.
@@ -575,9 +689,10 @@ npm audit
 At the time of the v1.2.0 release preparation, npm reported
 no known vulnerabilities in the production dependency tree.
 
-Known vulnerabilities remain in the development dependency tree.
-These are monitored separately to avoid uncontrolled breaking
-changes to the Angular 20 development environment.
+Development dependency vulnerabilities reported during earlier release
+preparation are monitored separately to avoid uncontrolled breaking
+changes to the Angular 20 development environment. Run the audit
+commands above for the current dependency status.
 
 ## 💾 Data Storage
 
@@ -592,6 +707,12 @@ preferences locally.
   different browsers or devices
 - Data remains available after refreshing the application
 - Clearing browser site data removes locally stored information
+
+JSON backup export and import allow users to transfer tasks manually
+between browsers or devices. JSON backups contain task data, not theme
+or language settings. Backup files may contain personal information
+such as names and email addresses; store them securely. CSV exports
+are for spreadsheet use rather than restoration.
 
 The application also supports the migration of older task data
 containing object-based assignment and task-origin values
@@ -613,6 +734,24 @@ npx ng deploy --base-href=/todoapp-public/
 The compiled application is published to the gh-pages branch.
 
 ## 📋 Release History
+
+### v1.7.0 – Task Import and Export
+
+- Versioned JSON backup export of all stored tasks
+- Local JSON file import with comprehensive validation and preview
+- Non-destructive merge that skips existing task IDs
+- Full backup restoration with a separate confirmation, optional backup download, and explicit empty-backup warning
+- LocalStorage persistence before updating in-memory imported or restored tasks
+- Automatic refresh of the task overview and dashboard
+- Reset previous row selections and filters after complete restoration
+- Protect against new task ID collisions with imported tasks
+- Excel-compatible CSV export with localized headers and values, UTF-8 BOM, semicolon delimiters and formula-like text handling
+- Support all seven interface languages for transfer controls, errors and confirmations
+- Dedicated standalone TaskTransfer component, browser download service, and pure JSON/CSV utilities
+- 54 additional Angular unit tests
+- A total of 241 automated tests (236 Angular unit tests and 5 translation tests)
+- No additional npm dependencies required
+- Continued use of Angular 20
 
 ### v1.6.0 – Interactive Task Dashboard
 
@@ -770,7 +909,7 @@ Potential future improvements include:
 - Additional interface languages as needed
 - Further dashboard enhancements and optional visual reports
 - Task categories and tags
-- Data import and export
+- Additional export formats and optional export of filtered task lists
 - Improved accessibility
 - Further responsive design improvements
 - Additional automated tests
