@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Pengelola Tugas"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "ID tugas saat ini dari URL:",
+    "TITLE": "Judul tugas",
+    "DESCRIPTION": "Deskripsi",
+    "EMAIL": "Email",
+    "PRIORITY": "Prioritas",
+    "ASSIGNED_TO": "Tugaskan kepada",
+    "TASK_FROM": "Pemohon tugas",
+    "DUE_DATE": "Tenggat",
+    "STATUS": "Status",
+    "ACTIONS": "Tindakan",
+    "EMPTY": "Belum ada tugas.",
+    "ADD": "Tambah tugas",
+    "DETAILS": "Lihat detail tugas",
+    "EDIT": "Edit",
+    "DELETE": "Hapus",
+    "SAVE": "Simpan",
+    "CANCEL": "Batal",
+    "REOPEN": "Buka kembali",
+    "COMPLETE": "Selesaikan",
+    "CREATE_NEW_TASK": "Buat tugas baru"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Masukkan judul tugas",
+    "DESCRIPTION": "Masukkan deskripsi",
+    "EMAIL": "Masukkan alamat email",
+    "NAME": "Masukkan nama atau departemen",
+    "DATE": "Pilih tanggal"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Judul tugas wajib diisi.",
+    "EMAIL_REQUIRED": "Alamat email wajib diisi.",
+    "EMAIL_INVALID": "Masukkan alamat email yang valid."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "ID tugas tidak valid",
+    "INVALID_ID_DETAIL": "URL tidak berisi ID tugas yang valid.",
+    "NOT_FOUND": "Tugas tidak ditemukan",
+    "INVALID_ENTRY": "Masukan tidak valid",
+    "CHECK_FIELDS": "Periksa kolom wajib dan alamat email.",
+    "EMPTY_TITLE": "Judul tugas tidak boleh kosong.",
+    "SUCCESS": "Berhasil",
+    "ADDED": "Tugas ditambahkan.",
+    "SAVED": "Tersimpan",
+    "UPDATED": "Tugas diperbarui.",
+    "COMPLETED": "Selesai",
+    "REOPENED": "Dibuka kembali",
+    "COMPLETED_DETAIL": "Tugas telah selesai.",
+    "REOPENED_DETAIL": "Tugas dibuka kembali.",
+    "DELETED": "Terhapus",
+    "DELETED_DETAIL": "Tugas dihapus.",
+    "NOT_FOUND_DETAIL": "Tidak ada tugas dengan ID {{id}}.",
+    "BULK_DELETED": "Jumlah tugas dihapus: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Penghapusan massal",
+    "YES": "Ya",
+    "NO": "Tidak",
+    "BULK_DELETE_MESSAGE": "Yakin ingin menghapus tugas yang dipilih ({{count}})?",
+    "DELETE_TASK": "Hapus tugas",
+    "DELETE_TASK_MESSAGE": "Yakin ingin menghapus tugas ini?",
+    "UNSAVED_CHANGES": "Perubahan belum disimpan",
+    "UNSAVED_CHANGES_MESSAGE": "Ada perubahan yang belum disimpan. Yakin ingin meninggalkan halaman ini?",
+    "LEAVE": "Keluar",
+    "STAY": "Tetap di sini"
+  },
+  "PRIORITY": {
+    "low": "Rendah",
+    "medium": "Sedang",
+    "high": "Tinggi"
+  },
+  "STATUS": {
+    "pending": "Tertunda",
+    "in_progress": "Dalam proses",
+    "completed": "Selesai"
+  },
+  "THEME": {
+    "LIGHT": "Mode terang",
+    "DARK": "Mode gelap"
+  },
+  "DETAIL": {
+    "BACK": "Kembali ke daftar tugas",
+    "HEADING": "Detail tugas",
+    "EDIT": "Edit tugas",
+    "ID": "ID tugas",
+    "ASSIGNED_TO": "Ditugaskan kepada",
+    "CREATION_DATE": "Tanggal dibuat",
+    "NO_DESCRIPTION": "Deskripsi tidak tersedia.",
+    "DELETE": "Hapus tugas",
+    "REOPEN": "Buka kembali tugas",
+    "COMPLETE": "Selesaikan tugas",
+    "SAVE": "Simpan perubahan",
+    "PRIORITY": "Prioritas: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Halaman tidak ditemukan",
+    "PAGE_NOT_FOUND_DETAIL": "Halaman yang diminta tidak ada. Anda dialihkan ke daftar tugas."
+  },
+  "LANGUAGE": {
+    "SELECT": "Pilih bahasa"
+  },
+  "SEARCH": {
+    "LABEL": "Cari tugas",
+    "PLACEHOLDER": "Cari judul, deskripsi, email, atau orang…",
+    "CLEAR": "Hapus pencarian",
+    "RESULT_COUNT": "{{visible}} dari {{total}} tugas",
+    "NO_RESULTS": "Tidak ada tugas yang cocok."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Semua status",
+    "ALL_PRIORITIES": "Semua prioritas",
+    "RESET": "Atur ulang filter",
+    "ALL_ASSIGNEES": "Semua penerima tugas",
+    "UNASSIGNED": "Belum ditugaskan",
+    "ALL_REQUESTERS": "Semua pemohon",
+    "NO_REQUESTER": "Tanpa pemohon",
+    "ALL_DATES": "Semua tenggat",
+    "OVERDUE": "Terlambat (tugas terbuka)",
+    "TODAY": "Jatuh tempo hari ini",
+    "NEXT_7_DAYS": "7 hari berikutnya",
+    "NO_DUE_DATE": "Tanpa tenggat"
+  },
+  "DASHBOARD": {
+    "TITLE": "Dasbor tugas",
+    "TOTAL": "Total tugas",
+    "OVERDUE": "Terlambat",
+    "COMPLETION_RATE": "Tingkat penyelesaian"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Ekspor JSON",
+    "EXPORT_READY": "Cadangan siap",
+    "EXPORT_DETAIL": "{{count}} tugas siap diunduh.",
+    "EXPORT_ERROR": "Ekspor gagal",
+    "EXPORT_ERROR_DETAIL": "Cadangan tidak dapat disiapkan. Tugas Anda tidak diubah.",
+    "IMPORT_JSON": "Impor JSON",
+    "PREVIEW_TITLE": "Pratinjau impor",
+    "MERGE_DESCRIPTION": "Tambahkan hanya tugas baru. ID yang sudah ada dilewati; tugas yang ada tidak ditimpa.",
+    "PREVIEW_TOTAL": "Tugas dalam berkas",
+    "PREVIEW_NEW": "Tugas baru",
+    "PREVIEW_EXISTING": "ID yang ada (dilewati)",
+    "NOTHING_NEW": "Tidak ada tugas baru untuk diimpor.",
+    "CANCEL": "Batal",
+    "CONFIRM_IMPORT": "Impor tugas baru",
+    "IMPORT_ERROR": "Impor gagal",
+    "IMPORT_READ_ERROR": "Berkas tidak dapat dibaca.",
+    "IMPORT_TOO_LARGE": "Ukuran berkas melebihi 10 MiB.",
+    "IMPORT_FORMAT": "Cadangan JSON TodoApp tidak valid atau tidak didukung.",
+    "IMPORT_RECORD": "Tugas tidak valid pada posisi {{row}}. Tidak ada tugas yang diimpor.",
+    "IMPORT_DUPLICATE": "ID duplikat pada posisi {{row}}. Tidak ada tugas yang diimpor.",
+    "IMPORT_SUCCESS": "Impor selesai",
+    "IMPORT_DETAIL": "{{count}} tugas baru diimpor.",
+    "IMPORT_STORAGE_ERROR": "Tugas tidak dapat disimpan. Tugas yang ada tidak diubah.",
+    "REPLACE_ALL": "Ganti semua tugas…",
+    "REPLACE_TITLE": "Pulihkan cadangan",
+    "REPLACE_WARNING": "Semua tugas saat ini akan diganti isi berkas. Tugas yang tidak ada dalam berkas akan dihapus.",
+    "REPLACE_BACKUP_ADVICE": "Sebaiknya unduh cadangan JSON tugas saat ini sebelum melanjutkan.",
+    "REPLACE_EMPTY_WARNING": "Cadangan ini kosong. Melanjutkan akan menghapus semua tugas saat ini.",
+    "REPLACE_CURRENT": "Tugas saat ini",
+    "REPLACE_AFTER": "Tugas setelah pemulihan",
+    "BACK_TO_PREVIEW": "Kembali ke pratinjau",
+    "CONFIRM_REPLACE": "Ya, ganti semua tugas",
+    "REPLACE_SUCCESS": "Cadangan dipulihkan",
+    "REPLACE_DETAIL": "{{count}} tugas dipulihkan.",
+    "EXPORT_CSV": "Ekspor CSV (semua tugas)",
+    "CSV_READY": "Ekspor CSV siap",
+    "CSV_DETAIL": "{{count}} tugas siap diunduh sebagai CSV.",
+    "CSV_ERROR_DETAIL": "Berkas CSV tidak dapat disiapkan. Tugas Anda tidak diubah.",
+    "IMPORT_CSV": "Impor CSV",
+    "CSV_IMPORT_FORMAT": "CSV TodoApp tidak valid atau tidak didukung. Gunakan sepuluh judul kolom asli dan tanda kutip CSV yang benar.",
+    "CSV_IMPORT_NOTE": "Impor CSV hanya menambahkan ID baru. Tanggal dipulihkan sebagai tanggal kalender lokal; gunakan JSON untuk pemulihan penuh."
+  }
+}

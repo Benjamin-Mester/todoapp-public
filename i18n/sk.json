@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Správca úloh"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Aktuálne ID úlohy z adresy URL:",
+    "TITLE": "Názov úlohy",
+    "DESCRIPTION": "Popis",
+    "EMAIL": "E-mail",
+    "PRIORITY": "Priorita",
+    "ASSIGNED_TO": "Priradiť komu",
+    "TASK_FROM": "Zadávateľ úlohy",
+    "DUE_DATE": "Termín splnenia",
+    "STATUS": "Stav",
+    "ACTIONS": "Akcie",
+    "EMPTY": "Zatiaľ nie sú k dispozícii žiadne úlohy.",
+    "ADD": "Pridať úlohu",
+    "DETAILS": "Zobraziť podrobnosti úlohy",
+    "EDIT": "Upraviť",
+    "DELETE": "Odstrániť",
+    "SAVE": "Uložiť",
+    "CANCEL": "Zrušiť",
+    "REOPEN": "Znova otvoriť",
+    "COMPLETE": "Dokončiť",
+    "CREATE_NEW_TASK": "Vytvoriť novú úlohu"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Zadajte názov úlohy",
+    "DESCRIPTION": "Zadajte popis",
+    "EMAIL": "Zadajte e-mailovú adresu",
+    "NAME": "Zadajte meno alebo oddelenie",
+    "DATE": "Vyberte dátum"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Názov úlohy je povinný.",
+    "EMAIL_REQUIRED": "E-mailová adresa je povinná.",
+    "EMAIL_INVALID": "Zadajte platnú e-mailovú adresu."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Neplatné ID úlohy",
+    "INVALID_ID_DETAIL": "Adresa URL neobsahuje platné ID úlohy.",
+    "NOT_FOUND": "Úloha sa nenašla",
+    "INVALID_ENTRY": "Neplatný vstup",
+    "CHECK_FIELDS": "Skontrolujte povinné polia a e-mailovú adresu.",
+    "EMPTY_TITLE": "Názov úlohy nesmie byť prázdny.",
+    "SUCCESS": "Úspech",
+    "ADDED": "Úloha bola pridaná.",
+    "SAVED": "Uložené",
+    "UPDATED": "Úloha bola aktualizovaná.",
+    "COMPLETED": "Dokončené",
+    "REOPENED": "Znova otvorené",
+    "COMPLETED_DETAIL": "Úloha bola dokončená.",
+    "REOPENED_DETAIL": "Úloha bola znova otvorená.",
+    "DELETED": "Odstránené",
+    "DELETED_DETAIL": "Úloha bola odstránená.",
+    "NOT_FOUND_DETAIL": "Úloha s ID {{id}} neexistuje.",
+    "BULK_DELETED": "Počet odstránených úloh: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Hromadné odstránenie",
+    "YES": "Áno",
+    "NO": "Nie",
+    "BULK_DELETE_MESSAGE": "Naozaj chcete odstrániť vybrané úlohy ({{count}})?",
+    "DELETE_TASK": "Odstrániť úlohu",
+    "DELETE_TASK_MESSAGE": "Naozaj chcete odstrániť túto úlohu?",
+    "UNSAVED_CHANGES": "Neuložené zmeny",
+    "UNSAVED_CHANGES_MESSAGE": "Máte neuložené zmeny. Naozaj chcete opustiť túto stránku?",
+    "LEAVE": "Opustiť",
+    "STAY": "Zostať"
+  },
+  "PRIORITY": {
+    "low": "Nízka",
+    "medium": "Stredná",
+    "high": "Vysoká"
+  },
+  "STATUS": {
+    "pending": "Čaká",
+    "in_progress": "Prebieha",
+    "completed": "Dokončená"
+  },
+  "THEME": {
+    "LIGHT": "Svetlý režim",
+    "DARK": "Tmavý režim"
+  },
+  "DETAIL": {
+    "BACK": "Späť na prehľad úloh",
+    "HEADING": "Podrobnosti úlohy",
+    "EDIT": "Upraviť úlohu",
+    "ID": "ID úlohy",
+    "ASSIGNED_TO": "Priradené komu",
+    "CREATION_DATE": "Dátum vytvorenia",
+    "NO_DESCRIPTION": "Popis nie je k dispozícii.",
+    "DELETE": "Odstrániť úlohu",
+    "REOPEN": "Znova otvoriť úlohu",
+    "COMPLETE": "Dokončiť úlohu",
+    "SAVE": "Uložiť zmeny",
+    "PRIORITY": "Priorita: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Stránka sa nenašla",
+    "PAGE_NOT_FOUND_DETAIL": "Požadovaná stránka neexistuje. Boli ste presmerovaní na prehľad úloh."
+  },
+  "LANGUAGE": {
+    "SELECT": "Vyberte jazyk"
+  },
+  "SEARCH": {
+    "LABEL": "Vyhľadať úlohy",
+    "PLACEHOLDER": "Hľadať názov, popis, e-mail alebo osoby…",
+    "CLEAR": "Vymazať vyhľadávanie",
+    "RESULT_COUNT": "{{visible}} z {{total}} úloh",
+    "NO_RESULTS": "Nenašli sa žiadne zodpovedajúce úlohy."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Všetky stavy",
+    "ALL_PRIORITIES": "Všetky priority",
+    "RESET": "Obnoviť filtre",
+    "ALL_ASSIGNEES": "Všetci riešitelia",
+    "UNASSIGNED": "Nepriradené",
+    "ALL_REQUESTERS": "Všetci zadávatelia",
+    "NO_REQUESTER": "Bez zadávateľa",
+    "ALL_DATES": "Všetky termíny",
+    "OVERDUE": "Po termíne (otvorené úlohy)",
+    "TODAY": "Termín dnes",
+    "NEXT_7_DAYS": "Nasledujúcich 7 dní",
+    "NO_DUE_DATE": "Bez termínu"
+  },
+  "DASHBOARD": {
+    "TITLE": "Panel úloh",
+    "TOTAL": "Úlohy celkom",
+    "OVERDUE": "Po termíne",
+    "COMPLETION_RATE": "Miera dokončenia"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Exportovať JSON",
+    "EXPORT_READY": "Záloha pripravená",
+    "EXPORT_DETAIL": "Počet úloh pripravených na stiahnutie: {{count}}.",
+    "EXPORT_ERROR": "Export zlyhal",
+    "EXPORT_ERROR_DETAIL": "Zálohu sa nepodarilo pripraviť. Vaše úlohy neboli zmenené.",
+    "IMPORT_JSON": "Importovať JSON",
+    "PREVIEW_TITLE": "Ukážka importu",
+    "MERGE_DESCRIPTION": "Pridajú sa iba nové úlohy. Existujúce ID sa preskočia; existujúce úlohy sa neprepíšu.",
+    "PREVIEW_TOTAL": "Úlohy v súbore",
+    "PREVIEW_NEW": "Nové úlohy",
+    "PREVIEW_EXISTING": "Existujúce ID (preskočené)",
+    "NOTHING_NEW": "Nie sú žiadne nové úlohy na import.",
+    "CANCEL": "Zrušiť",
+    "CONFIRM_IMPORT": "Importovať nové úlohy",
+    "IMPORT_ERROR": "Import zlyhal",
+    "IMPORT_READ_ERROR": "Súbor sa nepodarilo načítať.",
+    "IMPORT_TOO_LARGE": "Súbor presahuje 10 MiB.",
+    "IMPORT_FORMAT": "Neplatná alebo nepodporovaná záloha TodoApp JSON.",
+    "IMPORT_RECORD": "Neplatná úloha na pozícii {{row}}. Neboli importované žiadne úlohy.",
+    "IMPORT_DUPLICATE": "Duplicitné ID na pozícii {{row}} v súbore. Neboli importované žiadne úlohy.",
+    "IMPORT_SUCCESS": "Import dokončený",
+    "IMPORT_DETAIL": "Počet importovaných nových úloh: {{count}}.",
+    "IMPORT_STORAGE_ERROR": "Úlohy sa nepodarilo uložiť. Existujúce úlohy neboli zmenené.",
+    "REPLACE_ALL": "Nahradiť všetky úlohy…",
+    "REPLACE_TITLE": "Obnoviť zálohu",
+    "REPLACE_WARNING": "Všetky aktuálne úlohy budú nahradené obsahom súboru. Úlohy, ktoré v súbore chýbajú, budú odstránené.",
+    "REPLACE_BACKUP_ADVICE": "Pred pokračovaním odporúčame stiahnuť zálohu aktuálnych úloh vo formáte JSON.",
+    "REPLACE_EMPTY_WARNING": "Táto záloha je prázdna. Pokračovaním odstránite všetky aktuálne úlohy.",
+    "REPLACE_CURRENT": "Aktuálne úlohy",
+    "REPLACE_AFTER": "Úlohy po obnovení",
+    "BACK_TO_PREVIEW": "Späť na ukážku",
+    "CONFIRM_REPLACE": "Áno, nahradiť všetky úlohy",
+    "REPLACE_SUCCESS": "Záloha obnovená",
+    "REPLACE_DETAIL": "Počet obnovených úloh: {{count}}.",
+    "EXPORT_CSV": "Exportovať CSV (všetky úlohy)",
+    "CSV_READY": "Export CSV pripravený",
+    "CSV_DETAIL": "Počet úloh pripravených na stiahnutie CSV: {{count}}.",
+    "CSV_ERROR_DETAIL": "Súbor CSV sa nepodarilo pripraviť. Vaše úlohy neboli zmenené.",
+    "IMPORT_CSV": "Importovať CSV",
+    "CSV_IMPORT_FORMAT": "Neplatný alebo nepodporovaný TodoApp CSV. Použite desať pôvodných hlavičiek stĺpcov a platné úvodzovky CSV.",
+    "CSV_IMPORT_NOTE": "Import CSV pridáva iba nové ID. Dátumy sa obnovujú ako miestne kalendárne dátumy; na úplné obnovenie zálohy použite JSON."
+  }
+}

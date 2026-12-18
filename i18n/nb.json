@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Oppgavebehandling"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Gjeldende oppgave-ID fra URL-en:",
+    "TITLE": "Oppgavetittel",
+    "DESCRIPTION": "Beskrivelse",
+    "EMAIL": "E-post",
+    "PRIORITY": "Prioritet",
+    "ASSIGNED_TO": "Tildel til",
+    "TASK_FROM": "Oppgave fra",
+    "DUE_DATE": "Forfallsdato",
+    "STATUS": "Status",
+    "ACTIONS": "Handlinger",
+    "EMPTY": "Ingen oppgaver tilgjengelig ennå.",
+    "ADD": "Legg til oppgave",
+    "DETAILS": "Vis oppgavedetaljer",
+    "EDIT": "Rediger",
+    "DELETE": "Slett",
+    "SAVE": "Lagre",
+    "CANCEL": "Avbryt",
+    "REOPEN": "Gjenåpne",
+    "COMPLETE": "Fullfør",
+    "CREATE_NEW_TASK": "Opprett ny oppgave"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Skriv inn oppgavetittel",
+    "DESCRIPTION": "Skriv inn beskrivelse",
+    "EMAIL": "Skriv inn e-postadresse",
+    "NAME": "Skriv inn navn eller avdeling",
+    "DATE": "Velg dato"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Oppgavetittel er påkrevd.",
+    "EMAIL_REQUIRED": "E-postadresse er påkrevd.",
+    "EMAIL_INVALID": "Skriv inn en gyldig e-postadresse."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Ugyldig oppgave-ID",
+    "INVALID_ID_DETAIL": "URL-en inneholder ikke en gyldig oppgave-ID.",
+    "NOT_FOUND": "Oppgaven ble ikke funnet",
+    "INVALID_ENTRY": "Ugyldig inndata",
+    "CHECK_FIELDS": "Kontroller de obligatoriske feltene og e-postadressen.",
+    "EMPTY_TITLE": "Oppgavetittelen kan ikke være tom.",
+    "SUCCESS": "Vellykket",
+    "ADDED": "Oppgaven ble lagt til.",
+    "SAVED": "Lagret",
+    "UPDATED": "Oppgaven ble oppdatert.",
+    "COMPLETED": "Fullført",
+    "REOPENED": "Gjenåpnet",
+    "COMPLETED_DETAIL": "Oppgaven ble fullført.",
+    "REOPENED_DETAIL": "Oppgaven ble gjenåpnet.",
+    "DELETED": "Slettet",
+    "DELETED_DETAIL": "Oppgaven ble slettet.",
+    "NOT_FOUND_DETAIL": "Ingen oppgave med ID {{id}} finnes.",
+    "BULK_DELETED": "Antall slettede oppgaver: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Slett flere oppgaver",
+    "YES": "Ja",
+    "NO": "Nei",
+    "BULK_DELETE_MESSAGE": "Vil du virkelig slette de valgte oppgavene ({{count}})?",
+    "DELETE_TASK": "Slett oppgave",
+    "DELETE_TASK_MESSAGE": "Er du sikker på at du vil slette denne oppgaven?",
+    "UNSAVED_CHANGES": "Ulagrede endringer",
+    "UNSAVED_CHANGES_MESSAGE": "Du har ulagrede endringer. Er du sikker på at du vil forlate denne siden?",
+    "LEAVE": "Forlat",
+    "STAY": "Bli"
+  },
+  "PRIORITY": {
+    "low": "Lav",
+    "medium": "Middels",
+    "high": "Høy"
+  },
+  "STATUS": {
+    "pending": "Venter",
+    "in_progress": "Pågår",
+    "completed": "Fullført"
+  },
+  "THEME": {
+    "LIGHT": "Lys modus",
+    "DARK": "Mørk modus"
+  },
+  "DETAIL": {
+    "BACK": "Tilbake til oppgaveoversikten",
+    "HEADING": "Oppgavedetaljer",
+    "EDIT": "Rediger oppgave",
+    "ID": "Oppgave-ID",
+    "ASSIGNED_TO": "Tildelt til",
+    "CREATION_DATE": "Opprettelsesdato",
+    "NO_DESCRIPTION": "Ingen beskrivelse tilgjengelig.",
+    "DELETE": "Slett oppgave",
+    "REOPEN": "Gjenåpne oppgave",
+    "COMPLETE": "Fullfør oppgave",
+    "SAVE": "Lagre endringer",
+    "PRIORITY": "Prioritet: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Siden ble ikke funnet",
+    "PAGE_NOT_FOUND_DETAIL": "Den forespurte siden finnes ikke. Du er blitt omdirigert til oppgaveoversikten."
+  },
+  "LANGUAGE": {
+    "SELECT": "Velg språk"
+  },
+  "SEARCH": {
+    "LABEL": "Søk etter oppgaver",
+    "PLACEHOLDER": "Søk etter tittel, beskrivelse, e-post eller personer…",
+    "CLEAR": "Tøm søk",
+    "RESULT_COUNT": "{{visible}} av {{total}} oppgaver",
+    "NO_RESULTS": "Ingen samsvarende oppgaver funnet."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Alle statuser",
+    "ALL_PRIORITIES": "Alle prioriteter",
+    "RESET": "Tilbakestill filtre",
+    "ALL_ASSIGNEES": "Alle ansvarlige",
+    "UNASSIGNED": "Ikke tildelt",
+    "ALL_REQUESTERS": "Alle bestillere",
+    "NO_REQUESTER": "Ingen bestiller",
+    "ALL_DATES": "Alle forfallsdatoer",
+    "OVERDUE": "Forfalt (åpne oppgaver)",
+    "TODAY": "Forfaller i dag",
+    "NEXT_7_DAYS": "Neste 7 dager",
+    "NO_DUE_DATE": "Ingen forfallsdato"
+  },
+  "DASHBOARD": {
+    "TITLE": "Oppgaveoversikt",
+    "TOTAL": "Oppgaver totalt",
+    "OVERDUE": "Forfalt",
+    "COMPLETION_RATE": "Fullføringsgrad"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Eksporter JSON",
+    "EXPORT_READY": "Sikkerhetskopi klargjort",
+    "EXPORT_DETAIL": "{{count}} oppgaver klargjort for nedlasting.",
+    "EXPORT_ERROR": "Eksport mislyktes",
+    "EXPORT_ERROR_DETAIL": "Sikkerhetskopien kunne ikke klargjøres. Oppgavene dine er ikke endret.",
+    "IMPORT_JSON": "Importer JSON",
+    "PREVIEW_TITLE": "Forhåndsvisning av import",
+    "MERGE_DESCRIPTION": "Legg bare til nye oppgaver. Eksisterende ID-er hoppes over; eksisterende oppgaver overskrives ikke.",
+    "PREVIEW_TOTAL": "Oppgaver i filen",
+    "PREVIEW_NEW": "Nye oppgaver",
+    "PREVIEW_EXISTING": "Eksisterende ID-er (hoppes over)",
+    "NOTHING_NEW": "Ingen nye oppgaver å importere.",
+    "CANCEL": "Avbryt",
+    "CONFIRM_IMPORT": "Importer nye oppgaver",
+    "IMPORT_ERROR": "Import mislyktes",
+    "IMPORT_READ_ERROR": "Filen kunne ikke leses.",
+    "IMPORT_TOO_LARGE": "Filen overstiger 10 MiB.",
+    "IMPORT_FORMAT": "Ugyldig eller ikke-støttet TodoApp JSON-sikkerhetskopi.",
+    "IMPORT_RECORD": "Ugyldig oppgave på posisjon {{row}}. Ingen oppgaver importert.",
+    "IMPORT_DUPLICATE": "Duplisert ID på posisjon {{row}} i filen. Ingen oppgaver importert.",
+    "IMPORT_SUCCESS": "Import fullført",
+    "IMPORT_DETAIL": "{{count}} nye oppgaver importert.",
+    "IMPORT_STORAGE_ERROR": "Oppgavene kunne ikke lagres. Eksisterende oppgaver er ikke endret.",
+    "REPLACE_ALL": "Erstatt alle oppgaver…",
+    "REPLACE_TITLE": "Gjenopprett sikkerhetskopi",
+    "REPLACE_WARNING": "Alle nåværende oppgaver erstattes av filinnholdet. Oppgaver som mangler i filen, slettes.",
+    "REPLACE_BACKUP_ADVICE": "Vi anbefaler at du laster ned en JSON-sikkerhetskopi av nåværende oppgaver før du fortsetter.",
+    "REPLACE_EMPTY_WARNING": "Denne sikkerhetskopien er tom. Hvis du fortsetter, slettes alle nåværende oppgaver.",
+    "REPLACE_CURRENT": "Nåværende oppgaver",
+    "REPLACE_AFTER": "Oppgaver etter gjenoppretting",
+    "BACK_TO_PREVIEW": "Tilbake til forhåndsvisning",
+    "CONFIRM_REPLACE": "Ja, erstatt alle oppgaver",
+    "REPLACE_SUCCESS": "Sikkerhetskopi gjenopprettet",
+    "REPLACE_DETAIL": "{{count}} oppgaver gjenopprettet.",
+    "EXPORT_CSV": "Eksporter CSV (alle oppgaver)",
+    "CSV_READY": "CSV-eksport klargjort",
+    "CSV_DETAIL": "{{count}} oppgaver klargjort for CSV-nedlasting.",
+    "CSV_ERROR_DETAIL": "CSV-filen kunne ikke klargjøres. Oppgavene dine er ikke endret.",
+    "IMPORT_CSV": "Importer CSV",
+    "CSV_IMPORT_FORMAT": "Ugyldig eller ikke-støttet TodoApp CSV. Bruk de ti opprinnelige kolonneoverskriftene og gyldige CSV-anførselstegn.",
+    "CSV_IMPORT_NOTE": "CSV-import legger bare til nye ID-er. Datofeltene gjenopprettes som lokale kalenderdatoer; bruk JSON for full gjenoppretting av sikkerhetskopier."
+  }
+}

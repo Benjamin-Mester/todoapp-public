@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Uppgiftshanterare"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Aktuellt uppgifts-ID från webbadressen:",
+    "TITLE": "Uppgiftens titel",
+    "DESCRIPTION": "Beskrivning",
+    "EMAIL": "E-post",
+    "PRIORITY": "Prioritet",
+    "ASSIGNED_TO": "Tilldela till",
+    "TASK_FROM": "Beställare",
+    "DUE_DATE": "Förfallodatum",
+    "STATUS": "Status",
+    "ACTIONS": "Åtgärder",
+    "EMPTY": "Inga uppgifter ännu.",
+    "ADD": "Lägg till uppgift",
+    "DETAILS": "Visa uppgiftsdetaljer",
+    "EDIT": "Redigera",
+    "DELETE": "Ta bort",
+    "SAVE": "Spara",
+    "CANCEL": "Avbryt",
+    "REOPEN": "Öppna igen",
+    "COMPLETE": "Slutför",
+    "CREATE_NEW_TASK": "Skapa ny uppgift"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Ange uppgiftens titel",
+    "DESCRIPTION": "Ange beskrivning",
+    "EMAIL": "Ange e-postadress",
+    "NAME": "Ange namn eller avdelning",
+    "DATE": "Välj datum"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Uppgiftens titel krävs.",
+    "EMAIL_REQUIRED": "E-postadress krävs.",
+    "EMAIL_INVALID": "Ange en giltig e-postadress."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Ogiltigt uppgifts-ID",
+    "INVALID_ID_DETAIL": "Webbadressen innehåller inget giltigt uppgifts-ID.",
+    "NOT_FOUND": "Uppgiften hittades inte",
+    "INVALID_ENTRY": "Ogiltiga uppgifter",
+    "CHECK_FIELDS": "Kontrollera obligatoriska fält och e-postadressen.",
+    "EMPTY_TITLE": "Uppgiftens titel får inte vara tom.",
+    "SUCCESS": "Klart",
+    "ADDED": "Uppgiften har lagts till.",
+    "SAVED": "Sparat",
+    "UPDATED": "Uppgiften har uppdaterats.",
+    "COMPLETED": "Slutförd",
+    "REOPENED": "Återöppnad",
+    "COMPLETED_DETAIL": "Uppgiften har slutförts.",
+    "REOPENED_DETAIL": "Uppgiften har öppnats igen.",
+    "DELETED": "Borttagen",
+    "DELETED_DETAIL": "Uppgiften har tagits bort.",
+    "NOT_FOUND_DETAIL": "Ingen uppgift med ID {{id}} finns.",
+    "BULK_DELETED": "Antal borttagna uppgifter: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Ta bort flera",
+    "YES": "Ja",
+    "NO": "Nej",
+    "BULK_DELETE_MESSAGE": "Vill du verkligen ta bort valda uppgifter ({{count}})?",
+    "DELETE_TASK": "Ta bort uppgift",
+    "DELETE_TASK_MESSAGE": "Vill du verkligen ta bort den här uppgiften?",
+    "UNSAVED_CHANGES": "Osparade ändringar",
+    "UNSAVED_CHANGES_MESSAGE": "Du har osparade ändringar. Vill du verkligen lämna sidan?",
+    "LEAVE": "Lämna",
+    "STAY": "Stanna"
+  },
+  "PRIORITY": {
+    "low": "Låg",
+    "medium": "Medel",
+    "high": "Hög"
+  },
+  "STATUS": {
+    "pending": "Väntar",
+    "in_progress": "Pågår",
+    "completed": "Slutförd"
+  },
+  "THEME": {
+    "LIGHT": "Ljust läge",
+    "DARK": "Mörkt läge"
+  },
+  "DETAIL": {
+    "BACK": "Tillbaka till uppgiftslistan",
+    "HEADING": "Uppgiftsdetaljer",
+    "EDIT": "Redigera uppgift",
+    "ID": "Uppgifts-ID",
+    "ASSIGNED_TO": "Tilldelad till",
+    "CREATION_DATE": "Skapad den",
+    "NO_DESCRIPTION": "Ingen beskrivning finns.",
+    "DELETE": "Ta bort uppgift",
+    "REOPEN": "Öppna uppgift igen",
+    "COMPLETE": "Slutför uppgift",
+    "SAVE": "Spara ändringar",
+    "PRIORITY": "Prioritet: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Sidan hittades inte",
+    "PAGE_NOT_FOUND_DETAIL": "Den begärda sidan finns inte. Du har omdirigerats till uppgiftslistan."
+  },
+  "LANGUAGE": {
+    "SELECT": "Välj språk"
+  },
+  "SEARCH": {
+    "LABEL": "Sök uppgifter",
+    "PLACEHOLDER": "Sök titel, beskrivning, e-post eller personer…",
+    "CLEAR": "Rensa sökning",
+    "RESULT_COUNT": "{{visible}} av {{total}} uppgifter",
+    "NO_RESULTS": "Inga matchande uppgifter hittades."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Alla statusar",
+    "ALL_PRIORITIES": "Alla prioriteter",
+    "RESET": "Återställ filter",
+    "ALL_ASSIGNEES": "Alla tilldelade",
+    "UNASSIGNED": "Ej tilldelad",
+    "ALL_REQUESTERS": "Alla beställare",
+    "NO_REQUESTER": "Ingen beställare",
+    "ALL_DATES": "Alla förfallodatum",
+    "OVERDUE": "Försenade (öppna)",
+    "TODAY": "Förfaller idag",
+    "NEXT_7_DAYS": "Nästa 7 dagar",
+    "NO_DUE_DATE": "Utan förfallodatum"
+  },
+  "DASHBOARD": {
+    "TITLE": "Uppgiftsöversikt",
+    "TOTAL": "Totalt antal uppgifter",
+    "OVERDUE": "Försenade",
+    "COMPLETION_RATE": "Andel slutförda"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Exportera JSON",
+    "EXPORT_READY": "Säkerhetskopia klar",
+    "EXPORT_DETAIL": "{{count}} uppgifter klara för nedladdning.",
+    "EXPORT_ERROR": "Exporten misslyckades",
+    "EXPORT_ERROR_DETAIL": "Säkerhetskopian kunde inte skapas. Dina uppgifter har inte ändrats.",
+    "IMPORT_JSON": "Importera JSON",
+    "PREVIEW_TITLE": "Förhandsgranska import",
+    "MERGE_DESCRIPTION": "Lägg endast till nya uppgifter. Befintliga ID hoppas över; befintliga uppgifter skrivs inte över.",
+    "PREVIEW_TOTAL": "Uppgifter i filen",
+    "PREVIEW_NEW": "Nya uppgifter",
+    "PREVIEW_EXISTING": "Befintliga ID (överhoppade)",
+    "NOTHING_NEW": "Det finns inga nya uppgifter att importera.",
+    "CANCEL": "Avbryt",
+    "CONFIRM_IMPORT": "Importera nya uppgifter",
+    "IMPORT_ERROR": "Importen misslyckades",
+    "IMPORT_READ_ERROR": "Filen kunde inte läsas.",
+    "IMPORT_TOO_LARGE": "Filen överstiger 10 MiB.",
+    "IMPORT_FORMAT": "Ogiltig eller ej stödd TodoApp JSON-säkerhetskopia.",
+    "IMPORT_RECORD": "Ogiltig uppgift på position {{row}}. Inga uppgifter importerades.",
+    "IMPORT_DUPLICATE": "Dubblett-ID på position {{row}}. Inga uppgifter importerades.",
+    "IMPORT_SUCCESS": "Importen slutförd",
+    "IMPORT_DETAIL": "{{count}} nya uppgifter importerades.",
+    "IMPORT_STORAGE_ERROR": "Uppgifterna kunde inte sparas. Befintliga uppgifter har inte ändrats.",
+    "REPLACE_ALL": "Ersätt alla uppgifter…",
+    "REPLACE_TITLE": "Återställ säkerhetskopia",
+    "REPLACE_WARNING": "Alla aktuella uppgifter ersätts med filens innehåll. Uppgifter som saknas i filen tas bort.",
+    "REPLACE_BACKUP_ADVICE": "Vi rekommenderar att du laddar ned en JSON-säkerhetskopia av aktuella uppgifter innan du fortsätter.",
+    "REPLACE_EMPTY_WARNING": "Säkerhetskopian är tom. Om du fortsätter tas alla aktuella uppgifter bort.",
+    "REPLACE_CURRENT": "Aktuella uppgifter",
+    "REPLACE_AFTER": "Uppgifter efter återställning",
+    "BACK_TO_PREVIEW": "Tillbaka till förhandsgranskning",
+    "CONFIRM_REPLACE": "Ja, ersätt alla uppgifter",
+    "REPLACE_SUCCESS": "Säkerhetskopia återställd",
+    "REPLACE_DETAIL": "{{count}} uppgifter återställdes.",
+    "EXPORT_CSV": "Exportera CSV (alla uppgifter)",
+    "CSV_READY": "CSV-export klar",
+    "CSV_DETAIL": "{{count}} uppgifter klara för CSV-nedladdning.",
+    "CSV_ERROR_DETAIL": "CSV-filen kunde inte skapas. Dina uppgifter har inte ändrats.",
+    "IMPORT_CSV": "Importera CSV",
+    "CSV_IMPORT_FORMAT": "Ogiltig eller ej stödd TodoApp CSV. Använd de tio ursprungliga kolumnrubrikerna och giltiga CSV-citattecken.",
+    "CSV_IMPORT_NOTE": "CSV-import lägger endast till nya ID. Datum återställs som lokala kalenderdatum; använd JSON för fullständig återställning."
+  }
+}

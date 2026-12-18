@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Uzdevumu pārvaldnieks"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Pašreizējā uzdevuma ID no URL:",
+    "TITLE": "Uzdevuma nosaukums",
+    "DESCRIPTION": "Apraksts",
+    "EMAIL": "E-pasts",
+    "PRIORITY": "Prioritāte",
+    "ASSIGNED_TO": "Piešķirt izpildītājam",
+    "TASK_FROM": "Uzdevuma pieprasītājs",
+    "DUE_DATE": "Izpildes termiņš",
+    "STATUS": "Statuss",
+    "ACTIONS": "Darbības",
+    "EMPTY": "Pagaidām nav neviena uzdevuma.",
+    "ADD": "Pievienot uzdevumu",
+    "DETAILS": "Skatīt uzdevuma detaļas",
+    "EDIT": "Rediģēt",
+    "DELETE": "Dzēst",
+    "SAVE": "Saglabāt",
+    "CANCEL": "Atcelt",
+    "REOPEN": "Atvērt atkārtoti",
+    "COMPLETE": "Pabeigt",
+    "CREATE_NEW_TASK": "Izveidot jaunu uzdevumu"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Ievadiet uzdevuma nosaukumu",
+    "DESCRIPTION": "Ievadiet aprakstu",
+    "EMAIL": "Ievadiet e-pasta adresi",
+    "NAME": "Ievadiet vārdu vai nodaļu",
+    "DATE": "Izvēlieties datumu"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Uzdevuma nosaukums ir obligāts.",
+    "EMAIL_REQUIRED": "E-pasta adrese ir obligāta.",
+    "EMAIL_INVALID": "Ievadiet derīgu e-pasta adresi."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Nederīgs uzdevuma ID",
+    "INVALID_ID_DETAIL": "URL nesatur derīgu uzdevuma ID.",
+    "NOT_FOUND": "Uzdevums nav atrasts",
+    "INVALID_ENTRY": "Nederīga ievade",
+    "CHECK_FIELDS": "Pārbaudiet obligātos laukus un e-pasta adresi.",
+    "EMPTY_TITLE": "Uzdevuma nosaukums nedrīkst būt tukšs.",
+    "SUCCESS": "Veiksmīgi",
+    "ADDED": "Uzdevums pievienots.",
+    "SAVED": "Saglabāts",
+    "UPDATED": "Uzdevums atjaunināts.",
+    "COMPLETED": "Pabeigts",
+    "REOPENED": "Atkārtoti atvērts",
+    "COMPLETED_DETAIL": "Uzdevums pabeigts.",
+    "REOPENED_DETAIL": "Uzdevums atkārtoti atvērts.",
+    "DELETED": "Dzēsts",
+    "DELETED_DETAIL": "Uzdevums dzēsts.",
+    "NOT_FOUND_DETAIL": "Uzdevums ar ID {{id}} nepastāv.",
+    "BULK_DELETED": "Dzēsto uzdevumu skaits: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Vairāku uzdevumu dzēšana",
+    "YES": "Jā",
+    "NO": "Nē",
+    "BULK_DELETE_MESSAGE": "Vai tiešām vēlaties dzēst atlasītos uzdevumus ({{count}})?",
+    "DELETE_TASK": "Dzēst uzdevumu",
+    "DELETE_TASK_MESSAGE": "Vai tiešām vēlaties dzēst šo uzdevumu?",
+    "UNSAVED_CHANGES": "Nesaglabātas izmaiņas",
+    "UNSAVED_CHANGES_MESSAGE": "Jums ir nesaglabātas izmaiņas. Vai tiešām vēlaties pamest šo lapu?",
+    "LEAVE": "Pamest",
+    "STAY": "Palikt"
+  },
+  "PRIORITY": {
+    "low": "Zema",
+    "medium": "Vidēja",
+    "high": "Augsta"
+  },
+  "STATUS": {
+    "pending": "Gaida izpildi",
+    "in_progress": "Izpildē",
+    "completed": "Pabeigts"
+  },
+  "THEME": {
+    "LIGHT": "Gaišais režīms",
+    "DARK": "Tumšais režīms"
+  },
+  "DETAIL": {
+    "BACK": "Atpakaļ uz uzdevumu pārskatu",
+    "HEADING": "Uzdevuma detaļas",
+    "EDIT": "Rediģēt uzdevumu",
+    "ID": "Uzdevuma ID",
+    "ASSIGNED_TO": "Piešķirts izpildītājam",
+    "CREATION_DATE": "Izveidošanas datums",
+    "NO_DESCRIPTION": "Apraksts nav pieejams.",
+    "DELETE": "Dzēst uzdevumu",
+    "REOPEN": "Atvērt uzdevumu atkārtoti",
+    "COMPLETE": "Pabeigt uzdevumu",
+    "SAVE": "Saglabāt izmaiņas",
+    "PRIORITY": "Prioritāte: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Lapa nav atrasta",
+    "PAGE_NOT_FOUND_DETAIL": "Pieprasītā lapa nepastāv. Jūs novirzīti uz uzdevumu pārskatu."
+  },
+  "LANGUAGE": {
+    "SELECT": "Izvēlieties valodu"
+  },
+  "SEARCH": {
+    "LABEL": "Meklēt uzdevumus",
+    "PLACEHOLDER": "Meklēt pēc nosaukuma, apraksta, e-pasta vai personas…",
+    "CLEAR": "Notīrīt meklēšanu",
+    "RESULT_COUNT": "{{visible}} no {{total}} uzdevumiem",
+    "NO_RESULTS": "Atbilstoši uzdevumi nav atrasti."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Visi statusi",
+    "ALL_PRIORITIES": "Visas prioritātes",
+    "RESET": "Atiestatīt filtrus",
+    "ALL_ASSIGNEES": "Visi izpildītāji",
+    "UNASSIGNED": "Nav piešķirts",
+    "ALL_REQUESTERS": "Visi pieprasītāji",
+    "NO_REQUESTER": "Nav pieprasītāja",
+    "ALL_DATES": "Visi termiņi",
+    "OVERDUE": "Nokavēti (atvērtie uzdevumi)",
+    "TODAY": "Termiņš šodien",
+    "NEXT_7_DAYS": "Nākamās 7 dienas",
+    "NO_DUE_DATE": "Bez termiņa"
+  },
+  "DASHBOARD": {
+    "TITLE": "Uzdevumu panelis",
+    "TOTAL": "Uzdevumu kopskaits",
+    "OVERDUE": "Nokavēti",
+    "COMPLETION_RATE": "Pabeigto uzdevumu īpatsvars"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Eksportēt JSON",
+    "EXPORT_READY": "Dublējums sagatavots",
+    "EXPORT_DETAIL": "Lejupielādei sagatavoto uzdevumu skaits: {{count}}.",
+    "EXPORT_ERROR": "Eksports neizdevās",
+    "EXPORT_ERROR_DETAIL": "Dublējumu neizdevās sagatavot. Jūsu uzdevumi nav mainīti.",
+    "IMPORT_JSON": "Importēt JSON",
+    "PREVIEW_TITLE": "Importa priekšskatījums",
+    "MERGE_DESCRIPTION": "Pievienot tikai jaunus uzdevumus. Esošie ID tiks izlaisti; esošie uzdevumi netiks pārrakstīti.",
+    "PREVIEW_TOTAL": "Uzdevumi failā",
+    "PREVIEW_NEW": "Jauni uzdevumi",
+    "PREVIEW_EXISTING": "Esošie ID (izlaisti)",
+    "NOTHING_NEW": "Nav jaunu importējamu uzdevumu.",
+    "CANCEL": "Atcelt",
+    "CONFIRM_IMPORT": "Importēt jaunus uzdevumus",
+    "IMPORT_ERROR": "Imports neizdevās",
+    "IMPORT_READ_ERROR": "Failu neizdevās nolasīt.",
+    "IMPORT_TOO_LARGE": "Fails pārsniedz 10 MiB.",
+    "IMPORT_FORMAT": "Nederīgs vai neatbalstīts TodoApp JSON dublējums.",
+    "IMPORT_RECORD": "Nederīgs uzdevums pozīcijā {{row}}. Neviens uzdevums netika importēts.",
+    "IMPORT_DUPLICATE": "Dublēts ID faila pozīcijā {{row}}. Neviens uzdevums netika importēts.",
+    "IMPORT_SUCCESS": "Imports pabeigts",
+    "IMPORT_DETAIL": "Importēto jauno uzdevumu skaits: {{count}}.",
+    "IMPORT_STORAGE_ERROR": "Uzdevumus neizdevās saglabāt. Esošie uzdevumi nav mainīti.",
+    "REPLACE_ALL": "Aizstāt visus uzdevumus…",
+    "REPLACE_TITLE": "Atjaunot dublējumu",
+    "REPLACE_WARNING": "Visi pašreizējie uzdevumi tiks aizstāti ar faila saturu. Uzdevumi, kuru failā nav, tiks dzēsti.",
+    "REPLACE_BACKUP_ADVICE": "Pirms turpināšanas iesakām lejupielādēt pašreizējo uzdevumu JSON dublējumu.",
+    "REPLACE_EMPTY_WARNING": "Šis dublējums ir tukšs. Turpinot, visi pašreizējie uzdevumi tiks dzēsti.",
+    "REPLACE_CURRENT": "Pašreizējie uzdevumi",
+    "REPLACE_AFTER": "Uzdevumi pēc atjaunošanas",
+    "BACK_TO_PREVIEW": "Atpakaļ uz priekšskatījumu",
+    "CONFIRM_REPLACE": "Jā, aizstāt visus uzdevumus",
+    "REPLACE_SUCCESS": "Dublējums atjaunots",
+    "REPLACE_DETAIL": "Atjaunoto uzdevumu skaits: {{count}}.",
+    "EXPORT_CSV": "Eksportēt CSV (visi uzdevumi)",
+    "CSV_READY": "CSV eksports sagatavots",
+    "CSV_DETAIL": "CSV lejupielādei sagatavoto uzdevumu skaits: {{count}}.",
+    "CSV_ERROR_DETAIL": "CSV failu neizdevās sagatavot. Jūsu uzdevumi nav mainīti.",
+    "IMPORT_CSV": "Importēt CSV",
+    "CSV_IMPORT_FORMAT": "Nederīgs vai neatbalstīts TodoApp CSV. Izmantojiet desmit sākotnējos kolonnu virsrakstus un derīgas CSV pēdiņas.",
+    "CSV_IMPORT_NOTE": "CSV imports pievieno tikai jaunus ID. Datumu lauki tiek atjaunoti kā vietējie kalendāra datumi; pilnīgai dublējuma atjaunošanai izmantojiet JSON."
+  }
+}

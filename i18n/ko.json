@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "작업 관리자"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "URL의 현재 작업 ID:",
+    "TITLE": "작업 제목",
+    "DESCRIPTION": "설명",
+    "EMAIL": "이메일",
+    "PRIORITY": "우선순위",
+    "ASSIGNED_TO": "담당자 지정",
+    "TASK_FROM": "요청자",
+    "DUE_DATE": "마감일",
+    "STATUS": "상태",
+    "ACTIONS": "작업",
+    "EMPTY": "아직 작업이 없습니다.",
+    "ADD": "작업 추가",
+    "DETAILS": "작업 세부 정보 보기",
+    "EDIT": "편집",
+    "DELETE": "삭제",
+    "SAVE": "저장",
+    "CANCEL": "취소",
+    "REOPEN": "다시 열기",
+    "COMPLETE": "완료",
+    "CREATE_NEW_TASK": "새 작업 만들기"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "작업 제목 입력",
+    "DESCRIPTION": "설명 입력",
+    "EMAIL": "이메일 주소 입력",
+    "NAME": "이름 또는 부서 입력",
+    "DATE": "날짜 선택"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "작업 제목은 필수입니다.",
+    "EMAIL_REQUIRED": "이메일 주소는 필수입니다.",
+    "EMAIL_INVALID": "유효한 이메일 주소를 입력하세요."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "잘못된 작업 ID",
+    "INVALID_ID_DETAIL": "URL에 유효한 작업 ID가 없습니다.",
+    "NOT_FOUND": "작업을 찾을 수 없음",
+    "INVALID_ENTRY": "잘못된 입력",
+    "CHECK_FIELDS": "필수 항목과 이메일 주소를 확인하세요.",
+    "EMPTY_TITLE": "작업 제목은 비워 둘 수 없습니다.",
+    "SUCCESS": "성공",
+    "ADDED": "작업이 추가되었습니다.",
+    "SAVED": "저장됨",
+    "UPDATED": "작업이 업데이트되었습니다.",
+    "COMPLETED": "완료됨",
+    "REOPENED": "다시 열림",
+    "COMPLETED_DETAIL": "작업이 완료되었습니다.",
+    "REOPENED_DETAIL": "작업이 다시 열렸습니다.",
+    "DELETED": "삭제됨",
+    "DELETED_DETAIL": "작업이 삭제되었습니다.",
+    "NOT_FOUND_DETAIL": "ID {{id}}인 작업이 없습니다.",
+    "BULK_DELETED": "삭제된 작업 수: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "일괄 삭제",
+    "YES": "예",
+    "NO": "아니요",
+    "BULK_DELETE_MESSAGE": "선택한 작업({{count}}개)을 정말 삭제하시겠습니까?",
+    "DELETE_TASK": "작업 삭제",
+    "DELETE_TASK_MESSAGE": "이 작업을 정말 삭제하시겠습니까?",
+    "UNSAVED_CHANGES": "저장되지 않은 변경 사항",
+    "UNSAVED_CHANGES_MESSAGE": "저장되지 않은 변경 사항이 있습니다. 이 페이지를 나가시겠습니까?",
+    "LEAVE": "나가기",
+    "STAY": "머무르기"
+  },
+  "PRIORITY": {
+    "low": "낮음",
+    "medium": "중간",
+    "high": "높음"
+  },
+  "STATUS": {
+    "pending": "대기 중",
+    "in_progress": "진행 중",
+    "completed": "완료"
+  },
+  "THEME": {
+    "LIGHT": "라이트 모드",
+    "DARK": "다크 모드"
+  },
+  "DETAIL": {
+    "BACK": "작업 목록으로 돌아가기",
+    "HEADING": "작업 세부 정보",
+    "EDIT": "작업 편집",
+    "ID": "작업 ID",
+    "ASSIGNED_TO": "담당자",
+    "CREATION_DATE": "생성일",
+    "NO_DESCRIPTION": "설명이 없습니다.",
+    "DELETE": "작업 삭제",
+    "REOPEN": "작업 다시 열기",
+    "COMPLETE": "작업 완료",
+    "SAVE": "변경 사항 저장",
+    "PRIORITY": "우선순위: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "페이지를 찾을 수 없음",
+    "PAGE_NOT_FOUND_DETAIL": "요청한 페이지가 존재하지 않습니다. 작업 목록으로 이동했습니다."
+  },
+  "LANGUAGE": {
+    "SELECT": "언어 선택"
+  },
+  "SEARCH": {
+    "LABEL": "작업 검색",
+    "PLACEHOLDER": "제목, 설명, 이메일 또는 사용자 검색…",
+    "CLEAR": "검색 지우기",
+    "RESULT_COUNT": "{{total}}개 중 {{visible}}개 작업",
+    "NO_RESULTS": "일치하는 작업이 없습니다."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "모든 상태",
+    "ALL_PRIORITIES": "모든 우선순위",
+    "RESET": "필터 초기화",
+    "ALL_ASSIGNEES": "모든 담당자",
+    "UNASSIGNED": "미지정",
+    "ALL_REQUESTERS": "모든 요청자",
+    "NO_REQUESTER": "요청자 없음",
+    "ALL_DATES": "모든 마감일",
+    "OVERDUE": "기한 초과(미완료)",
+    "TODAY": "오늘 마감",
+    "NEXT_7_DAYS": "향후 7일",
+    "NO_DUE_DATE": "마감일 없음"
+  },
+  "DASHBOARD": {
+    "TITLE": "작업 대시보드",
+    "TOTAL": "전체 작업",
+    "OVERDUE": "기한 초과",
+    "COMPLETION_RATE": "완료율"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "JSON 내보내기",
+    "EXPORT_READY": "백업 준비 완료",
+    "EXPORT_DETAIL": "{{count}}개 작업을 다운로드할 수 있습니다.",
+    "EXPORT_ERROR": "내보내기 실패",
+    "EXPORT_ERROR_DETAIL": "백업을 준비할 수 없습니다. 작업은 변경되지 않았습니다.",
+    "IMPORT_JSON": "JSON 가져오기",
+    "PREVIEW_TITLE": "가져오기 미리보기",
+    "MERGE_DESCRIPTION": "새 작업만 추가합니다. 기존 ID는 건너뛰며 기존 작업을 덮어쓰지 않습니다.",
+    "PREVIEW_TOTAL": "파일 내 작업",
+    "PREVIEW_NEW": "새 작업",
+    "PREVIEW_EXISTING": "기존 ID(건너뜀)",
+    "NOTHING_NEW": "가져올 새 작업이 없습니다.",
+    "CANCEL": "취소",
+    "CONFIRM_IMPORT": "새 작업 가져오기",
+    "IMPORT_ERROR": "가져오기 실패",
+    "IMPORT_READ_ERROR": "파일을 읽을 수 없습니다.",
+    "IMPORT_TOO_LARGE": "파일이 10 MiB를 초과합니다.",
+    "IMPORT_FORMAT": "잘못되었거나 지원되지 않는 TodoApp JSON 백업입니다.",
+    "IMPORT_RECORD": "{{row}} 위치의 작업이 잘못되었습니다. 작업을 가져오지 않았습니다.",
+    "IMPORT_DUPLICATE": "파일의 {{row}} 위치에 중복 ID가 있습니다. 작업을 가져오지 않았습니다.",
+    "IMPORT_SUCCESS": "가져오기 완료",
+    "IMPORT_DETAIL": "새 작업 {{count}}개를 가져왔습니다.",
+    "IMPORT_STORAGE_ERROR": "작업을 저장할 수 없습니다. 기존 작업은 변경되지 않았습니다.",
+    "REPLACE_ALL": "모든 작업 교체…",
+    "REPLACE_TITLE": "백업 복원",
+    "REPLACE_WARNING": "현재 모든 작업이 파일 내용으로 교체됩니다. 파일에 없는 작업은 삭제됩니다.",
+    "REPLACE_BACKUP_ADVICE": "계속하기 전에 현재 작업의 JSON 백업을 다운로드하는 것을 권장합니다.",
+    "REPLACE_EMPTY_WARNING": "백업이 비어 있습니다. 계속하면 현재 모든 작업이 삭제됩니다.",
+    "REPLACE_CURRENT": "현재 작업",
+    "REPLACE_AFTER": "복원 후 작업",
+    "BACK_TO_PREVIEW": "미리보기로 돌아가기",
+    "CONFIRM_REPLACE": "예, 모든 작업 교체",
+    "REPLACE_SUCCESS": "백업 복원 완료",
+    "REPLACE_DETAIL": "작업 {{count}}개를 복원했습니다.",
+    "EXPORT_CSV": "CSV 내보내기(모든 작업)",
+    "CSV_READY": "CSV 내보내기 준비 완료",
+    "CSV_DETAIL": "작업 {{count}}개를 CSV로 다운로드할 수 있습니다.",
+    "CSV_ERROR_DETAIL": "CSV 파일을 준비할 수 없습니다. 작업은 변경되지 않았습니다.",
+    "IMPORT_CSV": "CSV 가져오기",
+    "CSV_IMPORT_FORMAT": "잘못되었거나 지원되지 않는 TodoApp CSV입니다. 원래 열 제목 10개와 올바른 CSV 따옴표를 사용하세요.",
+    "CSV_IMPORT_NOTE": "CSV 가져오기는 새 ID만 추가합니다. 날짜는 현지 달력 날짜로 복원됩니다. 전체 백업 복원에는 JSON을 사용하세요."
+  }
+}

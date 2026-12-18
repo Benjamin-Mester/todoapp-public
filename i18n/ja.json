@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "タスク管理"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "URL の現在のタスク ID：",
+    "TITLE": "タスク名",
+    "DESCRIPTION": "説明",
+    "EMAIL": "メールアドレス",
+    "PRIORITY": "優先度",
+    "ASSIGNED_TO": "担当者の指定",
+    "TASK_FROM": "依頼者",
+    "DUE_DATE": "期限",
+    "STATUS": "状態",
+    "ACTIONS": "操作",
+    "EMPTY": "タスクはまだありません。",
+    "ADD": "タスクを追加",
+    "DETAILS": "タスクの詳細を表示",
+    "EDIT": "編集",
+    "DELETE": "削除",
+    "SAVE": "保存",
+    "CANCEL": "キャンセル",
+    "REOPEN": "再開",
+    "COMPLETE": "完了",
+    "CREATE_NEW_TASK": "新しいタスクを作成"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "タスク名を入力",
+    "DESCRIPTION": "説明を入力",
+    "EMAIL": "メールアドレスを入力",
+    "NAME": "氏名または部署を入力",
+    "DATE": "日付を選択"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "タスク名は必須です。",
+    "EMAIL_REQUIRED": "メールアドレスは必須です。",
+    "EMAIL_INVALID": "有効なメールアドレスを入力してください。"
+  },
+  "MESSAGES": {
+    "INVALID_ID": "無効なタスク ID",
+    "INVALID_ID_DETAIL": "URL に有効なタスク ID がありません。",
+    "NOT_FOUND": "タスクが見つかりません",
+    "INVALID_ENTRY": "無効な入力",
+    "CHECK_FIELDS": "必須項目とメールアドレスを確認してください。",
+    "EMPTY_TITLE": "タスク名を空欄にできません。",
+    "SUCCESS": "成功",
+    "ADDED": "タスクを追加しました。",
+    "SAVED": "保存済み",
+    "UPDATED": "タスクを更新しました。",
+    "COMPLETED": "完了",
+    "REOPENED": "再開済み",
+    "COMPLETED_DETAIL": "タスクを完了しました。",
+    "REOPENED_DETAIL": "タスクを再開しました。",
+    "DELETED": "削除済み",
+    "DELETED_DETAIL": "タスクを削除しました。",
+    "NOT_FOUND_DETAIL": "ID {{id}} のタスクは存在しません。",
+    "BULK_DELETED": "削除したタスク数：{{count}}。"
+  },
+  "DIALOG": {
+    "BULK_DELETE": "一括削除",
+    "YES": "はい",
+    "NO": "いいえ",
+    "BULK_DELETE_MESSAGE": "選択したタスク（{{count}} 件）を本当に削除しますか？",
+    "DELETE_TASK": "タスクを削除",
+    "DELETE_TASK_MESSAGE": "このタスクを本当に削除しますか？",
+    "UNSAVED_CHANGES": "未保存の変更",
+    "UNSAVED_CHANGES_MESSAGE": "未保存の変更があります。このページから移動しますか？",
+    "LEAVE": "移動する",
+    "STAY": "留まる"
+  },
+  "PRIORITY": {
+    "low": "低",
+    "medium": "中",
+    "high": "高"
+  },
+  "STATUS": {
+    "pending": "未着手",
+    "in_progress": "進行中",
+    "completed": "完了"
+  },
+  "THEME": {
+    "LIGHT": "ライトモード",
+    "DARK": "ダークモード"
+  },
+  "DETAIL": {
+    "BACK": "タスク一覧に戻る",
+    "HEADING": "タスクの詳細",
+    "EDIT": "タスクを編集",
+    "ID": "タスク ID",
+    "ASSIGNED_TO": "担当者",
+    "CREATION_DATE": "作成日",
+    "NO_DESCRIPTION": "説明はありません。",
+    "DELETE": "タスクを削除",
+    "REOPEN": "タスクを再開",
+    "COMPLETE": "タスクを完了",
+    "SAVE": "変更を保存",
+    "PRIORITY": "優先度：{{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "ページが見つかりません",
+    "PAGE_NOT_FOUND_DETAIL": "要求されたページは存在しません。タスク一覧に戻りました。"
+  },
+  "LANGUAGE": {
+    "SELECT": "言語を選択"
+  },
+  "SEARCH": {
+    "LABEL": "タスクを検索",
+    "PLACEHOLDER": "タスク名、説明、メール、人物を検索…",
+    "CLEAR": "検索をクリア",
+    "RESULT_COUNT": "{{total}} 件中 {{visible}} 件",
+    "NO_RESULTS": "一致するタスクはありません。"
+  },
+  "FILTER": {
+    "ALL_STATUSES": "すべての状態",
+    "ALL_PRIORITIES": "すべての優先度",
+    "RESET": "フィルターをリセット",
+    "ALL_ASSIGNEES": "すべての担当者",
+    "UNASSIGNED": "未割り当て",
+    "ALL_REQUESTERS": "すべての依頼者",
+    "NO_REQUESTER": "依頼者なし",
+    "ALL_DATES": "すべての期限",
+    "OVERDUE": "期限超過（未完了）",
+    "TODAY": "今日が期限",
+    "NEXT_7_DAYS": "今後7日間",
+    "NO_DUE_DATE": "期限なし"
+  },
+  "DASHBOARD": {
+    "TITLE": "タスクダッシュボード",
+    "TOTAL": "タスク総数",
+    "OVERDUE": "期限超過",
+    "COMPLETION_RATE": "完了率"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "JSON をエクスポート",
+    "EXPORT_READY": "バックアップの準備完了",
+    "EXPORT_DETAIL": "{{count}} 件のタスクをダウンロードできます。",
+    "EXPORT_ERROR": "エクスポート失敗",
+    "EXPORT_ERROR_DETAIL": "バックアップを作成できませんでした。タスクは変更されていません。",
+    "IMPORT_JSON": "JSON をインポート",
+    "PREVIEW_TITLE": "インポートのプレビュー",
+    "MERGE_DESCRIPTION": "新しいタスクのみ追加します。既存の ID はスキップし、既存のタスクは上書きしません。",
+    "PREVIEW_TOTAL": "ファイル内のタスク",
+    "PREVIEW_NEW": "新しいタスク",
+    "PREVIEW_EXISTING": "既存 ID（スキップ）",
+    "NOTHING_NEW": "インポートする新しいタスクはありません。",
+    "CANCEL": "キャンセル",
+    "CONFIRM_IMPORT": "新しいタスクをインポート",
+    "IMPORT_ERROR": "インポート失敗",
+    "IMPORT_READ_ERROR": "ファイルを読み込めませんでした。",
+    "IMPORT_TOO_LARGE": "ファイルが 10 MiB を超えています。",
+    "IMPORT_FORMAT": "無効または未対応の TodoApp JSON バックアップです。",
+    "IMPORT_RECORD": "位置 {{row}} のタスクが無効です。タスクはインポートされませんでした。",
+    "IMPORT_DUPLICATE": "位置 {{row}} の ID が重複しています。タスクはインポートされませんでした。",
+    "IMPORT_SUCCESS": "インポート完了",
+    "IMPORT_DETAIL": "{{count}} 件の新しいタスクをインポートしました。",
+    "IMPORT_STORAGE_ERROR": "タスクを保存できませんでした。既存のタスクは変更されていません。",
+    "REPLACE_ALL": "すべてのタスクを置換…",
+    "REPLACE_TITLE": "バックアップを復元",
+    "REPLACE_WARNING": "現在のタスクはすべてファイルの内容に置き換わります。ファイルにないタスクは削除されます。",
+    "REPLACE_BACKUP_ADVICE": "続行前に現在のタスクを JSON バックアップとしてダウンロードすることを推奨します。",
+    "REPLACE_EMPTY_WARNING": "このバックアップは空です。続行すると現在のタスクはすべて削除されます。",
+    "REPLACE_CURRENT": "現在のタスク",
+    "REPLACE_AFTER": "復元後のタスク",
+    "BACK_TO_PREVIEW": "プレビューに戻る",
+    "CONFIRM_REPLACE": "はい、すべてのタスクを置換",
+    "REPLACE_SUCCESS": "バックアップを復元しました",
+    "REPLACE_DETAIL": "{{count}} 件のタスクを復元しました。",
+    "EXPORT_CSV": "CSV をエクスポート（全タスク）",
+    "CSV_READY": "CSV エクスポートの準備完了",
+    "CSV_DETAIL": "{{count}} 件のタスクを CSV でダウンロードできます。",
+    "CSV_ERROR_DETAIL": "CSV ファイルを作成できませんでした。タスクは変更されていません。",
+    "IMPORT_CSV": "CSV をインポート",
+    "CSV_IMPORT_FORMAT": "無効または未対応の TodoApp CSV です。元の10個の列見出しと正しい CSV の引用符を使用してください。",
+    "CSV_IMPORT_NOTE": "CSV インポートでは新しい ID のみ追加します。日付は現地の暦日として復元されます。完全なバックアップ復元には JSON を使用してください。"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Ülesannete haldur"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Praeguse ülesande ID URL-ist:",
+    "TITLE": "Ülesande pealkiri",
+    "DESCRIPTION": "Kirjeldus",
+    "EMAIL": "E-post",
+    "PRIORITY": "Prioriteet",
+    "ASSIGNED_TO": "Määra täitjale",
+    "TASK_FROM": "Ülesande tellija",
+    "DUE_DATE": "Tähtaeg",
+    "STATUS": "Olek",
+    "ACTIONS": "Toimingud",
+    "EMPTY": "Ülesandeid pole veel.",
+    "ADD": "Lisa ülesanne",
+    "DETAILS": "Vaata ülesande üksikasju",
+    "EDIT": "Muuda",
+    "DELETE": "Kustuta",
+    "SAVE": "Salvesta",
+    "CANCEL": "Tühista",
+    "REOPEN": "Ava uuesti",
+    "COMPLETE": "Lõpeta",
+    "CREATE_NEW_TASK": "Loo uus ülesanne"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Sisesta ülesande pealkiri",
+    "DESCRIPTION": "Sisesta kirjeldus",
+    "EMAIL": "Sisesta e-posti aadress",
+    "NAME": "Sisesta nimi või osakond",
+    "DATE": "Vali kuupäev"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Ülesande pealkiri on kohustuslik.",
+    "EMAIL_REQUIRED": "E-posti aadress on kohustuslik.",
+    "EMAIL_INVALID": "Sisesta kehtiv e-posti aadress."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Vigane ülesande ID",
+    "INVALID_ID_DETAIL": "URL ei sisalda kehtivat ülesande ID-d.",
+    "NOT_FOUND": "Ülesannet ei leitud",
+    "INVALID_ENTRY": "Vigane sisend",
+    "CHECK_FIELDS": "Kontrolli kohustuslikke välju ja e-posti aadressi.",
+    "EMPTY_TITLE": "Ülesande pealkiri ei tohi olla tühi.",
+    "SUCCESS": "Õnnestus",
+    "ADDED": "Ülesanne lisati.",
+    "SAVED": "Salvestatud",
+    "UPDATED": "Ülesannet uuendati.",
+    "COMPLETED": "Lõpetatud",
+    "REOPENED": "Uuesti avatud",
+    "COMPLETED_DETAIL": "Ülesanne lõpetati.",
+    "REOPENED_DETAIL": "Ülesanne avati uuesti.",
+    "DELETED": "Kustutatud",
+    "DELETED_DETAIL": "Ülesanne kustutati.",
+    "NOT_FOUND_DETAIL": "Ülesannet ID-ga {{id}} ei ole.",
+    "BULK_DELETED": "Kustutatud ülesannete arv: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Mitme ülesande kustutamine",
+    "YES": "Jah",
+    "NO": "Ei",
+    "BULK_DELETE_MESSAGE": "Kas soovid kindlasti valitud ülesanded kustutada ({{count}})?",
+    "DELETE_TASK": "Kustuta ülesanne",
+    "DELETE_TASK_MESSAGE": "Kas soovid kindlasti selle ülesande kustutada?",
+    "UNSAVED_CHANGES": "Salvestamata muudatused",
+    "UNSAVED_CHANGES_MESSAGE": "Sul on salvestamata muudatusi. Kas soovid kindlasti sellelt lehelt lahkuda?",
+    "LEAVE": "Lahku",
+    "STAY": "Jää"
+  },
+  "PRIORITY": {
+    "low": "Madal",
+    "medium": "Keskmine",
+    "high": "Kõrge"
+  },
+  "STATUS": {
+    "pending": "Ootel",
+    "in_progress": "Töös",
+    "completed": "Lõpetatud"
+  },
+  "THEME": {
+    "LIGHT": "Hele režiim",
+    "DARK": "Tume režiim"
+  },
+  "DETAIL": {
+    "BACK": "Tagasi ülesannete ülevaatesse",
+    "HEADING": "Ülesande üksikasjad",
+    "EDIT": "Muuda ülesannet",
+    "ID": "Ülesande ID",
+    "ASSIGNED_TO": "Määratud täitjale",
+    "CREATION_DATE": "Loomise kuupäev",
+    "NO_DESCRIPTION": "Kirjeldus puudub.",
+    "DELETE": "Kustuta ülesanne",
+    "REOPEN": "Ava ülesanne uuesti",
+    "COMPLETE": "Lõpeta ülesanne",
+    "SAVE": "Salvesta muudatused",
+    "PRIORITY": "Prioriteet: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Lehte ei leitud",
+    "PAGE_NOT_FOUND_DETAIL": "Soovitud lehte ei ole olemas. Sind suunati ülesannete ülevaatesse."
+  },
+  "LANGUAGE": {
+    "SELECT": "Vali keel"
+  },
+  "SEARCH": {
+    "LABEL": "Otsi ülesandeid",
+    "PLACEHOLDER": "Otsi pealkirja, kirjelduse, e-posti või isiku järgi…",
+    "CLEAR": "Tühjenda otsing",
+    "RESULT_COUNT": "{{visible}} ülesannet {{total}}-st",
+    "NO_RESULTS": "Sobivaid ülesandeid ei leitud."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Kõik olekud",
+    "ALL_PRIORITIES": "Kõik prioriteedid",
+    "RESET": "Lähtesta filtrid",
+    "ALL_ASSIGNEES": "Kõik täitjad",
+    "UNASSIGNED": "Määramata",
+    "ALL_REQUESTERS": "Kõik tellijad",
+    "NO_REQUESTER": "Tellijata",
+    "ALL_DATES": "Kõik tähtajad",
+    "OVERDUE": "Ületatud tähtaeg (avatud ülesanded)",
+    "TODAY": "Tähtaeg täna",
+    "NEXT_7_DAYS": "Järgmised 7 päeva",
+    "NO_DUE_DATE": "Tähtajata"
+  },
+  "DASHBOARD": {
+    "TITLE": "Ülesannete töölaud",
+    "TOTAL": "Ülesandeid kokku",
+    "OVERDUE": "Tähtaeg ületatud",
+    "COMPLETION_RATE": "Lõpetatud ülesannete osakaal"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Ekspordi JSON",
+    "EXPORT_READY": "Varukoopia valmis",
+    "EXPORT_DETAIL": "Allalaadimiseks valmistatud ülesandeid: {{count}}.",
+    "EXPORT_ERROR": "Eksport ebaõnnestus",
+    "EXPORT_ERROR_DETAIL": "Varukoopiat ei õnnestunud ette valmistada. Sinu ülesandeid ei muudetud.",
+    "IMPORT_JSON": "Impordi JSON",
+    "PREVIEW_TITLE": "Importimise eelvaade",
+    "MERGE_DESCRIPTION": "Lisatakse ainult uued ülesanded. Olemasolevad ID-d jäetakse vahele; olemasolevaid ülesandeid ei kirjutata üle.",
+    "PREVIEW_TOTAL": "Ülesanded failis",
+    "PREVIEW_NEW": "Uued ülesanded",
+    "PREVIEW_EXISTING": "Olemasolevad ID-d (jäetakse vahele)",
+    "NOTHING_NEW": "Uusi ülesandeid importimiseks pole.",
+    "CANCEL": "Tühista",
+    "CONFIRM_IMPORT": "Impordi uued ülesanded",
+    "IMPORT_ERROR": "Importimine ebaõnnestus",
+    "IMPORT_READ_ERROR": "Faili ei õnnestunud lugeda.",
+    "IMPORT_TOO_LARGE": "Fail ületab 10 MiB.",
+    "IMPORT_FORMAT": "Vigane või toetamata TodoApp JSON-varukoopia.",
+    "IMPORT_RECORD": "Vigane ülesanne kohal {{row}}. Ülesandeid ei imporditud.",
+    "IMPORT_DUPLICATE": "Korduv ID faili kohal {{row}}. Ülesandeid ei imporditud.",
+    "IMPORT_SUCCESS": "Importimine lõpetatud",
+    "IMPORT_DETAIL": "Imporditud uusi ülesandeid: {{count}}.",
+    "IMPORT_STORAGE_ERROR": "Ülesandeid ei õnnestunud salvestada. Olemasolevaid ülesandeid ei muudetud.",
+    "REPLACE_ALL": "Asenda kõik ülesanded…",
+    "REPLACE_TITLE": "Taasta varukoopia",
+    "REPLACE_WARNING": "Kõik praegused ülesanded asendatakse faili sisuga. Failist puuduvad ülesanded kustutatakse.",
+    "REPLACE_BACKUP_ADVICE": "Soovitame enne jätkamist praegustest ülesannetest JSON-varukoopia alla laadida.",
+    "REPLACE_EMPTY_WARNING": "See varukoopia on tühi. Jätkamisel kustutatakse kõik praegused ülesanded.",
+    "REPLACE_CURRENT": "Praegused ülesanded",
+    "REPLACE_AFTER": "Ülesanded pärast taastamist",
+    "BACK_TO_PREVIEW": "Tagasi eelvaatesse",
+    "CONFIRM_REPLACE": "Jah, asenda kõik ülesanded",
+    "REPLACE_SUCCESS": "Varukoopia taastatud",
+    "REPLACE_DETAIL": "Taastatud ülesandeid: {{count}}.",
+    "EXPORT_CSV": "Ekspordi CSV (kõik ülesanded)",
+    "CSV_READY": "CSV-eksport valmis",
+    "CSV_DETAIL": "CSV allalaadimiseks valmistatud ülesandeid: {{count}}.",
+    "CSV_ERROR_DETAIL": "CSV-faili ei õnnestunud ette valmistada. Sinu ülesandeid ei muudetud.",
+    "IMPORT_CSV": "Impordi CSV",
+    "CSV_IMPORT_FORMAT": "Vigane või toetamata TodoApp CSV-fail. Kasuta kümmet algset veerupäist ja kehtivaid CSV jutumärke.",
+    "CSV_IMPORT_NOTE": "CSV-import lisab ainult uued ID-d. Kuupäevaväljad taastatakse kohalike kalendrikuupäevadena; täielikuks varukoopia taastamiseks kasuta JSON-i."
+  }
+}
