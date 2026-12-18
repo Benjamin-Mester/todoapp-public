@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "مدیریت کارها"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "شناسهٔ کار فعلی از نشانی URL:",
+    "TITLE": "عنوان کار",
+    "DESCRIPTION": "توضیحات",
+    "EMAIL": "ایمیل",
+    "PRIORITY": "اولویت",
+    "ASSIGNED_TO": "واگذاری به",
+    "TASK_FROM": "درخواست‌کننده",
+    "DUE_DATE": "مهلت",
+    "STATUS": "وضعیت",
+    "ACTIONS": "عملیات",
+    "EMPTY": "هنوز کاری وجود ندارد.",
+    "ADD": "افزودن کار",
+    "DETAILS": "مشاهدهٔ جزئیات کار",
+    "EDIT": "ویرایش",
+    "DELETE": "حذف",
+    "SAVE": "ذخیره",
+    "CANCEL": "لغو",
+    "REOPEN": "بازگشایی",
+    "COMPLETE": "تکمیل",
+    "CREATE_NEW_TASK": "ایجاد کار جدید"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "عنوان کار را وارد کنید",
+    "DESCRIPTION": "توضیحات را وارد کنید",
+    "EMAIL": "نشانی ایمیل را وارد کنید",
+    "NAME": "نام یا بخش را وارد کنید",
+    "DATE": "تاریخ را انتخاب کنید"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "عنوان کار الزامی است.",
+    "EMAIL_REQUIRED": "نشانی ایمیل الزامی است.",
+    "EMAIL_INVALID": "لطفاً نشانی ایمیل معتبر وارد کنید."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "شناسهٔ کار نامعتبر است",
+    "INVALID_ID_DETAIL": "نشانی URL شناسهٔ معتبر کار ندارد.",
+    "NOT_FOUND": "کار پیدا نشد",
+    "INVALID_ENTRY": "ورودی نامعتبر",
+    "CHECK_FIELDS": "لطفاً فیلدهای الزامی و نشانی ایمیل را بررسی کنید.",
+    "EMPTY_TITLE": "عنوان کار نباید خالی باشد.",
+    "SUCCESS": "موفق",
+    "ADDED": "کار اضافه شد.",
+    "SAVED": "ذخیره شد",
+    "UPDATED": "کار به‌روزرسانی شد.",
+    "COMPLETED": "تکمیل شد",
+    "REOPENED": "بازگشایی شد",
+    "COMPLETED_DETAIL": "کار تکمیل شد.",
+    "REOPENED_DETAIL": "کار بازگشایی شد.",
+    "DELETED": "حذف شد",
+    "DELETED_DETAIL": "کار حذف شد.",
+    "NOT_FOUND_DETAIL": "کاری با شناسهٔ {{id}} وجود ندارد.",
+    "BULK_DELETED": "تعداد کارهای حذف‌شده: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "حذف گروهی",
+    "YES": "بله",
+    "NO": "خیر",
+    "BULK_DELETE_MESSAGE": "آیا واقعاً می‌خواهید کارهای انتخاب‌شده ({{count}}) را حذف کنید؟",
+    "DELETE_TASK": "حذف کار",
+    "DELETE_TASK_MESSAGE": "آیا مطمئن هستید که می‌خواهید این کار را حذف کنید؟",
+    "UNSAVED_CHANGES": "تغییرات ذخیره‌نشده",
+    "UNSAVED_CHANGES_MESSAGE": "تغییرات ذخیره‌نشده دارید. آیا مطمئن هستید که می‌خواهید این صفحه را ترک کنید؟",
+    "LEAVE": "خروج",
+    "STAY": "ماندن"
+  },
+  "PRIORITY": {
+    "low": "کم",
+    "medium": "متوسط",
+    "high": "زیاد"
+  },
+  "STATUS": {
+    "pending": "در انتظار",
+    "in_progress": "در حال انجام",
+    "completed": "تکمیل‌شده"
+  },
+  "THEME": {
+    "LIGHT": "حالت روشن",
+    "DARK": "حالت تیره"
+  },
+  "DETAIL": {
+    "BACK": "بازگشت به فهرست کارها",
+    "HEADING": "جزئیات کار",
+    "EDIT": "ویرایش کار",
+    "ID": "شناسهٔ کار",
+    "ASSIGNED_TO": "واگذارشده به",
+    "CREATION_DATE": "تاریخ ایجاد",
+    "NO_DESCRIPTION": "توضیحی وجود ندارد.",
+    "DELETE": "حذف کار",
+    "REOPEN": "بازگشایی کار",
+    "COMPLETE": "تکمیل کار",
+    "SAVE": "ذخیرهٔ تغییرات",
+    "PRIORITY": "اولویت: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "صفحه پیدا نشد",
+    "PAGE_NOT_FOUND_DETAIL": "صفحهٔ درخواستی وجود ندارد. به فهرست کارها هدایت شدید."
+  },
+  "LANGUAGE": {
+    "SELECT": "انتخاب زبان"
+  },
+  "SEARCH": {
+    "LABEL": "جست‌وجوی کارها",
+    "PLACEHOLDER": "جست‌وجوی عنوان، توضیحات، ایمیل یا افراد…",
+    "CLEAR": "پاک کردن جست‌وجو",
+    "RESULT_COUNT": "{{visible}} از {{total}} کار",
+    "NO_RESULTS": "کار منطبقی پیدا نشد."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "همهٔ وضعیت‌ها",
+    "ALL_PRIORITIES": "همهٔ اولویت‌ها",
+    "RESET": "بازنشانی فیلترها",
+    "ALL_ASSIGNEES": "همهٔ مسئولان",
+    "UNASSIGNED": "واگذار نشده",
+    "ALL_REQUESTERS": "همهٔ درخواست‌کنندگان",
+    "NO_REQUESTER": "بدون درخواست‌کننده",
+    "ALL_DATES": "همهٔ مهلت‌ها",
+    "OVERDUE": "مهلت گذشته (کارهای باز)",
+    "TODAY": "مهلت امروز",
+    "NEXT_7_DAYS": "۷ روز آینده",
+    "NO_DUE_DATE": "بدون مهلت"
+  },
+  "DASHBOARD": {
+    "TITLE": "داشبورد کارها",
+    "TOTAL": "کل کارها",
+    "OVERDUE": "مهلت گذشته",
+    "COMPLETION_RATE": "نرخ تکمیل"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "خروجی JSON",
+    "EXPORT_READY": "نسخهٔ پشتیبان آماده شد",
+    "EXPORT_DETAIL": "{{count}} کار برای دانلود آماده شد.",
+    "EXPORT_ERROR": "خروجی ناموفق",
+    "EXPORT_ERROR_DETAIL": "نسخهٔ پشتیبان آماده نشد. کارهای شما تغییر نکرده‌اند.",
+    "IMPORT_JSON": "ورودی JSON",
+    "PREVIEW_TITLE": "پیش‌نمایش ورود",
+    "MERGE_DESCRIPTION": "فقط کارهای جدید افزوده می‌شوند. شناسه‌های موجود نادیده گرفته می‌شوند و کارهای موجود بازنویسی نمی‌شوند.",
+    "PREVIEW_TOTAL": "کارهای موجود در فایل",
+    "PREVIEW_NEW": "کارهای جدید",
+    "PREVIEW_EXISTING": "شناسه‌های موجود (نادیده‌گرفته‌شده)",
+    "NOTHING_NEW": "کار جدیدی برای ورود وجود ندارد.",
+    "CANCEL": "لغو",
+    "CONFIRM_IMPORT": "ورود کارهای جدید",
+    "IMPORT_ERROR": "ورود ناموفق",
+    "IMPORT_READ_ERROR": "خواندن فایل ممکن نبود.",
+    "IMPORT_TOO_LARGE": "حجم فایل بیش از 10 MiB است.",
+    "IMPORT_FORMAT": "نسخهٔ پشتیبان JSON برنامهٔ TodoApp نامعتبر یا پشتیبانی‌نشده است.",
+    "IMPORT_RECORD": "کار نامعتبر در موقعیت {{row}}. هیچ کاری وارد نشد.",
+    "IMPORT_DUPLICATE": "شناسهٔ تکراری در موقعیت {{row}} فایل. هیچ کاری وارد نشد.",
+    "IMPORT_SUCCESS": "ورود تکمیل شد",
+    "IMPORT_DETAIL": "{{count}} کار جدید وارد شد.",
+    "IMPORT_STORAGE_ERROR": "ذخیرهٔ کارها ممکن نبود. کارهای موجود تغییر نکرده‌اند.",
+    "REPLACE_ALL": "جایگزینی همهٔ کارها…",
+    "REPLACE_TITLE": "بازیابی نسخهٔ پشتیبان",
+    "REPLACE_WARNING": "همهٔ کارهای فعلی با محتوای فایل جایگزین می‌شوند. کارهایی که در فایل نیستند حذف خواهند شد.",
+    "REPLACE_BACKUP_ADVICE": "پیشنهاد می‌کنیم قبل از ادامه، نسخهٔ پشتیبان JSON کارهای فعلی را دانلود کنید.",
+    "REPLACE_EMPTY_WARNING": "این نسخهٔ پشتیبان خالی است. با ادامه همهٔ کارهای فعلی حذف می‌شوند.",
+    "REPLACE_CURRENT": "کارهای فعلی",
+    "REPLACE_AFTER": "کارها پس از بازیابی",
+    "BACK_TO_PREVIEW": "بازگشت به پیش‌نمایش",
+    "CONFIRM_REPLACE": "بله، جایگزینی همهٔ کارها",
+    "REPLACE_SUCCESS": "نسخهٔ پشتیبان بازیابی شد",
+    "REPLACE_DETAIL": "{{count}} کار بازیابی شد.",
+    "EXPORT_CSV": "خروجی CSV (همهٔ کارها)",
+    "CSV_READY": "خروجی CSV آماده است",
+    "CSV_DETAIL": "{{count}} کار برای دانلود CSV آماده شد.",
+    "CSV_ERROR_DETAIL": "فایل CSV آماده نشد. کارهای شما تغییر نکرده‌اند.",
+    "IMPORT_CSV": "ورودی CSV",
+    "CSV_IMPORT_FORMAT": "فایل TodoApp CSV نامعتبر یا پشتیبانی‌نشده است. از ده عنوان اصلی ستون و گیومه‌های معتبر CSV استفاده کنید.",
+    "CSV_IMPORT_NOTE": "ورود CSV فقط شناسه‌های جدید را اضافه می‌کند. تاریخ‌ها به‌صورت روزهای تقویم محلی بازیابی می‌شوند؛ برای بازیابی کامل از JSON استفاده کنید."
+  }
+}

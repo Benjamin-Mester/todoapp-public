@@ -32,10 +32,47 @@ describe('Task CSV import validator', () => {
   }
 
   it('should round-trip native exports from all seven supported languages', () => {
-    for (const lang of Object.keys(CSV_LOCALES) as (keyof typeof CSV_LOCALES)[]) {
+    for (const lang of ['en', 'fr', 'it', 'es', 'pt', 'nl', 'ro'] as const) {
       expect(parseTaskCsv(serializeTaskCsv([task], translate(lang)))).toEqual([task]);
     }
   });
+
+  // Each added language covers all canonical priority and status combinations.
+  const expansionLanguages = [
+    'de', 'pl', 'ru', 'uk', 'sv', 'el', 'tr',
+    'hu', 'fi', 'cs', 'zh-CN', 'ja', 'ko', 'hi',
+    'id', 'vi', 'th', 'ar', 'he', 'fa', 'eo',
+    'la', 'is', 'fr-CA', 'fr-BE', 'fr-CH', 'fr-LU',
+    'br', 'oc', 'co', 'eu', 'ca', 'gsw-FR', 'frp', 'pcd', 'und-x-normand', 'und-x-gallo', 'wa',
+    'gcf-GP', 'gcf-MQ', 'rcf', 'gcr', 'ty', 'wls', 'fud', 'dhv',
+    'da', 'nb', 'sk', 'sl', 'bg', 'hr', 'sr-Cyrl', 'et', 'lv', 'lt'
+  ] as const;
+
+  for (const lang of expansionLanguages) {
+    it('should round-trip all priority and status combinations in ' + lang, () => {
+      const locale = CSV_LOCALES[lang];
+      const tasks: TaskInterface[] = [];
+
+      for (const priority of Object.values(TaskPriority)) {
+        for (const status of Object.values(TaskStatus)) {
+          const index = tasks.length;
+          tasks.push({
+            ...task,
+            id: 100 + index,
+            name: locale.headers[1],
+            description: locale.headers[2] + ' – العربية / 中文 / English; "text"\r\n' + locale.status[status],
+            priority,
+            status,
+            dueDate: index % 2 === 0 ? null : task.dueDate
+          });
+        }
+      }
+
+      const csv = serializeTaskCsv(tasks, translate(lang));
+      expect(csv).toContain('"' + locale.headers[0] + '"');
+      expect(parseTaskCsv(csv)).toEqual(tasks);
+    });
+  }
 
   it('should accept unquoted comma-separated files without a BOM', () => {
     const imported = parseTaskCsv(csv(validCells, ','));

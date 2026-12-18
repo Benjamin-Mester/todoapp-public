@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Užduočių tvarkyklė"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Dabartinės užduoties ID iš URL:",
+    "TITLE": "Užduoties pavadinimas",
+    "DESCRIPTION": "Aprašymas",
+    "EMAIL": "El. paštas",
+    "PRIORITY": "Prioritetas",
+    "ASSIGNED_TO": "Priskirti vykdytojui",
+    "TASK_FROM": "Užduoties teikėjas",
+    "DUE_DATE": "Atlikimo terminas",
+    "STATUS": "Būsena",
+    "ACTIONS": "Veiksmai",
+    "EMPTY": "Kol kas nėra užduočių.",
+    "ADD": "Pridėti užduotį",
+    "DETAILS": "Peržiūrėti užduoties informaciją",
+    "EDIT": "Redaguoti",
+    "DELETE": "Ištrinti",
+    "SAVE": "Išsaugoti",
+    "CANCEL": "Atšaukti",
+    "REOPEN": "Atverti iš naujo",
+    "COMPLETE": "Užbaigti",
+    "CREATE_NEW_TASK": "Sukurti naują užduotį"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Įveskite užduoties pavadinimą",
+    "DESCRIPTION": "Įveskite aprašymą",
+    "EMAIL": "Įveskite el. pašto adresą",
+    "NAME": "Įveskite vardą arba skyrių",
+    "DATE": "Pasirinkite datą"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Užduoties pavadinimas yra privalomas.",
+    "EMAIL_REQUIRED": "El. pašto adresas yra privalomas.",
+    "EMAIL_INVALID": "Įveskite galiojantį el. pašto adresą."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Netinkamas užduoties ID",
+    "INVALID_ID_DETAIL": "URL nėra galiojančio užduoties ID.",
+    "NOT_FOUND": "Užduotis nerasta",
+    "INVALID_ENTRY": "Netinkama įvestis",
+    "CHECK_FIELDS": "Patikrinkite privalomus laukus ir el. pašto adresą.",
+    "EMPTY_TITLE": "Užduoties pavadinimas negali būti tuščias.",
+    "SUCCESS": "Sėkmingai",
+    "ADDED": "Užduotis pridėta.",
+    "SAVED": "Išsaugota",
+    "UPDATED": "Užduotis atnaujinta.",
+    "COMPLETED": "Užbaigta",
+    "REOPENED": "Atverta iš naujo",
+    "COMPLETED_DETAIL": "Užduotis užbaigta.",
+    "REOPENED_DETAIL": "Užduotis atverta iš naujo.",
+    "DELETED": "Ištrinta",
+    "DELETED_DETAIL": "Užduotis ištrinta.",
+    "NOT_FOUND_DETAIL": "Užduotis su ID {{id}} neegzistuoja.",
+    "BULK_DELETED": "Ištrintų užduočių skaičius: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Kelių užduočių ištrynimas",
+    "YES": "Taip",
+    "NO": "Ne",
+    "BULK_DELETE_MESSAGE": "Ar tikrai norite ištrinti pasirinktas užduotis ({{count}})?",
+    "DELETE_TASK": "Ištrinti užduotį",
+    "DELETE_TASK_MESSAGE": "Ar tikrai norite ištrinti šią užduotį?",
+    "UNSAVED_CHANGES": "Neišsaugoti pakeitimai",
+    "UNSAVED_CHANGES_MESSAGE": "Turite neišsaugotų pakeitimų. Ar tikrai norite išeiti iš šio puslapio?",
+    "LEAVE": "Išeiti",
+    "STAY": "Pasilikti"
+  },
+  "PRIORITY": {
+    "low": "Žemas",
+    "medium": "Vidutinis",
+    "high": "Aukštas"
+  },
+  "STATUS": {
+    "pending": "Laukiama",
+    "in_progress": "Vykdoma",
+    "completed": "Užbaigta"
+  },
+  "THEME": {
+    "LIGHT": "Šviesus režimas",
+    "DARK": "Tamsus režimas"
+  },
+  "DETAIL": {
+    "BACK": "Grįžti į užduočių sąrašą",
+    "HEADING": "Užduoties informacija",
+    "EDIT": "Redaguoti užduotį",
+    "ID": "Užduoties ID",
+    "ASSIGNED_TO": "Priskirta vykdytojui",
+    "CREATION_DATE": "Sukūrimo data",
+    "NO_DESCRIPTION": "Aprašymo nėra.",
+    "DELETE": "Ištrinti užduotį",
+    "REOPEN": "Atverti užduotį iš naujo",
+    "COMPLETE": "Užbaigti užduotį",
+    "SAVE": "Išsaugoti pakeitimus",
+    "PRIORITY": "Prioritetas: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Puslapis nerastas",
+    "PAGE_NOT_FOUND_DETAIL": "Prašomas puslapis neegzistuoja. Buvote nukreipti į užduočių sąrašą."
+  },
+  "LANGUAGE": {
+    "SELECT": "Pasirinkite kalbą"
+  },
+  "SEARCH": {
+    "LABEL": "Ieškoti užduočių",
+    "PLACEHOLDER": "Ieškoti pagal pavadinimą, aprašymą, el. paštą arba asmenį…",
+    "CLEAR": "Išvalyti paiešką",
+    "RESULT_COUNT": "{{visible}} iš {{total}} užduočių",
+    "NO_RESULTS": "Atitinkančių užduočių nerasta."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Visos būsenos",
+    "ALL_PRIORITIES": "Visi prioritetai",
+    "RESET": "Atkurti filtrus",
+    "ALL_ASSIGNEES": "Visi vykdytojai",
+    "UNASSIGNED": "Nepriskirta",
+    "ALL_REQUESTERS": "Visi teikėjai",
+    "NO_REQUESTER": "Nėra teikėjo",
+    "ALL_DATES": "Visi terminai",
+    "OVERDUE": "Pradelstos (neužbaigtos užduotys)",
+    "TODAY": "Terminas šiandien",
+    "NEXT_7_DAYS": "Kitos 7 dienos",
+    "NO_DUE_DATE": "Be termino"
+  },
+  "DASHBOARD": {
+    "TITLE": "Užduočių skydelis",
+    "TOTAL": "Iš viso užduočių",
+    "OVERDUE": "Pradelstos",
+    "COMPLETION_RATE": "Užbaigtų užduočių dalis"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Eksportuoti JSON",
+    "EXPORT_READY": "Atsarginė kopija paruošta",
+    "EXPORT_DETAIL": "Atsisiųsti paruoštų užduočių skaičius: {{count}}.",
+    "EXPORT_ERROR": "Eksportuoti nepavyko",
+    "EXPORT_ERROR_DETAIL": "Nepavyko paruošti atsarginės kopijos. Jūsų užduotys nepakeistos.",
+    "IMPORT_JSON": "Importuoti JSON",
+    "PREVIEW_TITLE": "Importo peržiūra",
+    "MERGE_DESCRIPTION": "Pridėti tik naujas užduotis. Esami ID bus praleisti; esamos užduotys nebus perrašytos.",
+    "PREVIEW_TOTAL": "Užduotys faile",
+    "PREVIEW_NEW": "Naujos užduotys",
+    "PREVIEW_EXISTING": "Esami ID (praleisti)",
+    "NOTHING_NEW": "Nėra naujų importuotinų užduočių.",
+    "CANCEL": "Atšaukti",
+    "CONFIRM_IMPORT": "Importuoti naujas užduotis",
+    "IMPORT_ERROR": "Importuoti nepavyko",
+    "IMPORT_READ_ERROR": "Nepavyko perskaityti failo.",
+    "IMPORT_TOO_LARGE": "Failas viršija 10 MiB.",
+    "IMPORT_FORMAT": "Negaliojanti arba nepalaikoma TodoApp JSON atsarginė kopija.",
+    "IMPORT_RECORD": "Netinkama užduotis pozicijoje {{row}}. Nė viena užduotis neimportuota.",
+    "IMPORT_DUPLICATE": "Pasikartojantis ID failo pozicijoje {{row}}. Nė viena užduotis neimportuota.",
+    "IMPORT_SUCCESS": "Importas baigtas",
+    "IMPORT_DETAIL": "Importuotų naujų užduočių skaičius: {{count}}.",
+    "IMPORT_STORAGE_ERROR": "Nepavyko išsaugoti užduočių. Esamos užduotys nepakeistos.",
+    "REPLACE_ALL": "Pakeisti visas užduotis…",
+    "REPLACE_TITLE": "Atkurti atsarginę kopiją",
+    "REPLACE_WARNING": "Visos dabartinės užduotys bus pakeistos failo turiniu. Užduotys, kurių nėra faile, bus ištrintos.",
+    "REPLACE_BACKUP_ADVICE": "Prieš tęsiant rekomenduojame atsisiųsti dabartinių užduočių JSON atsarginę kopiją.",
+    "REPLACE_EMPTY_WARNING": "Ši atsarginė kopija tuščia. Tęsiant bus ištrintos visos dabartinės užduotys.",
+    "REPLACE_CURRENT": "Dabartinės užduotys",
+    "REPLACE_AFTER": "Užduotys po atkūrimo",
+    "BACK_TO_PREVIEW": "Grįžti į peržiūrą",
+    "CONFIRM_REPLACE": "Taip, pakeisti visas užduotis",
+    "REPLACE_SUCCESS": "Atsarginė kopija atkurta",
+    "REPLACE_DETAIL": "Atkurtų užduočių skaičius: {{count}}.",
+    "EXPORT_CSV": "Eksportuoti CSV (visos užduotys)",
+    "CSV_READY": "CSV eksportas paruoštas",
+    "CSV_DETAIL": "CSV atsisiuntimui paruoštų užduočių skaičius: {{count}}.",
+    "CSV_ERROR_DETAIL": "Nepavyko paruošti CSV failo. Jūsų užduotys nepakeistos.",
+    "IMPORT_CSV": "Importuoti CSV",
+    "CSV_IMPORT_FORMAT": "Netinkamas arba nepalaikomas TodoApp CSV. Naudokite dešimt pradinių stulpelių antraščių ir galiojančias CSV kabutes.",
+    "CSV_IMPORT_NOTE": "Importuojant CSV pridedami tik nauji ID. Datos atkuriamos kaip vietinės kalendoriaus datos; visai atsarginei kopijai atkurti naudokite JSON."
+  }
+}

@@ -3,28 +3,13 @@ import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SelectModule } from 'primeng/select';
 
+import { LanguageService } from '../services/language';
 import {
-  AppLanguage,
   isAppLanguage,
-  LanguageService,
-  SUPPORTED_LANGUAGES
-} from '../services/language';
-
-interface LanguageOption {
-  code: AppLanguage;
-  name: string;
-  flag: string;
-}
-
-const LANGUAGE_DETAILS: Record<AppLanguage, Omit<LanguageOption, 'code'>> = {
-  en: { name: 'English', flag: 'flags/gb.png' },
-  fr: { name: 'Français', flag: 'flags/fr.png' },
-  it: { name: 'Italiano', flag: 'flags/it.png' },
-  es: { name: 'Español', flag: 'flags/es.png' },
-  pt: { name: 'Português', flag: 'flags/pt.png' },
-  nl: { name: 'Nederlands', flag: 'flags/nl.png' },
-  ro: { name: 'Română', flag: 'flags/ro.png' }
-};
+  SUPPORTED_LANGUAGES,
+  getLanguageOption,
+  LanguageOption
+} from '../services/language-registry';
 
 @Component({
   selector: 'app-language-selector',
@@ -38,10 +23,7 @@ export class LanguageSelector {
 
   readonly language = this.languageService.language;
 
-  readonly options: LanguageOption[] = SUPPORTED_LANGUAGES.map(code => ({
-    code,
-    ...LANGUAGE_DETAILS[code]
-  }));
+  readonly options: LanguageOption[] = SUPPORTED_LANGUAGES.map(getLanguageOption);
 
   selectLanguage(value: unknown): void {
     if (isAppLanguage(value) && value !== this.language()) {

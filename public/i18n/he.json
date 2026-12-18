@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "מנהל משימות"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "מזהה המשימה הנוכחי מכתובת ה-URL:",
+    "TITLE": "כותרת המשימה",
+    "DESCRIPTION": "תיאור",
+    "EMAIL": "דוא״ל",
+    "PRIORITY": "עדיפות",
+    "ASSIGNED_TO": "הקצה ל",
+    "TASK_FROM": "מבקש המשימה",
+    "DUE_DATE": "תאריך יעד",
+    "STATUS": "מצב",
+    "ACTIONS": "פעולות",
+    "EMPTY": "אין עדיין משימות.",
+    "ADD": "הוסף משימה",
+    "DETAILS": "הצג פרטי משימה",
+    "EDIT": "עריכה",
+    "DELETE": "מחיקה",
+    "SAVE": "שמירה",
+    "CANCEL": "ביטול",
+    "REOPEN": "פתיחה מחדש",
+    "COMPLETE": "השלמה",
+    "CREATE_NEW_TASK": "צור משימה חדשה"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "הזן כותרת משימה",
+    "DESCRIPTION": "הזן תיאור",
+    "EMAIL": "הזן כתובת דוא״ל",
+    "NAME": "הזן שם או מחלקה",
+    "DATE": "בחר תאריך"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "נדרשת כותרת משימה.",
+    "EMAIL_REQUIRED": "נדרשת כתובת דוא״ל.",
+    "EMAIL_INVALID": "יש להזין כתובת דוא״ל תקינה."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "מזהה משימה לא תקין",
+    "INVALID_ID_DETAIL": "כתובת ה-URL אינה מכילה מזהה משימה תקין.",
+    "NOT_FOUND": "המשימה לא נמצאה",
+    "INVALID_ENTRY": "קלט לא תקין",
+    "CHECK_FIELDS": "יש לבדוק את שדות החובה וכתובת הדוא״ל.",
+    "EMPTY_TITLE": "כותרת המשימה אינה יכולה להיות ריקה.",
+    "SUCCESS": "הצלחה",
+    "ADDED": "המשימה נוספה.",
+    "SAVED": "נשמר",
+    "UPDATED": "המשימה עודכנה.",
+    "COMPLETED": "הושלמה",
+    "REOPENED": "נפתחה מחדש",
+    "COMPLETED_DETAIL": "המשימה הושלמה.",
+    "REOPENED_DETAIL": "המשימה נפתחה מחדש.",
+    "DELETED": "נמחקה",
+    "DELETED_DETAIL": "המשימה נמחקה.",
+    "NOT_FOUND_DETAIL": "אין משימה עם מזהה {{id}}.",
+    "BULK_DELETED": "מספר המשימות שנמחקו: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "מחיקה קבוצתית",
+    "YES": "כן",
+    "NO": "לא",
+    "BULK_DELETE_MESSAGE": "האם למחוק את המשימות שנבחרו ({{count}})?",
+    "DELETE_TASK": "מחק משימה",
+    "DELETE_TASK_MESSAGE": "האם למחוק משימה זו?",
+    "UNSAVED_CHANGES": "שינויים שלא נשמרו",
+    "UNSAVED_CHANGES_MESSAGE": "יש לך שינויים שלא נשמרו. האם לצאת מדף זה?",
+    "LEAVE": "יציאה",
+    "STAY": "הישארות"
+  },
+  "PRIORITY": {
+    "low": "נמוכה",
+    "medium": "בינונית",
+    "high": "גבוהה"
+  },
+  "STATUS": {
+    "pending": "ממתינה",
+    "in_progress": "בביצוע",
+    "completed": "הושלמה"
+  },
+  "THEME": {
+    "LIGHT": "מצב בהיר",
+    "DARK": "מצב כהה"
+  },
+  "DETAIL": {
+    "BACK": "חזרה לרשימת המשימות",
+    "HEADING": "פרטי המשימה",
+    "EDIT": "ערוך משימה",
+    "ID": "מזהה משימה",
+    "ASSIGNED_TO": "מוקצית ל",
+    "CREATION_DATE": "תאריך יצירה",
+    "NO_DESCRIPTION": "אין תיאור.",
+    "DELETE": "מחק משימה",
+    "REOPEN": "פתח משימה מחדש",
+    "COMPLETE": "השלם משימה",
+    "SAVE": "שמור שינויים",
+    "PRIORITY": "עדיפות: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "הדף לא נמצא",
+    "PAGE_NOT_FOUND_DETAIL": "הדף המבוקש אינו קיים. הועברת לרשימת המשימות."
+  },
+  "LANGUAGE": {
+    "SELECT": "בחר שפה"
+  },
+  "SEARCH": {
+    "LABEL": "חפש משימות",
+    "PLACEHOLDER": "חפש כותרת, תיאור, דוא״ל או אנשים…",
+    "CLEAR": "נקה חיפוש",
+    "RESULT_COUNT": "{{visible}} מתוך {{total}} משימות",
+    "NO_RESULTS": "לא נמצאו משימות תואמות."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "כל המצבים",
+    "ALL_PRIORITIES": "כל העדיפויות",
+    "RESET": "אפס מסננים",
+    "ALL_ASSIGNEES": "כל מקבלי המשימות",
+    "UNASSIGNED": "לא מוקצית",
+    "ALL_REQUESTERS": "כל המבקשים",
+    "NO_REQUESTER": "ללא מבקש",
+    "ALL_DATES": "כל תאריכי היעד",
+    "OVERDUE": "באיחור (משימות פתוחות)",
+    "TODAY": "יעד להיום",
+    "NEXT_7_DAYS": "7 הימים הקרובים",
+    "NO_DUE_DATE": "ללא תאריך יעד"
+  },
+  "DASHBOARD": {
+    "TITLE": "לוח משימות",
+    "TOTAL": "סך המשימות",
+    "OVERDUE": "באיחור",
+    "COMPLETION_RATE": "שיעור השלמה"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "ייצוא JSON",
+    "EXPORT_READY": "הגיבוי מוכן",
+    "EXPORT_DETAIL": "{{count}} משימות מוכנות להורדה.",
+    "EXPORT_ERROR": "הייצוא נכשל",
+    "EXPORT_ERROR_DETAIL": "לא ניתן היה להכין את הגיבוי. המשימות שלך לא שונו.",
+    "IMPORT_JSON": "ייבוא JSON",
+    "PREVIEW_TITLE": "תצוגה מקדימה של הייבוא",
+    "MERGE_DESCRIPTION": "ניתן להוסיף רק משימות חדשות. מזהים קיימים יידולגו; משימות קיימות לא יידרסו.",
+    "PREVIEW_TOTAL": "משימות בקובץ",
+    "PREVIEW_NEW": "משימות חדשות",
+    "PREVIEW_EXISTING": "מזהים קיימים (דולגו)",
+    "NOTHING_NEW": "אין משימות חדשות לייבוא.",
+    "CANCEL": "ביטול",
+    "CONFIRM_IMPORT": "ייבא משימות חדשות",
+    "IMPORT_ERROR": "הייבוא נכשל",
+    "IMPORT_READ_ERROR": "לא ניתן לקרוא את הקובץ.",
+    "IMPORT_TOO_LARGE": "גודל הקובץ עולה על 10 MiB.",
+    "IMPORT_FORMAT": "גיבוי JSON של TodoApp אינו תקין או אינו נתמך.",
+    "IMPORT_RECORD": "משימה לא תקינה במיקום {{row}}. לא יובאו משימות.",
+    "IMPORT_DUPLICATE": "מזהה כפול במיקום {{row}} בקובץ. לא יובאו משימות.",
+    "IMPORT_SUCCESS": "הייבוא הושלם",
+    "IMPORT_DETAIL": "יובאו {{count}} משימות חדשות.",
+    "IMPORT_STORAGE_ERROR": "לא ניתן לשמור את המשימות. משימות קיימות לא שונו.",
+    "REPLACE_ALL": "החלף את כל המשימות…",
+    "REPLACE_TITLE": "שחזור גיבוי",
+    "REPLACE_WARNING": "כל המשימות הנוכחיות יוחלפו בתוכן הקובץ. משימות שאינן מופיעות בקובץ יימחקו.",
+    "REPLACE_BACKUP_ADVICE": "מומלץ להוריד גיבוי JSON של המשימות הנוכחיות לפני ההמשך.",
+    "REPLACE_EMPTY_WARNING": "גיבוי זה ריק. המשך הפעולה ימחק את כל המשימות הנוכחיות.",
+    "REPLACE_CURRENT": "משימות נוכחיות",
+    "REPLACE_AFTER": "משימות לאחר שחזור",
+    "BACK_TO_PREVIEW": "חזרה לתצוגה מקדימה",
+    "CONFIRM_REPLACE": "כן, החלף את כל המשימות",
+    "REPLACE_SUCCESS": "הגיבוי שוחזר",
+    "REPLACE_DETAIL": "שוחזרו {{count}} משימות.",
+    "EXPORT_CSV": "ייצוא CSV (כל המשימות)",
+    "CSV_READY": "ייצוא CSV מוכן",
+    "CSV_DETAIL": "{{count}} משימות מוכנות להורדה כ-CSV.",
+    "CSV_ERROR_DETAIL": "לא ניתן להכין את קובץ ה-CSV. המשימות שלך לא שונו.",
+    "IMPORT_CSV": "ייבוא CSV",
+    "CSV_IMPORT_FORMAT": "קובץ TodoApp CSV אינו תקין או אינו נתמך. יש להשתמש בעשר כותרות העמודות המקוריות ובמירכאות CSV תקינות.",
+    "CSV_IMPORT_NOTE": "ייבוא CSV מוסיף רק מזהים חדשים. תאריכים משוחזרים כימי לוח שנה מקומיים; לשחזור מלא השתמש ב-JSON."
+  }
+}

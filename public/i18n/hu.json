@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Feladatkezelő"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Aktuális feladatazonosító az URL-ből:",
+    "TITLE": "Feladat címe",
+    "DESCRIPTION": "Leírás",
+    "EMAIL": "E-mail",
+    "PRIORITY": "Prioritás",
+    "ASSIGNED_TO": "Felelős hozzárendelése",
+    "TASK_FROM": "Megrendelő",
+    "DUE_DATE": "Határidő",
+    "STATUS": "Állapot",
+    "ACTIONS": "Műveletek",
+    "EMPTY": "Még nincsenek feladatok.",
+    "ADD": "Feladat hozzáadása",
+    "DETAILS": "Feladat részleteinek megtekintése",
+    "EDIT": "Szerkesztés",
+    "DELETE": "Törlés",
+    "SAVE": "Mentés",
+    "CANCEL": "Mégse",
+    "REOPEN": "Újranyitás",
+    "COMPLETE": "Befejezés",
+    "CREATE_NEW_TASK": "Új feladat létrehozása"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Adja meg a feladat címét",
+    "DESCRIPTION": "Adja meg a leírást",
+    "EMAIL": "Adja meg az e-mail-címet",
+    "NAME": "Adja meg a nevet vagy részleget",
+    "DATE": "Válasszon dátumot"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "A feladat címe kötelező.",
+    "EMAIL_REQUIRED": "Az e-mail-cím kötelező.",
+    "EMAIL_INVALID": "Adjon meg érvényes e-mail-címet."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Érvénytelen feladatazonosító",
+    "INVALID_ID_DETAIL": "Az URL nem tartalmaz érvényes feladatazonosítót.",
+    "NOT_FOUND": "A feladat nem található",
+    "INVALID_ENTRY": "Érvénytelen adat",
+    "CHECK_FIELDS": "Ellenőrizze a kötelező mezőket és az e-mail-címet.",
+    "EMPTY_TITLE": "A feladat címe nem lehet üres.",
+    "SUCCESS": "Sikeres",
+    "ADDED": "A feladat hozzáadva.",
+    "SAVED": "Mentve",
+    "UPDATED": "A feladat frissítve.",
+    "COMPLETED": "Befejezve",
+    "REOPENED": "Újranyitva",
+    "COMPLETED_DETAIL": "A feladat befejeződött.",
+    "REOPENED_DETAIL": "A feladat újranyitva.",
+    "DELETED": "Törölve",
+    "DELETED_DETAIL": "A feladat törölve.",
+    "NOT_FOUND_DETAIL": "Nem létezik {{id}} azonosítójú feladat.",
+    "BULK_DELETED": "Törölt feladatok száma: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Tömeges törlés",
+    "YES": "Igen",
+    "NO": "Nem",
+    "BULK_DELETE_MESSAGE": "Biztosan törli a kiválasztott feladatokat ({{count}})?",
+    "DELETE_TASK": "Feladat törlése",
+    "DELETE_TASK_MESSAGE": "Biztosan törli ezt a feladatot?",
+    "UNSAVED_CHANGES": "Nem mentett módosítások",
+    "UNSAVED_CHANGES_MESSAGE": "Nem mentett módosításai vannak. Biztosan elhagyja az oldalt?",
+    "LEAVE": "Kilépés",
+    "STAY": "Maradás"
+  },
+  "PRIORITY": {
+    "low": "Alacsony",
+    "medium": "Közepes",
+    "high": "Magas"
+  },
+  "STATUS": {
+    "pending": "Függőben",
+    "in_progress": "Folyamatban",
+    "completed": "Befejezve"
+  },
+  "THEME": {
+    "LIGHT": "Világos mód",
+    "DARK": "Sötét mód"
+  },
+  "DETAIL": {
+    "BACK": "Vissza a feladatlistához",
+    "HEADING": "Feladat részletei",
+    "EDIT": "Feladat szerkesztése",
+    "ID": "Feladatazonosító",
+    "ASSIGNED_TO": "Felelős",
+    "CREATION_DATE": "Létrehozás dátuma",
+    "NO_DESCRIPTION": "Nincs leírás.",
+    "DELETE": "Feladat törlése",
+    "REOPEN": "Feladat újranyitása",
+    "COMPLETE": "Feladat befejezése",
+    "SAVE": "Módosítások mentése",
+    "PRIORITY": "Prioritás: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Az oldal nem található",
+    "PAGE_NOT_FOUND_DETAIL": "A kért oldal nem létezik. Átirányítottuk a feladatlistára."
+  },
+  "LANGUAGE": {
+    "SELECT": "Nyelv kiválasztása"
+  },
+  "SEARCH": {
+    "LABEL": "Feladatok keresése",
+    "PLACEHOLDER": "Keresés cím, leírás, e-mail vagy személy alapján…",
+    "CLEAR": "Keresés törlése",
+    "RESULT_COUNT": "{{visible}} / {{total}} feladat",
+    "NO_RESULTS": "Nincs megfelelő feladat."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Minden állapot",
+    "ALL_PRIORITIES": "Minden prioritás",
+    "RESET": "Szűrők visszaállítása",
+    "ALL_ASSIGNEES": "Minden felelős",
+    "UNASSIGNED": "Nincs hozzárendelve",
+    "ALL_REQUESTERS": "Minden megrendelő",
+    "NO_REQUESTER": "Nincs megrendelő",
+    "ALL_DATES": "Minden határidő",
+    "OVERDUE": "Lejárt (nyitott feladatok)",
+    "TODAY": "Ma esedékes",
+    "NEXT_7_DAYS": "Következő 7 nap",
+    "NO_DUE_DATE": "Nincs határidő"
+  },
+  "DASHBOARD": {
+    "TITLE": "Feladatirányítópult",
+    "TOTAL": "Összes feladat",
+    "OVERDUE": "Lejárt",
+    "COMPLETION_RATE": "Teljesítési arány"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "JSON exportálása",
+    "EXPORT_READY": "Biztonsági mentés elkészült",
+    "EXPORT_DETAIL": "{{count}} feladat letöltésre előkészítve.",
+    "EXPORT_ERROR": "Sikertelen exportálás",
+    "EXPORT_ERROR_DETAIL": "Nem sikerült elkészíteni a mentést. A feladatok nem változtak.",
+    "IMPORT_JSON": "JSON importálása",
+    "PREVIEW_TITLE": "Importálás előnézete",
+    "MERGE_DESCRIPTION": "Csak új feladatok hozzáadása. A meglévő azonosítók kimaradnak; a meglévő feladatok nem íródnak felül.",
+    "PREVIEW_TOTAL": "Feladatok a fájlban",
+    "PREVIEW_NEW": "Új feladatok",
+    "PREVIEW_EXISTING": "Meglévő azonosítók (kihagyva)",
+    "NOTHING_NEW": "Nincs új importálható feladat.",
+    "CANCEL": "Mégse",
+    "CONFIRM_IMPORT": "Új feladatok importálása",
+    "IMPORT_ERROR": "Sikertelen importálás",
+    "IMPORT_READ_ERROR": "A fájl nem olvasható.",
+    "IMPORT_TOO_LARGE": "A fájl mérete meghaladja a 10 MiB-ot.",
+    "IMPORT_FORMAT": "Érvénytelen vagy nem támogatott TodoApp JSON-mentés.",
+    "IMPORT_RECORD": "Érvénytelen feladat a(z) {{row}}. pozíción. Nem történt importálás.",
+    "IMPORT_DUPLICATE": "Ismétlődő azonosító a(z) {{row}}. pozíción. Nem történt importálás.",
+    "IMPORT_SUCCESS": "Importálás befejezve",
+    "IMPORT_DETAIL": "{{count}} új feladat importálva.",
+    "IMPORT_STORAGE_ERROR": "A feladatok mentése sikertelen. A meglévő feladatok nem változtak.",
+    "REPLACE_ALL": "Összes feladat cseréje…",
+    "REPLACE_TITLE": "Biztonsági mentés visszaállítása",
+    "REPLACE_WARNING": "Az összes aktuális feladatot felváltja a fájl tartalma. A fájlban nem szereplő feladatok törlődnek.",
+    "REPLACE_BACKUP_ADVICE": "A folytatás előtt javasoljuk az aktuális feladatok JSON-mentésének letöltését.",
+    "REPLACE_EMPTY_WARNING": "A mentés üres. Folytatás esetén minden aktuális feladat törlődik.",
+    "REPLACE_CURRENT": "Aktuális feladatok",
+    "REPLACE_AFTER": "Feladatok visszaállítás után",
+    "BACK_TO_PREVIEW": "Vissza az előnézethez",
+    "CONFIRM_REPLACE": "Igen, az összes feladat cseréje",
+    "REPLACE_SUCCESS": "Mentés visszaállítva",
+    "REPLACE_DETAIL": "{{count}} feladat visszaállítva.",
+    "EXPORT_CSV": "CSV exportálása (összes feladat)",
+    "CSV_READY": "CSV-export elkészült",
+    "CSV_DETAIL": "{{count}} feladat CSV-letöltésre előkészítve.",
+    "CSV_ERROR_DETAIL": "A CSV-fájl nem készült el. A feladatok nem változtak.",
+    "IMPORT_CSV": "CSV importálása",
+    "CSV_IMPORT_FORMAT": "Érvénytelen vagy nem támogatott TodoApp CSV. Használja az eredeti tíz oszlopfejlécet és érvényes CSV-idézőjeleket.",
+    "CSV_IMPORT_NOTE": "A CSV-import csak új azonosítókat ad hozzá. A dátumok helyi naptári napként állnak vissza; teljes visszaállításhoz használjon JSON-t."
+  }
+}

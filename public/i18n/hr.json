@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Upravitelj zadataka"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Trenutačni ID zadatka iz URL-a:",
+    "TITLE": "Naslov zadatka",
+    "DESCRIPTION": "Opis",
+    "EMAIL": "E-pošta",
+    "PRIORITY": "Prioritet",
+    "ASSIGNED_TO": "Dodijeli osobi",
+    "TASK_FROM": "Naručitelj zadatka",
+    "DUE_DATE": "Rok izvršenja",
+    "STATUS": "Status",
+    "ACTIONS": "Radnje",
+    "EMPTY": "Još nema zadataka.",
+    "ADD": "Dodaj zadatak",
+    "DETAILS": "Prikaži pojedinosti zadatka",
+    "EDIT": "Uredi",
+    "DELETE": "Izbriši",
+    "SAVE": "Spremi",
+    "CANCEL": "Odustani",
+    "REOPEN": "Ponovno otvori",
+    "COMPLETE": "Dovrši",
+    "CREATE_NEW_TASK": "Izradi novi zadatak"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Unesite naslov zadatka",
+    "DESCRIPTION": "Unesite opis",
+    "EMAIL": "Unesite adresu e-pošte",
+    "NAME": "Unesite ime ili odjel",
+    "DATE": "Odaberite datum"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Naslov zadatka je obavezan.",
+    "EMAIL_REQUIRED": "Adresa e-pošte je obavezna.",
+    "EMAIL_INVALID": "Unesite valjanu adresu e-pošte."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Nevaljan ID zadatka",
+    "INVALID_ID_DETAIL": "URL ne sadrži valjan ID zadatka.",
+    "NOT_FOUND": "Zadatak nije pronađen",
+    "INVALID_ENTRY": "Nevaljan unos",
+    "CHECK_FIELDS": "Provjerite obavezna polja i adresu e-pošte.",
+    "EMPTY_TITLE": "Naslov zadatka ne smije biti prazan.",
+    "SUCCESS": "Uspjeh",
+    "ADDED": "Zadatak je dodan.",
+    "SAVED": "Spremljeno",
+    "UPDATED": "Zadatak je ažuriran.",
+    "COMPLETED": "Dovršeno",
+    "REOPENED": "Ponovno otvoreno",
+    "COMPLETED_DETAIL": "Zadatak je dovršen.",
+    "REOPENED_DETAIL": "Zadatak je ponovno otvoren.",
+    "DELETED": "Izbrisano",
+    "DELETED_DETAIL": "Zadatak je izbrisan.",
+    "NOT_FOUND_DETAIL": "Zadatak s ID-jem {{id}} ne postoji.",
+    "BULK_DELETED": "Broj izbrisanih zadataka: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Skupno brisanje",
+    "YES": "Da",
+    "NO": "Ne",
+    "BULK_DELETE_MESSAGE": "Želite li doista izbrisati odabrane zadatke ({{count}})?",
+    "DELETE_TASK": "Izbriši zadatak",
+    "DELETE_TASK_MESSAGE": "Jeste li sigurni da želite izbrisati ovaj zadatak?",
+    "UNSAVED_CHANGES": "Nespremljene promjene",
+    "UNSAVED_CHANGES_MESSAGE": "Imate nespremljene promjene. Jeste li sigurni da želite napustiti ovu stranicu?",
+    "LEAVE": "Napusti",
+    "STAY": "Ostani"
+  },
+  "PRIORITY": {
+    "low": "Nizak",
+    "medium": "Srednji",
+    "high": "Visok"
+  },
+  "STATUS": {
+    "pending": "Na čekanju",
+    "in_progress": "U tijeku",
+    "completed": "Dovršeno"
+  },
+  "THEME": {
+    "LIGHT": "Svijetli način",
+    "DARK": "Tamni način"
+  },
+  "DETAIL": {
+    "BACK": "Povratak na pregled zadataka",
+    "HEADING": "Pojedinosti zadatka",
+    "EDIT": "Uredi zadatak",
+    "ID": "ID zadatka",
+    "ASSIGNED_TO": "Dodijeljeno osobi",
+    "CREATION_DATE": "Datum izrade",
+    "NO_DESCRIPTION": "Opis nije dostupan.",
+    "DELETE": "Izbriši zadatak",
+    "REOPEN": "Ponovno otvori zadatak",
+    "COMPLETE": "Dovrši zadatak",
+    "SAVE": "Spremi promjene",
+    "PRIORITY": "Prioritet: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Stranica nije pronađena",
+    "PAGE_NOT_FOUND_DETAIL": "Tražena stranica ne postoji. Preusmjereni ste na pregled zadataka."
+  },
+  "LANGUAGE": {
+    "SELECT": "Odaberite jezik"
+  },
+  "SEARCH": {
+    "LABEL": "Pretraži zadatke",
+    "PLACEHOLDER": "Pretraži naslov, opis, e-poštu ili osobe…",
+    "CLEAR": "Očisti pretraživanje",
+    "RESULT_COUNT": "{{visible}} od {{total}} zadataka",
+    "NO_RESULTS": "Nema odgovarajućih zadataka."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Svi statusi",
+    "ALL_PRIORITIES": "Svi prioriteti",
+    "RESET": "Poništi filtre",
+    "ALL_ASSIGNEES": "Sve dodijeljene osobe",
+    "UNASSIGNED": "Nedodijeljeno",
+    "ALL_REQUESTERS": "Svi naručitelji",
+    "NO_REQUESTER": "Bez naručitelja",
+    "ALL_DATES": "Svi rokovi",
+    "OVERDUE": "Istekao rok (otvoreni zadaci)",
+    "TODAY": "Rok danas",
+    "NEXT_7_DAYS": "Sljedećih 7 dana",
+    "NO_DUE_DATE": "Bez roka"
+  },
+  "DASHBOARD": {
+    "TITLE": "Nadzorna ploča zadataka",
+    "TOTAL": "Ukupno zadataka",
+    "OVERDUE": "Istekao rok",
+    "COMPLETION_RATE": "Stopa dovršenosti"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Izvezi JSON",
+    "EXPORT_READY": "Sigurnosna kopija pripremljena",
+    "EXPORT_DETAIL": "Broj zadataka pripremljenih za preuzimanje: {{count}}.",
+    "EXPORT_ERROR": "Izvoz nije uspio",
+    "EXPORT_ERROR_DETAIL": "Sigurnosna kopija nije se mogla pripremiti. Vaši zadaci nisu izmijenjeni.",
+    "IMPORT_JSON": "Uvezi JSON",
+    "PREVIEW_TITLE": "Pregled uvoza",
+    "MERGE_DESCRIPTION": "Dodaju se samo novi zadaci. Postojeći ID-jevi preskaču se; postojeći zadaci neće biti prepisani.",
+    "PREVIEW_TOTAL": "Zadaci u datoteci",
+    "PREVIEW_NEW": "Novi zadaci",
+    "PREVIEW_EXISTING": "Postojeći ID-jevi (preskočeni)",
+    "NOTHING_NEW": "Nema novih zadataka za uvoz.",
+    "CANCEL": "Odustani",
+    "CONFIRM_IMPORT": "Uvezi nove zadatke",
+    "IMPORT_ERROR": "Uvoz nije uspio",
+    "IMPORT_READ_ERROR": "Datoteku nije bilo moguće pročitati.",
+    "IMPORT_TOO_LARGE": "Datoteka premašuje 10 MiB.",
+    "IMPORT_FORMAT": "Nevaljana ili nepodržana sigurnosna kopija TodoApp JSON.",
+    "IMPORT_RECORD": "Nevaljan zadatak na položaju {{row}}. Nijedan zadatak nije uvezen.",
+    "IMPORT_DUPLICATE": "Duplicirani ID na položaju {{row}} u datoteci. Nijedan zadatak nije uvezen.",
+    "IMPORT_SUCCESS": "Uvoz dovršen",
+    "IMPORT_DETAIL": "Broj uvezenih novih zadataka: {{count}}.",
+    "IMPORT_STORAGE_ERROR": "Zadatke nije bilo moguće spremiti. Postojeći zadaci nisu izmijenjeni.",
+    "REPLACE_ALL": "Zamijeni sve zadatke…",
+    "REPLACE_TITLE": "Vrati sigurnosnu kopiju",
+    "REPLACE_WARNING": "Svi trenutačni zadaci zamijenit će se sadržajem datoteke. Zadaci kojih nema u datoteci bit će izbrisani.",
+    "REPLACE_BACKUP_ADVICE": "Prije nastavka preporučujemo preuzimanje JSON sigurnosne kopije trenutačnih zadataka.",
+    "REPLACE_EMPTY_WARNING": "Ova sigurnosna kopija je prazna. Nastavkom ćete izbrisati sve trenutačne zadatke.",
+    "REPLACE_CURRENT": "Trenutačni zadaci",
+    "REPLACE_AFTER": "Zadaci nakon vraćanja",
+    "BACK_TO_PREVIEW": "Povratak na pregled",
+    "CONFIRM_REPLACE": "Da, zamijeni sve zadatke",
+    "REPLACE_SUCCESS": "Sigurnosna kopija vraćena",
+    "REPLACE_DETAIL": "Broj vraćenih zadataka: {{count}}.",
+    "EXPORT_CSV": "Izvezi CSV (svi zadaci)",
+    "CSV_READY": "CSV izvoz pripremljen",
+    "CSV_DETAIL": "Broj zadataka pripremljenih za CSV preuzimanje: {{count}}.",
+    "CSV_ERROR_DETAIL": "CSV datoteku nije bilo moguće pripremiti. Vaši zadaci nisu izmijenjeni.",
+    "IMPORT_CSV": "Uvezi CSV",
+    "CSV_IMPORT_FORMAT": "Nevaljan ili nepodržan TodoApp CSV. Upotrijebite deset izvornih zaglavlja stupaca i valjane CSV navodnike.",
+    "CSV_IMPORT_NOTE": "CSV uvoz dodaje samo nove ID-jeve. Datumska polja vraćaju se kao lokalni kalendarski datumi; za potpuno vraćanje sigurnosne kopije koristite JSON."
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Menedżer zadań"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Bieżący identyfikator zadania z adresu URL:",
+    "TITLE": "Tytuł zadania",
+    "DESCRIPTION": "Opis",
+    "EMAIL": "E-mail",
+    "PRIORITY": "Priorytet",
+    "ASSIGNED_TO": "Przypisz do",
+    "TASK_FROM": "Zleceniodawca",
+    "DUE_DATE": "Termin",
+    "STATUS": "Status",
+    "ACTIONS": "Działania",
+    "EMPTY": "Brak zadań.",
+    "ADD": "Dodaj zadanie",
+    "DETAILS": "Pokaż szczegóły zadania",
+    "EDIT": "Edytuj",
+    "DELETE": "Usuń",
+    "SAVE": "Zapisz",
+    "CANCEL": "Anuluj",
+    "REOPEN": "Otwórz ponownie",
+    "COMPLETE": "Zakończ",
+    "CREATE_NEW_TASK": "Utwórz nowe zadanie"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Wpisz tytuł zadania",
+    "DESCRIPTION": "Wpisz opis",
+    "EMAIL": "Wpisz adres e-mail",
+    "NAME": "Wpisz nazwę osoby lub działu",
+    "DATE": "Wybierz datę"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Tytuł zadania jest wymagany.",
+    "EMAIL_REQUIRED": "Adres e-mail jest wymagany.",
+    "EMAIL_INVALID": "Wpisz prawidłowy adres e-mail."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Nieprawidłowy identyfikator zadania",
+    "INVALID_ID_DETAIL": "Adres URL nie zawiera prawidłowego identyfikatora zadania.",
+    "NOT_FOUND": "Nie znaleziono zadania",
+    "INVALID_ENTRY": "Nieprawidłowe dane",
+    "CHECK_FIELDS": "Sprawdź wymagane pola i adres e-mail.",
+    "EMPTY_TITLE": "Tytuł zadania nie może być pusty.",
+    "SUCCESS": "Sukces",
+    "ADDED": "Dodano zadanie.",
+    "SAVED": "Zapisano",
+    "UPDATED": "Zaktualizowano zadanie.",
+    "COMPLETED": "Zakończono",
+    "REOPENED": "Otwarto ponownie",
+    "COMPLETED_DETAIL": "Zadanie zostało zakończone.",
+    "REOPENED_DETAIL": "Zadanie zostało ponownie otwarte.",
+    "DELETED": "Usunięto",
+    "DELETED_DETAIL": "Zadanie zostało usunięte.",
+    "NOT_FOUND_DETAIL": "Nie istnieje zadanie o ID {{id}}.",
+    "BULK_DELETED": "Liczba usuniętych zadań: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Usuwanie zbiorcze",
+    "YES": "Tak",
+    "NO": "Nie",
+    "BULK_DELETE_MESSAGE": "Czy na pewno usunąć wybrane zadania ({{count}})?",
+    "DELETE_TASK": "Usuń zadanie",
+    "DELETE_TASK_MESSAGE": "Czy na pewno usunąć to zadanie?",
+    "UNSAVED_CHANGES": "Niezapisane zmiany",
+    "UNSAVED_CHANGES_MESSAGE": "Masz niezapisane zmiany. Czy na pewno opuścić tę stronę?",
+    "LEAVE": "Opuść",
+    "STAY": "Zostań"
+  },
+  "PRIORITY": {
+    "low": "Niski",
+    "medium": "Średni",
+    "high": "Wysoki"
+  },
+  "STATUS": {
+    "pending": "Oczekujące",
+    "in_progress": "W toku",
+    "completed": "Zakończone"
+  },
+  "THEME": {
+    "LIGHT": "Tryb jasny",
+    "DARK": "Tryb ciemny"
+  },
+  "DETAIL": {
+    "BACK": "Wróć do listy zadań",
+    "HEADING": "Szczegóły zadania",
+    "EDIT": "Edytuj zadanie",
+    "ID": "ID zadania",
+    "ASSIGNED_TO": "Przypisano do",
+    "CREATION_DATE": "Data utworzenia",
+    "NO_DESCRIPTION": "Brak opisu.",
+    "DELETE": "Usuń zadanie",
+    "REOPEN": "Otwórz zadanie ponownie",
+    "COMPLETE": "Zakończ zadanie",
+    "SAVE": "Zapisz zmiany",
+    "PRIORITY": "Priorytet: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Nie znaleziono strony",
+    "PAGE_NOT_FOUND_DETAIL": "Żądana strona nie istnieje. Nastąpiło przekierowanie do listy zadań."
+  },
+  "LANGUAGE": {
+    "SELECT": "Wybierz język"
+  },
+  "SEARCH": {
+    "LABEL": "Szukaj zadań",
+    "PLACEHOLDER": "Szukaj tytułu, opisu, e-maila lub osób…",
+    "CLEAR": "Wyczyść wyszukiwanie",
+    "RESULT_COUNT": "{{visible}} z {{total}} zadań",
+    "NO_RESULTS": "Nie znaleziono pasujących zadań."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Wszystkie statusy",
+    "ALL_PRIORITIES": "Wszystkie priorytety",
+    "RESET": "Resetuj filtry",
+    "ALL_ASSIGNEES": "Wszyscy przypisani",
+    "UNASSIGNED": "Nieprzypisane",
+    "ALL_REQUESTERS": "Wszyscy zleceniodawcy",
+    "NO_REQUESTER": "Brak zleceniodawcy",
+    "ALL_DATES": "Wszystkie terminy",
+    "OVERDUE": "Po terminie (otwarte)",
+    "TODAY": "Termin dzisiaj",
+    "NEXT_7_DAYS": "Następne 7 dni",
+    "NO_DUE_DATE": "Bez terminu"
+  },
+  "DASHBOARD": {
+    "TITLE": "Panel zadań",
+    "TOTAL": "Wszystkie zadania",
+    "OVERDUE": "Po terminie",
+    "COMPLETION_RATE": "Procent ukończenia"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Eksportuj JSON",
+    "EXPORT_READY": "Kopia gotowa",
+    "EXPORT_DETAIL": "Zadania gotowe do pobrania: {{count}}.",
+    "EXPORT_ERROR": "Eksport nie powiódł się",
+    "EXPORT_ERROR_DETAIL": "Nie udało się przygotować kopii. Zadania nie zostały zmienione.",
+    "IMPORT_JSON": "Importuj JSON",
+    "PREVIEW_TITLE": "Podgląd importu",
+    "MERGE_DESCRIPTION": "Dodaj tylko nowe zadania. Istniejące ID zostaną pominięte; istniejące zadania nie zostaną nadpisane.",
+    "PREVIEW_TOTAL": "Zadania w pliku",
+    "PREVIEW_NEW": "Nowe zadania",
+    "PREVIEW_EXISTING": "Istniejące ID (pominięte)",
+    "NOTHING_NEW": "Brak nowych zadań do importu.",
+    "CANCEL": "Anuluj",
+    "CONFIRM_IMPORT": "Importuj nowe zadania",
+    "IMPORT_ERROR": "Import nie powiódł się",
+    "IMPORT_READ_ERROR": "Nie udało się odczytać pliku.",
+    "IMPORT_TOO_LARGE": "Plik przekracza 10 MiB.",
+    "IMPORT_FORMAT": "Nieprawidłowa lub nieobsługiwana kopia JSON TodoApp.",
+    "IMPORT_RECORD": "Nieprawidłowe zadanie na pozycji {{row}}. Nie zaimportowano zadań.",
+    "IMPORT_DUPLICATE": "Powtórzone ID na pozycji {{row}}. Nie zaimportowano zadań.",
+    "IMPORT_SUCCESS": "Import zakończony",
+    "IMPORT_DETAIL": "Zaimportowane nowe zadania: {{count}}.",
+    "IMPORT_STORAGE_ERROR": "Nie udało się zapisać zadań. Istniejące zadania nie zostały zmienione.",
+    "REPLACE_ALL": "Zastąp wszystkie zadania…",
+    "REPLACE_TITLE": "Przywróć kopię",
+    "REPLACE_WARNING": "Wszystkie bieżące zadania zostaną zastąpione zawartością pliku. Zadania nieobecne w pliku zostaną usunięte.",
+    "REPLACE_BACKUP_ADVICE": "Przed kontynuowaniem zalecamy pobranie kopii JSON bieżących zadań.",
+    "REPLACE_EMPTY_WARNING": "Ta kopia jest pusta. Kontynuowanie spowoduje usunięcie wszystkich bieżących zadań.",
+    "REPLACE_CURRENT": "Bieżące zadania",
+    "REPLACE_AFTER": "Zadania po przywróceniu",
+    "BACK_TO_PREVIEW": "Wróć do podglądu",
+    "CONFIRM_REPLACE": "Tak, zastąp wszystkie zadania",
+    "REPLACE_SUCCESS": "Kopia przywrócona",
+    "REPLACE_DETAIL": "Przywrócone zadania: {{count}}.",
+    "EXPORT_CSV": "Eksportuj CSV (wszystkie zadania)",
+    "CSV_READY": "Eksport CSV gotowy",
+    "CSV_DETAIL": "Zadania gotowe do pobrania w CSV: {{count}}.",
+    "CSV_ERROR_DETAIL": "Nie udało się przygotować pliku CSV. Zadania nie zostały zmienione.",
+    "IMPORT_CSV": "Importuj CSV",
+    "CSV_IMPORT_FORMAT": "Nieprawidłowy lub nieobsługiwany CSV TodoApp. Użyj dziesięciu oryginalnych nagłówków i prawidłowych cudzysłowów CSV.",
+    "CSV_IMPORT_NOTE": "Import CSV dodaje tylko nowe ID. Daty są przywracane jako lokalne dni kalendarzowe; do pełnego przywracania użyj JSON."
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Quản lý công việc"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "ID công việc hiện tại từ URL:",
+    "TITLE": "Tiêu đề công việc",
+    "DESCRIPTION": "Mô tả",
+    "EMAIL": "Email",
+    "PRIORITY": "Mức ưu tiên",
+    "ASSIGNED_TO": "Giao cho",
+    "TASK_FROM": "Người yêu cầu",
+    "DUE_DATE": "Hạn chót",
+    "STATUS": "Trạng thái",
+    "ACTIONS": "Thao tác",
+    "EMPTY": "Chưa có công việc nào.",
+    "ADD": "Thêm công việc",
+    "DETAILS": "Xem chi tiết công việc",
+    "EDIT": "Chỉnh sửa",
+    "DELETE": "Xóa",
+    "SAVE": "Lưu",
+    "CANCEL": "Hủy",
+    "REOPEN": "Mở lại",
+    "COMPLETE": "Hoàn thành",
+    "CREATE_NEW_TASK": "Tạo công việc mới"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Nhập tiêu đề công việc",
+    "DESCRIPTION": "Nhập mô tả",
+    "EMAIL": "Nhập địa chỉ email",
+    "NAME": "Nhập tên hoặc phòng ban",
+    "DATE": "Chọn ngày"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Tiêu đề công việc là bắt buộc.",
+    "EMAIL_REQUIRED": "Địa chỉ email là bắt buộc.",
+    "EMAIL_INVALID": "Vui lòng nhập địa chỉ email hợp lệ."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "ID công việc không hợp lệ",
+    "INVALID_ID_DETAIL": "URL không chứa ID công việc hợp lệ.",
+    "NOT_FOUND": "Không tìm thấy công việc",
+    "INVALID_ENTRY": "Dữ liệu không hợp lệ",
+    "CHECK_FIELDS": "Vui lòng kiểm tra các trường bắt buộc và địa chỉ email.",
+    "EMPTY_TITLE": "Tiêu đề công việc không được để trống.",
+    "SUCCESS": "Thành công",
+    "ADDED": "Đã thêm công việc.",
+    "SAVED": "Đã lưu",
+    "UPDATED": "Đã cập nhật công việc.",
+    "COMPLETED": "Đã hoàn thành",
+    "REOPENED": "Đã mở lại",
+    "COMPLETED_DETAIL": "Công việc đã hoàn thành.",
+    "REOPENED_DETAIL": "Công việc đã được mở lại.",
+    "DELETED": "Đã xóa",
+    "DELETED_DETAIL": "Công việc đã bị xóa.",
+    "NOT_FOUND_DETAIL": "Không có công việc với ID {{id}}.",
+    "BULK_DELETED": "Số công việc đã xóa: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Xóa hàng loạt",
+    "YES": "Có",
+    "NO": "Không",
+    "BULK_DELETE_MESSAGE": "Bạn có chắc muốn xóa các công việc đã chọn ({{count}})?",
+    "DELETE_TASK": "Xóa công việc",
+    "DELETE_TASK_MESSAGE": "Bạn có chắc muốn xóa công việc này không?",
+    "UNSAVED_CHANGES": "Thay đổi chưa lưu",
+    "UNSAVED_CHANGES_MESSAGE": "Bạn có thay đổi chưa lưu. Bạn có chắc muốn rời trang này không?",
+    "LEAVE": "Rời trang",
+    "STAY": "Ở lại"
+  },
+  "PRIORITY": {
+    "low": "Thấp",
+    "medium": "Trung bình",
+    "high": "Cao"
+  },
+  "STATUS": {
+    "pending": "Chờ xử lý",
+    "in_progress": "Đang thực hiện",
+    "completed": "Hoàn thành"
+  },
+  "THEME": {
+    "LIGHT": "Chế độ sáng",
+    "DARK": "Chế độ tối"
+  },
+  "DETAIL": {
+    "BACK": "Quay lại danh sách công việc",
+    "HEADING": "Chi tiết công việc",
+    "EDIT": "Chỉnh sửa công việc",
+    "ID": "ID công việc",
+    "ASSIGNED_TO": "Người được giao",
+    "CREATION_DATE": "Ngày tạo",
+    "NO_DESCRIPTION": "Không có mô tả.",
+    "DELETE": "Xóa công việc",
+    "REOPEN": "Mở lại công việc",
+    "COMPLETE": "Hoàn thành công việc",
+    "SAVE": "Lưu thay đổi",
+    "PRIORITY": "Mức ưu tiên: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Không tìm thấy trang",
+    "PAGE_NOT_FOUND_DETAIL": "Trang được yêu cầu không tồn tại. Bạn đã được chuyển về danh sách công việc."
+  },
+  "LANGUAGE": {
+    "SELECT": "Chọn ngôn ngữ"
+  },
+  "SEARCH": {
+    "LABEL": "Tìm công việc",
+    "PLACEHOLDER": "Tìm tiêu đề, mô tả, email hoặc người…",
+    "CLEAR": "Xóa tìm kiếm",
+    "RESULT_COUNT": "{{visible}} trên {{total}} công việc",
+    "NO_RESULTS": "Không tìm thấy công việc phù hợp."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Tất cả trạng thái",
+    "ALL_PRIORITIES": "Tất cả mức ưu tiên",
+    "RESET": "Đặt lại bộ lọc",
+    "ALL_ASSIGNEES": "Tất cả người được giao",
+    "UNASSIGNED": "Chưa giao",
+    "ALL_REQUESTERS": "Tất cả người yêu cầu",
+    "NO_REQUESTER": "Không có người yêu cầu",
+    "ALL_DATES": "Tất cả hạn chót",
+    "OVERDUE": "Quá hạn (chưa hoàn thành)",
+    "TODAY": "Đến hạn hôm nay",
+    "NEXT_7_DAYS": "7 ngày tới",
+    "NO_DUE_DATE": "Không có hạn chót"
+  },
+  "DASHBOARD": {
+    "TITLE": "Bảng tổng quan công việc",
+    "TOTAL": "Tổng số công việc",
+    "OVERDUE": "Quá hạn",
+    "COMPLETION_RATE": "Tỷ lệ hoàn thành"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Xuất JSON",
+    "EXPORT_READY": "Đã chuẩn bị bản sao lưu",
+    "EXPORT_DETAIL": "{{count}} công việc sẵn sàng tải xuống.",
+    "EXPORT_ERROR": "Xuất thất bại",
+    "EXPORT_ERROR_DETAIL": "Không thể chuẩn bị bản sao lưu. Công việc của bạn không bị thay đổi.",
+    "IMPORT_JSON": "Nhập JSON",
+    "PREVIEW_TITLE": "Xem trước dữ liệu nhập",
+    "MERGE_DESCRIPTION": "Chỉ thêm công việc mới. Bỏ qua ID đã tồn tại; không ghi đè công việc hiện có.",
+    "PREVIEW_TOTAL": "Công việc trong tệp",
+    "PREVIEW_NEW": "Công việc mới",
+    "PREVIEW_EXISTING": "ID đã tồn tại (bỏ qua)",
+    "NOTHING_NEW": "Không có công việc mới để nhập.",
+    "CANCEL": "Hủy",
+    "CONFIRM_IMPORT": "Nhập công việc mới",
+    "IMPORT_ERROR": "Nhập thất bại",
+    "IMPORT_READ_ERROR": "Không thể đọc tệp.",
+    "IMPORT_TOO_LARGE": "Tệp vượt quá 10 MiB.",
+    "IMPORT_FORMAT": "Bản sao lưu JSON TodoApp không hợp lệ hoặc không được hỗ trợ.",
+    "IMPORT_RECORD": "Công việc không hợp lệ tại vị trí {{row}}. Không nhập công việc nào.",
+    "IMPORT_DUPLICATE": "ID trùng lặp tại vị trí {{row}}. Không nhập công việc nào.",
+    "IMPORT_SUCCESS": "Nhập hoàn tất",
+    "IMPORT_DETAIL": "Đã nhập {{count}} công việc mới.",
+    "IMPORT_STORAGE_ERROR": "Không thể lưu công việc. Công việc hiện có không bị thay đổi.",
+    "REPLACE_ALL": "Thay thế mọi công việc…",
+    "REPLACE_TITLE": "Khôi phục bản sao lưu",
+    "REPLACE_WARNING": "Tất cả công việc hiện tại sẽ được thay thế bằng nội dung tệp. Công việc không có trong tệp sẽ bị xóa.",
+    "REPLACE_BACKUP_ADVICE": "Nên tải xuống bản sao lưu JSON của công việc hiện tại trước khi tiếp tục.",
+    "REPLACE_EMPTY_WARNING": "Bản sao lưu này trống. Tiếp tục sẽ xóa mọi công việc hiện tại.",
+    "REPLACE_CURRENT": "Công việc hiện tại",
+    "REPLACE_AFTER": "Công việc sau khi khôi phục",
+    "BACK_TO_PREVIEW": "Quay lại xem trước",
+    "CONFIRM_REPLACE": "Có, thay thế mọi công việc",
+    "REPLACE_SUCCESS": "Đã khôi phục bản sao lưu",
+    "REPLACE_DETAIL": "Đã khôi phục {{count}} công việc.",
+    "EXPORT_CSV": "Xuất CSV (mọi công việc)",
+    "CSV_READY": "Đã chuẩn bị xuất CSV",
+    "CSV_DETAIL": "{{count}} công việc sẵn sàng tải xuống dưới dạng CSV.",
+    "CSV_ERROR_DETAIL": "Không thể chuẩn bị tệp CSV. Công việc của bạn không bị thay đổi.",
+    "IMPORT_CSV": "Nhập CSV",
+    "CSV_IMPORT_FORMAT": "CSV TodoApp không hợp lệ hoặc không được hỗ trợ. Hãy dùng mười tiêu đề cột gốc và dấu ngoặc kép CSV hợp lệ.",
+    "CSV_IMPORT_NOTE": "Nhập CSV chỉ thêm ID mới. Ngày được khôi phục theo ngày lịch địa phương; dùng JSON để khôi phục toàn bộ."
+  }
+}

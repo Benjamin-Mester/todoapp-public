@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Curator munerum"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "ID muneris praesentis ex URL:",
+    "TITLE": "Titulus muneris",
+    "DESCRIPTION": "Descriptio",
+    "EMAIL": "Epistula electronica",
+    "PRIORITY": "Prioritas",
+    "ASSIGNED_TO": "Assignare ad",
+    "TASK_FROM": "Petitor",
+    "DUE_DATE": "Dies ultimus",
+    "STATUS": "Status",
+    "ACTIONS": "Actiones",
+    "EMPTY": "Nulla munera adhuc adsunt.",
+    "ADD": "Adde munus",
+    "DETAILS": "Vide singula muneris",
+    "EDIT": "Emenda",
+    "DELETE": "Dele",
+    "SAVE": "Serva",
+    "CANCEL": "Revoca",
+    "REOPEN": "Iterum aperi",
+    "COMPLETE": "Perfice",
+    "CREATE_NEW_TASK": "Crea novum munus"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Insere titulum muneris",
+    "DESCRIPTION": "Insere descriptionem",
+    "EMAIL": "Insere inscriptionem electronicam",
+    "NAME": "Insere nomen aut sectionem",
+    "DATE": "Elige diem"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Titulus muneris requiritur.",
+    "EMAIL_REQUIRED": "Inscriptio electronica requiritur.",
+    "EMAIL_INVALID": "Insere inscriptionem electronicam validam."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "ID muneris invalidum",
+    "INVALID_ID_DETAIL": "URL ID muneris validum non continet.",
+    "NOT_FOUND": "Munus non inventum",
+    "INVALID_ENTRY": "Inscriptum invalidum",
+    "CHECK_FIELDS": "Examina campos necessarios et inscriptionem electronicam.",
+    "EMPTY_TITLE": "Titulus muneris vacuus esse non potest.",
+    "SUCCESS": "Feliciter",
+    "ADDED": "Munus additum est.",
+    "SAVED": "Servatum",
+    "UPDATED": "Munus renovatum est.",
+    "COMPLETED": "Perfectum",
+    "REOPENED": "Iterum apertum",
+    "COMPLETED_DETAIL": "Munus perfectum est.",
+    "REOPENED_DETAIL": "Munus iterum apertum est.",
+    "DELETED": "Deletum",
+    "DELETED_DETAIL": "Munus deletum est.",
+    "NOT_FOUND_DETAIL": "Nullum munus cum ID {{id}} exstat.",
+    "BULK_DELETED": "Numerus munerum deletorum: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Deletio plurium munerum",
+    "YES": "Ita",
+    "NO": "Non",
+    "BULK_DELETE_MESSAGE": "Visne munera selecta ({{count}}) delere?",
+    "DELETE_TASK": "Dele munus",
+    "DELETE_TASK_MESSAGE": "Visne hoc munus delere?",
+    "UNSAVED_CHANGES": "Mutationes non servatae",
+    "UNSAVED_CHANGES_MESSAGE": "Mutationes non servatas habes. Visne hanc paginam relinquere?",
+    "LEAVE": "Relinque",
+    "STAY": "Mane"
+  },
+  "PRIORITY": {
+    "low": "Humilis",
+    "medium": "Media",
+    "high": "Alta"
+  },
+  "STATUS": {
+    "pending": "Exspectans",
+    "in_progress": "In cursu",
+    "completed": "Perfectum"
+  },
+  "THEME": {
+    "LIGHT": "Modus clarus",
+    "DARK": "Modus obscurus"
+  },
+  "DETAIL": {
+    "BACK": "Redi ad indicem munerum",
+    "HEADING": "Singula muneris",
+    "EDIT": "Emenda munus",
+    "ID": "ID muneris",
+    "ASSIGNED_TO": "Assignatum ad",
+    "CREATION_DATE": "Dies creationis",
+    "NO_DESCRIPTION": "Descriptio deest.",
+    "DELETE": "Dele munus",
+    "REOPEN": "Iterum aperi munus",
+    "COMPLETE": "Perfice munus",
+    "SAVE": "Serva mutationes",
+    "PRIORITY": "Prioritas: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Pagina non inventa",
+    "PAGE_NOT_FOUND_DETAIL": "Pagina petita non exstat. Ad indicem munerum remissus es."
+  },
+  "LANGUAGE": {
+    "SELECT": "Elige linguam"
+  },
+  "SEARCH": {
+    "LABEL": "Quaere munera",
+    "PLACEHOLDER": "Quaere titulum, descriptionem, epistulam electronicam vel personas…",
+    "CLEAR": "Purga quaestionem",
+    "RESULT_COUNT": "{{visible}} ex {{total}} muneribus",
+    "NO_RESULTS": "Nulla munera congruentia inventa sunt."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Omnes status",
+    "ALL_PRIORITIES": "Omnes prioritates",
+    "RESET": "Restitue filtra",
+    "ALL_ASSIGNEES": "Omnes assignati",
+    "UNASSIGNED": "Non assignatum",
+    "ALL_REQUESTERS": "Omnes petitores",
+    "NO_REQUESTER": "Nullus petitor",
+    "ALL_DATES": "Omnes dies ultimi",
+    "OVERDUE": "Morae (munera aperta)",
+    "TODAY": "Hodie terminandum",
+    "NEXT_7_DAYS": "Proximi 7 dies",
+    "NO_DUE_DATE": "Sine die ultimo"
+  },
+  "DASHBOARD": {
+    "TITLE": "Tabula munerum",
+    "TOTAL": "Summa munerum",
+    "OVERDUE": "Morae",
+    "COMPLETION_RATE": "Proportio perfectorum"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Exporta JSON",
+    "EXPORT_READY": "Exemplar subsidiarium paratum",
+    "EXPORT_DETAIL": "Munera ad deponendum parata: {{count}}.",
+    "EXPORT_ERROR": "Exportatio defecit",
+    "EXPORT_ERROR_DETAIL": "Exemplar subsidiarium parari non potuit. Munera tua non mutata sunt.",
+    "IMPORT_JSON": "Importa JSON",
+    "PREVIEW_TITLE": "Praevisio importationis",
+    "MERGE_DESCRIPTION": "Adde tantum munera nova. ID iam exstantia praetereuntur; munera exstantia non substituuntur.",
+    "PREVIEW_TOTAL": "Munera in fasciculo",
+    "PREVIEW_NEW": "Munera nova",
+    "PREVIEW_EXISTING": "ID exstantia (praeterita)",
+    "NOTHING_NEW": "Nulla nova munera importanda sunt.",
+    "CANCEL": "Revoca",
+    "CONFIRM_IMPORT": "Importa nova munera",
+    "IMPORT_ERROR": "Importatio defecit",
+    "IMPORT_READ_ERROR": "Fasciculus legi non potuit.",
+    "IMPORT_TOO_LARGE": "Fasciculus 10 MiB excedit.",
+    "IMPORT_FORMAT": "Exemplar JSON TodoApp invalidum aut non sustentatum.",
+    "IMPORT_RECORD": "Munus invalidum ad locum {{row}}. Nulla munera importata sunt.",
+    "IMPORT_DUPLICATE": "ID duplicatum ad locum {{row}} in fasciculo. Nulla munera importata sunt.",
+    "IMPORT_SUCCESS": "Importatio perfecta",
+    "IMPORT_DETAIL": "Nova munera importata: {{count}}.",
+    "IMPORT_STORAGE_ERROR": "Munera servari non potuerunt. Munera exstantia non mutata sunt.",
+    "REPLACE_ALL": "Substitue omnia munera…",
+    "REPLACE_TITLE": "Restitue exemplar subsidiarium",
+    "REPLACE_WARNING": "Omnia munera praesentia contentis fasciculi substituentur. Munera quae in fasciculo desunt delebuntur.",
+    "REPLACE_BACKUP_ADVICE": "Suademus ut exemplar JSON munerum praesentium deponas antequam pergas.",
+    "REPLACE_EMPTY_WARNING": "Hoc exemplar vacuum est. Si pergis, omnia munera praesentia delebuntur.",
+    "REPLACE_CURRENT": "Munera praesentia",
+    "REPLACE_AFTER": "Munera post restitutionem",
+    "BACK_TO_PREVIEW": "Redi ad praevisionem",
+    "CONFIRM_REPLACE": "Ita, substitue omnia munera",
+    "REPLACE_SUCCESS": "Exemplar subsidiarium restitutum",
+    "REPLACE_DETAIL": "Munera restituta: {{count}}.",
+    "EXPORT_CSV": "Exporta CSV (omnia munera)",
+    "CSV_READY": "Exportatio CSV parata",
+    "CSV_DETAIL": "Munera ad CSV deponendum parata: {{count}}.",
+    "CSV_ERROR_DETAIL": "Fasciculus CSV parari non potuit. Munera tua non mutata sunt.",
+    "IMPORT_CSV": "Importa CSV",
+    "CSV_IMPORT_FORMAT": "CSV TodoApp invalidum aut non sustentatum. Utere decem titulis columnarum originalibus et signis citationis CSV validis.",
+    "CSV_IMPORT_NOTE": "Importatio CSV tantum ID nova addit. Dies secundum calendarium locale restituuntur; ad restitutionem plenam utere JSON."
+  }
+}

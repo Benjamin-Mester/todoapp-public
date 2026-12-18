@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Opgavestyring"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Aktuelt opgave-id fra URL'en:",
+    "TITLE": "Opgavetitel",
+    "DESCRIPTION": "Beskrivelse",
+    "EMAIL": "E-mail",
+    "PRIORITY": "Prioritet",
+    "ASSIGNED_TO": "Tildel til",
+    "TASK_FROM": "Opgave fra",
+    "DUE_DATE": "Forfaldsdato",
+    "STATUS": "Status",
+    "ACTIONS": "Handlinger",
+    "EMPTY": "Der er endnu ingen opgaver.",
+    "ADD": "Tilføj opgave",
+    "DETAILS": "Vis opgavedetaljer",
+    "EDIT": "Rediger",
+    "DELETE": "Slet",
+    "SAVE": "Gem",
+    "CANCEL": "Annuller",
+    "REOPEN": "Genåbn",
+    "COMPLETE": "Afslut",
+    "CREATE_NEW_TASK": "Opret ny opgave"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Indtast opgavetitel",
+    "DESCRIPTION": "Indtast beskrivelse",
+    "EMAIL": "Indtast e-mailadresse",
+    "NAME": "Indtast navn eller afdeling",
+    "DATE": "Vælg dato"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Opgavetitel er påkrævet.",
+    "EMAIL_REQUIRED": "E-mailadresse er påkrævet.",
+    "EMAIL_INVALID": "Indtast en gyldig e-mailadresse."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Ugyldigt opgave-id",
+    "INVALID_ID_DETAIL": "URL'en indeholder ikke et gyldigt opgave-id.",
+    "NOT_FOUND": "Opgaven blev ikke fundet",
+    "INVALID_ENTRY": "Ugyldig indtastning",
+    "CHECK_FIELDS": "Kontrollér de obligatoriske felter og e-mailadressen.",
+    "EMPTY_TITLE": "Opgavetitlen må ikke være tom.",
+    "SUCCESS": "Gennemført",
+    "ADDED": "Opgaven blev tilføjet.",
+    "SAVED": "Gemt",
+    "UPDATED": "Opgaven blev opdateret.",
+    "COMPLETED": "Afsluttet",
+    "REOPENED": "Genåbnet",
+    "COMPLETED_DETAIL": "Opgaven blev afsluttet.",
+    "REOPENED_DETAIL": "Opgaven blev genåbnet.",
+    "DELETED": "Slettet",
+    "DELETED_DETAIL": "Opgaven blev slettet.",
+    "NOT_FOUND_DETAIL": "Der findes ingen opgave med id {{id}}.",
+    "BULK_DELETED": "Antal slettede opgaver: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Slet flere opgaver",
+    "YES": "Ja",
+    "NO": "Nej",
+    "BULK_DELETE_MESSAGE": "Vil du virkelig slette de valgte opgaver ({{count}})?",
+    "DELETE_TASK": "Slet opgave",
+    "DELETE_TASK_MESSAGE": "Er du sikker på, at du vil slette denne opgave?",
+    "UNSAVED_CHANGES": "Ikke-gemte ændringer",
+    "UNSAVED_CHANGES_MESSAGE": "Du har ikke-gemte ændringer. Er du sikker på, at du vil forlade denne side?",
+    "LEAVE": "Forlad",
+    "STAY": "Bliv"
+  },
+  "PRIORITY": {
+    "low": "Lav",
+    "medium": "Mellem",
+    "high": "Høj"
+  },
+  "STATUS": {
+    "pending": "Afventer",
+    "in_progress": "I gang",
+    "completed": "Afsluttet"
+  },
+  "THEME": {
+    "LIGHT": "Lys tilstand",
+    "DARK": "Mørk tilstand"
+  },
+  "DETAIL": {
+    "BACK": "Tilbage til opgaveoversigten",
+    "HEADING": "Opgavedetaljer",
+    "EDIT": "Rediger opgave",
+    "ID": "Opgave-id",
+    "ASSIGNED_TO": "Tildelt til",
+    "CREATION_DATE": "Oprettelsesdato",
+    "NO_DESCRIPTION": "Ingen beskrivelse tilgængelig.",
+    "DELETE": "Slet opgave",
+    "REOPEN": "Genåbn opgave",
+    "COMPLETE": "Afslut opgave",
+    "SAVE": "Gem ændringer",
+    "PRIORITY": "Prioritet: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Siden blev ikke fundet",
+    "PAGE_NOT_FOUND_DETAIL": "Den ønskede side findes ikke. Du er blevet omdirigeret til opgaveoversigten."
+  },
+  "LANGUAGE": {
+    "SELECT": "Vælg sprog"
+  },
+  "SEARCH": {
+    "LABEL": "Søg efter opgaver",
+    "PLACEHOLDER": "Søg efter titel, beskrivelse, e-mail eller personer…",
+    "CLEAR": "Ryd søgning",
+    "RESULT_COUNT": "{{visible}} af {{total}} opgaver",
+    "NO_RESULTS": "Ingen matchende opgaver fundet."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Alle statusser",
+    "ALL_PRIORITIES": "Alle prioriteter",
+    "RESET": "Nulstil filtre",
+    "ALL_ASSIGNEES": "Alle ansvarlige",
+    "UNASSIGNED": "Ikke tildelt",
+    "ALL_REQUESTERS": "Alle rekvirenter",
+    "NO_REQUESTER": "Ingen rekvirent",
+    "ALL_DATES": "Alle forfaldsdatoer",
+    "OVERDUE": "Overskredet (åbne opgaver)",
+    "TODAY": "Forfalder i dag",
+    "NEXT_7_DAYS": "Næste 7 dage",
+    "NO_DUE_DATE": "Ingen forfaldsdato"
+  },
+  "DASHBOARD": {
+    "TITLE": "Opgaveoversigt",
+    "TOTAL": "Opgaver i alt",
+    "OVERDUE": "Overskredet",
+    "COMPLETION_RATE": "Afslutningsgrad"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Eksportér JSON",
+    "EXPORT_READY": "Sikkerhedskopi klar",
+    "EXPORT_DETAIL": "{{count}} opgaver gjort klar til download.",
+    "EXPORT_ERROR": "Eksport mislykkedes",
+    "EXPORT_ERROR_DETAIL": "Sikkerhedskopien kunne ikke klargøres. Dine opgaver er ikke ændret.",
+    "IMPORT_JSON": "Importér JSON",
+    "PREVIEW_TITLE": "Forhåndsvisning af import",
+    "MERGE_DESCRIPTION": "Tilføj kun nye opgaver. Eksisterende id'er springes over; eksisterende opgaver overskrives ikke.",
+    "PREVIEW_TOTAL": "Opgaver i filen",
+    "PREVIEW_NEW": "Nye opgaver",
+    "PREVIEW_EXISTING": "Eksisterende id'er (springes over)",
+    "NOTHING_NEW": "Der er ingen nye opgaver at importere.",
+    "CANCEL": "Annuller",
+    "CONFIRM_IMPORT": "Importér nye opgaver",
+    "IMPORT_ERROR": "Import mislykkedes",
+    "IMPORT_READ_ERROR": "Filen kunne ikke læses.",
+    "IMPORT_TOO_LARGE": "Filen overstiger 10 MiB.",
+    "IMPORT_FORMAT": "Ugyldig eller ikke-understøttet TodoApp JSON-sikkerhedskopi.",
+    "IMPORT_RECORD": "Ugyldig opgave på position {{row}}. Ingen opgaver blev importeret.",
+    "IMPORT_DUPLICATE": "Dubleret id på position {{row}} i filen. Ingen opgaver blev importeret.",
+    "IMPORT_SUCCESS": "Import afsluttet",
+    "IMPORT_DETAIL": "{{count}} nye opgaver importeret.",
+    "IMPORT_STORAGE_ERROR": "Opgaverne kunne ikke gemmes. Eksisterende opgaver er ikke ændret.",
+    "REPLACE_ALL": "Erstat alle opgaver…",
+    "REPLACE_TITLE": "Gendan sikkerhedskopi",
+    "REPLACE_WARNING": "Alle nuværende opgaver erstattes af filens indhold. Opgaver, der mangler i filen, slettes.",
+    "REPLACE_BACKUP_ADVICE": "Vi anbefaler, at du downloader en JSON-sikkerhedskopi af dine nuværende opgaver, før du fortsætter.",
+    "REPLACE_EMPTY_WARNING": "Denne sikkerhedskopi er tom. Hvis du fortsætter, slettes alle nuværende opgaver.",
+    "REPLACE_CURRENT": "Nuværende opgaver",
+    "REPLACE_AFTER": "Opgaver efter gendannelse",
+    "BACK_TO_PREVIEW": "Tilbage til forhåndsvisning",
+    "CONFIRM_REPLACE": "Ja, erstat alle opgaver",
+    "REPLACE_SUCCESS": "Sikkerhedskopi gendannet",
+    "REPLACE_DETAIL": "{{count}} opgaver gendannet.",
+    "EXPORT_CSV": "Eksportér CSV (alle opgaver)",
+    "CSV_READY": "CSV-eksport klar",
+    "CSV_DETAIL": "{{count}} opgaver gjort klar til CSV-download.",
+    "CSV_ERROR_DETAIL": "CSV-filen kunne ikke klargøres. Dine opgaver er ikke ændret.",
+    "IMPORT_CSV": "Importér CSV",
+    "CSV_IMPORT_FORMAT": "Ugyldig eller ikke-understøttet TodoApp CSV. Brug de ti oprindelige kolonneoverskrifter og gyldige CSV-anførselstegn.",
+    "CSV_IMPORT_NOTE": "CSV-import tilføjer kun nye id'er. Datofelter gendannes som lokale kalenderdatoer; brug JSON til fuld gendannelse af sikkerhedskopier."
+  }
+}

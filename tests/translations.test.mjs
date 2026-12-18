@@ -6,7 +6,16 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
-const languages = ['en', 'fr', 'it', 'es', 'pt', 'nl', 'ro'];
+const languages = [
+  'en', 'fr', 'it', 'es', 'pt', 'nl', 'ro',
+  'de', 'pl', 'ru', 'uk', 'sv', 'el', 'tr', 'hu', 'fi', 'cs',
+  'zh-CN', 'ja', 'ko', 'hi', 'id', 'vi', 'th',
+  'ar', 'he', 'fa', 'eo', 'la', 'is',
+  'fr-CA', 'fr-BE', 'fr-CH', 'fr-LU',
+  'br', 'oc', 'co', 'eu', 'ca', 'gsw-FR', 'frp', 'pcd', 'und-x-normand', 'und-x-gallo', 'wa',
+  'gcf-GP', 'gcf-MQ', 'rcf', 'gcr', 'ty', 'wls', 'fud', 'dhv',
+  'da', 'nb', 'sk', 'sl', 'bg', 'hr', 'sr-Cyrl', 'et', 'lv', 'lt'
+];
 
 function readLanguage(language) {
   const path = join(root, 'public', 'i18n', language + '.json');
@@ -60,7 +69,10 @@ function sourceFiles(directory) {
     });
 }
 
-test('All seven languages contain valid, non-empty translation strings', () => {
+test('All 63 languages contain valid, non-empty translation strings', () => {
+  const files = readdirSync(join(root, 'public', 'i18n'))
+    .filter(file => file.endsWith('.json')).sort();
+  assert.deepEqual(files, languages.map(language => language + '.json').sort());
   for (const language of languages) {
     assert.ok(translations(language).size > 0, 'Empty catalog: ' + language);
   }
@@ -140,5 +152,73 @@ test('Dynamic task status and priority keys exist in all supported languages', (
     for (const key of requiredKeys) {
       assert.ok(values.has(key), language + ': missing ' + key);
     }
+  }
+});
+
+// CSV import must recognize every header and enum label the exporter uses.
+// Node 24 supports importing this data-only TypeScript module.
+test('CSV locales match all 63 translation catalogs and have unambiguous CSV profiles', async () => {
+  const { CSV_LOCALES } = await import('../src/app/task-transfer/task-csv-locales.ts');
+  assert.deepEqual(Object.keys(CSV_LOCALES).sort(), [...languages].sort());
+
+  const headerKeys = [
+    'DETAIL.ID', 'OVERVIEW.TITLE', 'OVERVIEW.DESCRIPTION', 'OVERVIEW.EMAIL',
+    'OVERVIEW.PRIORITY', 'DETAIL.ASSIGNED_TO', 'OVERVIEW.TASK_FROM',
+    'DETAIL.CREATION_DATE', 'OVERVIEW.DUE_DATE', 'OVERVIEW.STATUS'
+  ];
+  const normalize = value => value.trim().normalize('NFC').toLowerCase();
+  const headerSignatures = new Map();
+
+  for (const language of languages) {
+    const catalog = translations(language);
+    const locale = CSV_LOCALES[language];
+    assert.deepEqual(locale.headers, headerKeys.map(key => catalog.get(key)),
+      language + ': CSV headers differ from export translations');
+
+    const normalizedHeaders = locale.headers.map(normalize);
+    assert.equal(new Set(normalizedHeaders).size, headerKeys.length,
+      language + ': duplicate CSV headers');
+    const signature = JSON.stringify([...normalizedHeaders].sort());
+    // Shared headers are safe only if they mean exactly the same fields
+    // and use the same normalized status/priority labels.
+    const profile = {
+      headers: normalizedHeaders,
+      priority: Object.fromEntries(Object.entries(locale.priority).map(([key, label]) => [key, normalize(label)])),
+      status: Object.fromEntries(Object.entries(locale.status).map(([key, label]) => [key, normalize(label)]))
+    };
+    if (headerSignatures.has(signature)) {
+      assert.deepEqual(profile, headerSignatures.get(signature),
+        language + ': shared CSV headers have incompatible field or enum meanings');
+    } else {
+      headerSignatures.set(signature, profile);
+    }
+
+    for (const [group, values] of [
+      ['PRIORITY', locale.priority], ['STATUS', locale.status]
+    ]) {
+      const labels = Object.values(values).map(normalize);
+      assert.equal(new Set(labels).size, labels.length, language + ': duplicate ' + group + ' labels');
+      for (const [key, label] of Object.entries(values)) {
+        assert.equal(label, catalog.get(group + '.' + key), language + ': CSV mismatch ' + group + '.' + key);
+        for (const otherKey of Object.keys(values).filter(other => other !== key)) {
+          assert.notEqual(normalize(label), normalize(otherKey),
+            language + ': ambiguous canonical ' + group + ' value ' + key);
+        }
+      }
+    }
+  }
+});
+
+test('Experimental regional catalogs have translated content and visible fallback markers', () => {
+  const experimental = ['br', 'oc', 'co', 'eu', 'ca', 'gsw-FR', 'frp', 'pcd', 'und-x-normand', 'und-x-gallo', 'wa', 'gcf-GP', 'gcf-MQ', 'rcf', 'gcr', 'ty', 'wls', 'fud', 'dhv'];
+  const registry = readFileSync(join(root, 'src', 'app', 'services', 'language-registry.ts'), 'utf8');
+  const french = translations('fr');
+  for (const language of experimental) {
+    const values = translations(language);
+    const changed = [...values].filter(([key, value]) => value !== french.get(key));
+    assert.ok(changed.length > 0, language + ': no regional translations');
+    assert.ok(changed.length < values.size, language + ': preview must be reviewed before promotion');
+    assert.ok(registry.includes(JSON.stringify(language) + ': { name: "[β/FR] '),
+      language + ': missing experimental/fallback marker');
   }
 });

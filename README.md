@@ -1,13 +1,13 @@
 # TodoApp
 
-![Version](https://img.shields.io/badge/version-1.8.0-blue)
+![Version](https://img.shields.io/badge/version-1.10.0-blue)
 ![Angular](https://img.shields.io/badge/Angular-20-DD0031)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6)
 ![PrimeNG](https://img.shields.io/badge/PrimeNG-20-green)
-![Languages](https://img.shields.io/badge/languages-7-blue)
-![Tests](https://img.shields.io/badge/tests-261-brightgreen)
+![Languages](https://img.shields.io/badge/languages-63-blue)
+![Tests](https://img.shields.io/badge/tests-441-brightgreen)
 
-A modern multilingual task management application built with
+A modern multilingual task management application with 63 selectable language and locale options (including 19 experimental regional previews), built with
 **Angular, TypeScript, and PrimeNG**.
 
 This project is part of my Angular and TypeScript learning journey,
@@ -121,7 +121,7 @@ Use JSON for faithful backup and full restoration.
 - Select a local UTF-8 CSV file (maximum 10 MiB)
 - Accept comma or semicolon delimiters, with or without a UTF-8 BOM
 - Read quoted and unquoted cells, escaped double quotes, multiline descriptions, and CRLF or LF line endings
-- Recognize the ten published column headers in any order in each of the seven supported languages
+- Recognize the ten published column headers in any order in all 63 registered CSV locales
 - Accept localized status and priority labels from the header language or canonical enum values
 - Validate required fields, email addresses, task status, priority, positive safe integer IDs, and calendar dates
 - Accept dates in YYYY-MM-DD or unambiguous dotted day-month-year format; restore them as local calendar days
@@ -149,7 +149,7 @@ original creation-time or due-time information.
 - Use outlined buttons with high-contrast labels and icons in light and dark mode
 
 All transfer buttons, messages, and confirmation dialogs support the
-seven interface languages. Import and export are disabled during
+registered interface locales, with French fallback in experimental previews. Import and export are disabled during
 inline editing or task creation to protect unsaved changes.
 
 ### Interactive Task Dashboard
@@ -176,7 +176,7 @@ of the complete task collection.
 - Review local calendar dates periodically; defer date-based visibility changes during inline editing
 - Responsive grid layout with a collapsible dashboard
 - Keyboard-accessible controls and light and dark mode compatibility
-- Localized labels and percentage formatting across all seven supported languages
+- Localized labels and locale-aware percentage formatting; experimental previews retain French fallback text
 - Display a zero completion rate when no tasks exist
 
 ### Global Task Search
@@ -205,7 +205,7 @@ Five dropdown filters can be combined with each other and the global search:
 - Reset all search and filter criteria with one action
 - Distinguish an empty task list from a search or filter with no matching tasks
 - Automatically deselect hidden tasks and restrict bulk deletion to visible tasks
-- Translated filter labels and messages in all seven supported languages
+- Localized filter labels and messages, with French fallback in experimental previews
 - Search and filters are temporarily disabled during inline editing to protect unsaved changes
 
 The stored task data is not changed by search or filtering.
@@ -246,7 +246,7 @@ and original task order.
 - Keep the dialog open when validation fails
 - Cancel or close the dialog to discard unsaved input
 - Reset the form before creating another task
-- Translated dialog labels in all seven supported languages
+- Localized dialog labels, with French fallback in experimental previews
 - Integrated flag-based language selector in the creation dialog
 - Preserve entered form data when changing the interface language
 - Light and dark mode compatibility
@@ -281,24 +281,109 @@ and original task order.
 
 ### Multilingual Support
 
-The application supports seven interface languages:
+The application offers **63 selectable language and locale options**:
+44 standard selections (including four additional French variants) and
+19 experimental regional previews. Each catalog contains 142 translation
+keys. Structural completeness is checked automatically; translations have
+not all been reviewed by native speakers.
 
-| Language | Native name | Code |
+#### Standard language and locale options (44)
+
+| Language / locale | Native name | Code |
 | --- | --- | --- |
-| 🇬🇧 English | English | en |
-| 🇫🇷 French | Français | fr |
-| 🇮🇹 Italian | Italiano | it |
-| 🇪🇸 Spanish | Español | es |
-| 🇵🇹 Portuguese (Portugal) | Português | pt |
-| 🇳🇱 Dutch | Nederlands | nl |
-| 🇷🇴 Romanian | Română | ro |
+| English | English | `en` |
+| French (France) | Français (France) | `fr` |
+| Italian | Italiano | `it` |
+| Spanish | Español | `es` |
+| Portuguese | Português | `pt` |
+| Dutch | Nederlands | `nl` |
+| Romanian | Română | `ro` |
+| German | Deutsch | `de` |
+| Polish | Polski | `pl` |
+| Russian | Русский | `ru` |
+| Ukrainian | Українська | `uk` |
+| Swedish | Svenska | `sv` |
+| Greek | Ελληνικά | `el` |
+| Turkish | Türkçe | `tr` |
+| Hungarian | Magyar | `hu` |
+| Finnish | Suomi | `fi` |
+| Czech | Čeština | `cs` |
+| Chinese (Simplified) | 简体中文 | `zh-CN` |
+| Japanese | 日本語 | `ja` |
+| Korean | 한국어 | `ko` |
+| Hindi | हिन्दी | `hi` |
+| Indonesian | Bahasa Indonesia | `id` |
+| Vietnamese | Tiếng Việt | `vi` |
+| Thai | ไทย | `th` |
+| Arabic | العربية | `ar` |
+| Hebrew | עברית | `he` |
+| Persian | فارسی | `fa` |
+| Esperanto | Esperanto | `eo` |
+| Latin | Latina | `la` |
+| Icelandic | Íslenska | `is` |
+| French (Canada) | Français (Canada) | `fr-CA` |
+| French (Belgium) | Français (Belgique) | `fr-BE` |
+| French (Switzerland) | Français (Suisse) | `fr-CH` |
+| French (Luxembourg) | Français (Luxembourg) | `fr-LU` |
+| Danish | Dansk | `da` |
+| Norwegian Bokmål | Norsk bokmål | `nb` |
+| Slovak | Slovenčina | `sk` |
+| Slovenian | Slovenščina | `sl` |
+| Bulgarian | Български | `bg` |
+| Croatian | Hrvatski | `hr` |
+| Serbian (Cyrillic) | Српски (ћирилица) | `sr-Cyrl` |
+| Estonian | Eesti | `et` |
+| Latvian | Latviešu | `lv` |
+| Lithuanian | Lietuvių | `lt` |
 
-- Reusable flag-based dropdown with native language names
+French (Belgium), French (Switzerland), and French (Luxembourg) reuse
+standard French interface wording; French (Canada) includes selected
+Canadian terminology. These are regional locale selections, not separate languages.
+
+#### Continental regional previews (11)
+
+| Language / locale | Native name | Code |
+| --- | --- | --- |
+| Breton | [β/FR] Brezhoneg | `br` |
+| Occitan | [β/FR] Occitan | `oc` |
+| Corsican | [β/FR] Corsu | `co` |
+| Basque | [β/FR] Euskara | `eu` |
+| Catalan | [β/FR] Català | `ca` |
+| Alsatian | [β/FR] Elsässisch | `gsw-FR` |
+| Arpitan (Franco-Provençal) | [β/FR] Arpitan | `frp` |
+| Picard | [β/FR] Picard | `pcd` |
+| Norman | [β/FR] Normaund | `und-x-normand` |
+| Gallo | [β/FR] Galo | `und-x-gallo` |
+| Walloon | [β/FR] Walon | `wa` |
+
+#### Overseas regional previews (8)
+
+| Language / locale | Native name | Code |
+| --- | --- | --- |
+| Guadeloupean Creole | [β/FR] Kréyòl Gwadloup | `gcf-GP` |
+| Martinican Creole | [β/FR] Kréyòl Matinik | `gcf-MQ` |
+| Réunion Creole | [β/FR] Kréol Rényon | `rcf` |
+| French Guianese Creole | [β/FR] Kréyòl Gwiyann | `gcr` |
+| Tahitian | [β/FR] Reo Tahiti | `ty` |
+| Wallisian | [β/FR] Fakaʻuvea | `wls` |
+| Futunan | [β/FR] Fakafutuna | `fud` |
+| Drehu | [β/FR] Drehu | `dhv` |
+
+**[β/FR]** identifies preliminary, partially translated interfaces with
+French fallback text and French calendars. Import, deletion, and other
+unreviewed instructions remain in French. See
+[regional translation notes](public/i18n/REGIONAL-TRANSLATIONS.md) for
+coverage and limitations. Private-use tags for Norman and Gallo identify
+application selections, not official ISO language identifiers.
+
+- Reusable searchable dropdown with native names, English names, and locale codes
+- Local flags or neutral code markers; no unofficial regional flags
 - Language selection available in the task overview, detail view, and task creation dialog
 - Shared language state across all three views
 - Locally stored flag graphics with license and attribution files
 - Type-safe language codes and validation of stored language preferences
-- Automatic update of the document language attribute
+- Automatic update of document language and text direction
+- Right-to-left layout support for Arabic, Hebrew, and Persian, with bidirectional text isolation
 
 - Switch languages dynamically without reloading the application
 - Automatically remember the selected language
@@ -312,7 +397,7 @@ The application supports seven interface languages:
 - Translated toast notifications
 - Translated confirmation dialogs
 - Translated routing warnings
-- Localized calendars and date pickers
+- Locale-specific calendars and date pickers for standard selections; French calendars in previews
 - Automated translation consistency checks
 
 User-entered task names and descriptions remain unchanged
@@ -330,7 +415,7 @@ dialog is also preserved during a language change.
 - Visual status and priority indicators
 - Hover effects for clickable task rows
 - Compact icon-only task action buttons with consistent sizing
-- Localized tooltips and accessible button names across all seven supported languages
+- Localized tooltips and accessible button names, with French fallback in experimental previews
 - Task description previews limited to three lines and a maximum width of 300 px
 - Long words wrap within description previews; full descriptions remain available when viewing or editing tasks
 - Toast notifications
@@ -397,20 +482,22 @@ application state, routing, and persistent storage.
 | JSON import validator | Validation of backup structure, task values, dates and unique IDs |
 | CSV export utility | Localized spreadsheet export, date formatting, quoting and formula-like value handling |
 | CSV import validator | Delimiter detection, quoted-cell parsing, localized headers, strict record validation, and duplicate ID detection |
-| CSV locale definitions | Stable localized CSV headers, priorities and statuses for all seven supported languages |
+| Language registry | Central type-safe registry of selectable locales, names, flags, and writing directions |
+| Calendar locale definitions | Centralized calendar labels and date-picker configuration |
+| CSV locale definitions | Stable localized CSV headers, priorities and statuses for all 63 locale options |
 | Filter toolbar stylesheet | Dedicated responsive styling for search and filter controls |
 | Application configuration | Global providers and library configuration |
 | Router configuration | Navigation and route handling |
 | Navigation guard | Protection against losing unsaved changes |
-| Translation resources | Seven JSON-based interface translations |
+| Translation resources | 63 JSON catalogs, including 19 experimental regional previews |
 | Flag assets | Local flag images and license information |
 | Unit tests | Verification of application functionality |
 | Translation tests | Verification of translation completeness and consistency |
 
 The shared LanguageService serves all instances of LanguageSelector.
 The service coordinates ngx-translate, PrimeNG calendar localization,
-LocalStorage persistence, and the HTML document language attribute.
-The previous English/French-only toggle has been removed.
+LocalStorage persistence, and the HTML document language and direction attributes.
+The searchable dropdown uses native names, English names, and locale codes. The central language registry, calendar definitions, and CSV locale definitions keep the application configuration aligned.
 
 The task overview uses Angular signals and computed values to derive
 the visible task list from the complete task list, search query,
@@ -436,7 +523,7 @@ its in-memory state. New task IDs are checked against existing IDs to
 avoid collisions with imported tasks. CSV import reuses the established
 JSON task-record validator after parsing the file and resolving localized
 column headers and enum values. The supported CSV locale definitions preserve
-compatibility with the published v1.7.0 export labels. CSV previews can
+compatibility with the published v1.7.0 export labels. Experimental regional CSV profiles may use French labels; canonical values remain accepted. CSV previews can
 only emit merge requests; full collection replacement is restricted to JSON.
 
 Flag graphics are included locally; see
@@ -450,24 +537,15 @@ Flag graphics are included locally; see
 todoapp-public/
 ├── public/
 │   ├── flags/
-│   │   ├── gb.png
-│   │   ├── fr.png
-│   │   ├── it.png
-│   │   ├── es.png
-│   │   ├── pt.png
-│   │   ├── nl.png
-│   │   ├── ro.png
+│   │   ├── 42 local PNG flag assets
 │   │   ├── APACHE-LICENSE.txt
 │   │   ├── NOTO-COPYRIGHT.txt
 │   │   └── README.txt
 │   └── i18n/
 │       ├── en.json
 │       ├── fr.json
-│       ├── it.json
-│       ├── es.json
-│       ├── pt.json
-│       ├── nl.json
-│       └── ro.json
+│       ├── ... (63 locale catalogs in total)
+│       └── REGIONAL-TRANSLATIONS.md
 ├── src/
 │   ├── app/
 │   │   ├── guards/
@@ -479,6 +557,8 @@ todoapp-public/
 │   │   │   ├── language-selector.css
 │   │   │   └── language-selector.spec.ts
 │   │   ├── services/
+│   │   │   ├── language-registry.ts
+│   │   │   ├── calendar-locales.ts
 │   │   │   ├── language.ts
 │   │   │   ├── language.spec.ts
 │   │   │   ├── task.ts
@@ -634,8 +714,10 @@ The translation tests verify:
 - Matching interpolation parameters
 - Availability of translation keys referenced by the application
 - Availability of dynamic task status and priority translations
+- CSV locale coverage and unambiguous CSV profiles across all 63 catalogs
+- Experimental regional content and visible fallback markers
 
-### Test Suite – Version 1.8.0
+### Test Suite – Version 1.10.0
 
 | Test suite | Number of tests |
 | --- | ---: |
@@ -649,16 +731,16 @@ The translation tests verify:
 | JSON backup serialization | 7 |
 | JSON import validation | 11 |
 | CSV export | 9 |
-| CSV import validation | 15 |
+| CSV import validation | 71 |
 | ThemeService | 12 |
-| LanguageService | 18 |
-| LanguageSelector | 6 |
+| LanguageService | 133 |
+| LanguageSelector | 13 |
 | UnsavedChangesGuard | 4 |
-| **Angular unit tests** | **256** |
-| Translation consistency | 5 |
-| **Total** | **261** |
+| **Angular unit tests** | **434** |
+| Translation consistency | 7 |
+| **Total** | **441** |
 
-The suite covers all seven supported languages, persistence of language
+The suite covers the registered locale options, persistence of language
 preferences, fallback behavior, calendar localization, native language
 names, local flag paths, accessible dropdown labels, and shared language
 state.
@@ -692,7 +774,7 @@ headers and values, UTF-8 BOM, semicolons, quoting, multiline content,
 formula-like text mitigation, optional fields, calendar dates and
 timestamped filenames.
 
-CSV import tests cover round-trips for all seven languages, both
+CSV import tests cover round-trips for all 63 CSV locales, both
 delimiters, reordered headers, optional values and local calendar dates,
 quoted multiline content, invalid or duplicate headers, malformed
 quoting and record sizes, invalid IDs and fields, leap days, duplicate
@@ -701,8 +783,8 @@ Integration tests verify merge-only previews, duplicate handling,
 rejection of invalid CSV files, cancellation, and protection during
 task editing or creation.
 
-The current suite contains 256 Angular unit tests across fifteen test
-files and 5 additional translation tests, for a total of 261
+The current suite contains 434 Angular unit tests across fifteen test
+files and 7 additional translation tests, for a total of 441
 automated tests.
 
 ### Testing History
@@ -718,6 +800,7 @@ automated tests.
 | v1.6.0 | 187 |
 | v1.7.0 | 241 |
 | v1.8.0 | 261 |
+| v1.10.0 | 441 |
 
 The expanded test suite helps prevent regressions and supports
 the continuous development of the application.
@@ -789,6 +872,30 @@ npx ng deploy --base-href=/todoapp-public/
 The compiled application is published to the gh-pages branch.
 
 ## 📋 Release History
+
+### v1.10.0 – European and Francophone Language Expansion
+
+This consolidated public release includes the global language expansion
+(developed as the v1.9.0 milestone), the French regional and Francophone
+expansion, and the second European language expansion.
+
+- Expand from 7 to 63 selectable language and locale options (44 standard selections and 19 experimental previews)
+- Add 23 global language options, including Esperanto and Latin
+- Add four French regional variants: Canada, Belgium, Switzerland, and Luxembourg
+- Add 11 continental and eight overseas regional previews with explicit [β/FR] markers
+- Add Danish, Norwegian Bokmål, Slovak, Slovenian, Bulgarian, Croatian, Serbian (Cyrillic), Estonian, Latvian, and Lithuanian
+- Search the language dropdown by native name, English name, or locale code
+- Introduce centralized language and calendar registries
+- Support right-to-left layouts for Arabic, Hebrew, and Persian
+- Use local flag assets and neutral language-code markers
+- Extend localized CSV export and import validation to all 63 registered locales
+- Retain compatibility with existing JSON backups and earlier CSV export labels
+- Document partial French fallback and linguistic review requirements for regional previews
+- Expand automated testing to 441 tests (434 Angular unit tests and 7 translation tests)
+
+The v1.9.0 global expansion was a development milestone, not a separate
+public release. Regional previews are not complete translations; their
+scope is documented in the regional translation notes.
 
 ### v1.8.0 – CSV Import and Validation
 
@@ -979,6 +1086,7 @@ for published versions.
 Potential future improvements include:
 
 - Task grouping
+- Native-speaker review and completion of regional language previews
 - Additional interface languages as needed
 - Further dashboard enhancements and optional visual reports
 - Task categories and tags

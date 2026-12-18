@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Tehtävienhallinta"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Nykyisen tehtävän tunnus URL-osoitteesta:",
+    "TITLE": "Tehtävän otsikko",
+    "DESCRIPTION": "Kuvaus",
+    "EMAIL": "Sähköposti",
+    "PRIORITY": "Prioriteetti",
+    "ASSIGNED_TO": "Osoita henkilölle",
+    "TASK_FROM": "Tilaaja",
+    "DUE_DATE": "Määräpäivä",
+    "STATUS": "Tila",
+    "ACTIONS": "Toiminnot",
+    "EMPTY": "Ei vielä tehtäviä.",
+    "ADD": "Lisää tehtävä",
+    "DETAILS": "Näytä tehtävän tiedot",
+    "EDIT": "Muokkaa",
+    "DELETE": "Poista",
+    "SAVE": "Tallenna",
+    "CANCEL": "Peruuta",
+    "REOPEN": "Avaa uudelleen",
+    "COMPLETE": "Merkitse valmiiksi",
+    "CREATE_NEW_TASK": "Luo uusi tehtävä"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Anna tehtävän otsikko",
+    "DESCRIPTION": "Anna kuvaus",
+    "EMAIL": "Anna sähköpostiosoite",
+    "NAME": "Anna nimi tai osasto",
+    "DATE": "Valitse päivämäärä"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Tehtävän otsikko on pakollinen.",
+    "EMAIL_REQUIRED": "Sähköpostiosoite on pakollinen.",
+    "EMAIL_INVALID": "Anna kelvollinen sähköpostiosoite."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Virheellinen tehtävätunnus",
+    "INVALID_ID_DETAIL": "URL-osoite ei sisällä kelvollista tehtävätunnusta.",
+    "NOT_FOUND": "Tehtävää ei löytynyt",
+    "INVALID_ENTRY": "Virheellinen syöte",
+    "CHECK_FIELDS": "Tarkista pakolliset kentät ja sähköpostiosoite.",
+    "EMPTY_TITLE": "Tehtävän otsikko ei saa olla tyhjä.",
+    "SUCCESS": "Onnistui",
+    "ADDED": "Tehtävä lisättiin.",
+    "SAVED": "Tallennettu",
+    "UPDATED": "Tehtävä päivitettiin.",
+    "COMPLETED": "Valmis",
+    "REOPENED": "Avattu uudelleen",
+    "COMPLETED_DETAIL": "Tehtävä merkittiin valmiiksi.",
+    "REOPENED_DETAIL": "Tehtävä avattiin uudelleen.",
+    "DELETED": "Poistettu",
+    "DELETED_DETAIL": "Tehtävä poistettiin.",
+    "NOT_FOUND_DETAIL": "Tehtävää tunnuksella {{id}} ei ole.",
+    "BULK_DELETED": "Poistettujen tehtävien määrä: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Joukkopoisto",
+    "YES": "Kyllä",
+    "NO": "Ei",
+    "BULK_DELETE_MESSAGE": "Haluatko varmasti poistaa valitut tehtävät ({{count}})?",
+    "DELETE_TASK": "Poista tehtävä",
+    "DELETE_TASK_MESSAGE": "Haluatko varmasti poistaa tämän tehtävän?",
+    "UNSAVED_CHANGES": "Tallentamattomat muutokset",
+    "UNSAVED_CHANGES_MESSAGE": "Sinulla on tallentamattomia muutoksia. Haluatko varmasti poistua sivulta?",
+    "LEAVE": "Poistu",
+    "STAY": "Jää"
+  },
+  "PRIORITY": {
+    "low": "Matala",
+    "medium": "Keskitaso",
+    "high": "Korkea"
+  },
+  "STATUS": {
+    "pending": "Odottaa",
+    "in_progress": "Käynnissä",
+    "completed": "Valmis"
+  },
+  "THEME": {
+    "LIGHT": "Vaalea tila",
+    "DARK": "Tumma tila"
+  },
+  "DETAIL": {
+    "BACK": "Takaisin tehtäväluetteloon",
+    "HEADING": "Tehtävän tiedot",
+    "EDIT": "Muokkaa tehtävää",
+    "ID": "Tehtävätunnus",
+    "ASSIGNED_TO": "Vastuuhenkilö",
+    "CREATION_DATE": "Luontipäivä",
+    "NO_DESCRIPTION": "Ei kuvausta.",
+    "DELETE": "Poista tehtävä",
+    "REOPEN": "Avaa tehtävä uudelleen",
+    "COMPLETE": "Merkitse tehtävä valmiiksi",
+    "SAVE": "Tallenna muutokset",
+    "PRIORITY": "Prioriteetti: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Sivua ei löytynyt",
+    "PAGE_NOT_FOUND_DETAIL": "Pyydettyä sivua ei ole. Sinut ohjattiin tehtäväluetteloon."
+  },
+  "LANGUAGE": {
+    "SELECT": "Valitse kieli"
+  },
+  "SEARCH": {
+    "LABEL": "Hae tehtäviä",
+    "PLACEHOLDER": "Hae otsikolla, kuvauksella, sähköpostilla tai henkilöllä…",
+    "CLEAR": "Tyhjennä haku",
+    "RESULT_COUNT": "{{visible}} / {{total}} tehtävää",
+    "NO_RESULTS": "Vastaavia tehtäviä ei löytynyt."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Kaikki tilat",
+    "ALL_PRIORITIES": "Kaikki prioriteetit",
+    "RESET": "Nollaa suodattimet",
+    "ALL_ASSIGNEES": "Kaikki vastuuhenkilöt",
+    "UNASSIGNED": "Ei osoitettu",
+    "ALL_REQUESTERS": "Kaikki tilaajat",
+    "NO_REQUESTER": "Ei tilaajaa",
+    "ALL_DATES": "Kaikki määräpäivät",
+    "OVERDUE": "Myöhässä (avoimet)",
+    "TODAY": "Määräpäivä tänään",
+    "NEXT_7_DAYS": "Seuraavat 7 päivää",
+    "NO_DUE_DATE": "Ei määräpäivää"
+  },
+  "DASHBOARD": {
+    "TITLE": "Tehtävien koontinäyttö",
+    "TOTAL": "Tehtäviä yhteensä",
+    "OVERDUE": "Myöhässä",
+    "COMPLETION_RATE": "Valmiusaste"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Vie JSON",
+    "EXPORT_READY": "Varmuuskopio valmis",
+    "EXPORT_DETAIL": "{{count}} tehtävää valmiina ladattavaksi.",
+    "EXPORT_ERROR": "Vienti epäonnistui",
+    "EXPORT_ERROR_DETAIL": "Varmuuskopiota ei voitu luoda. Tehtäviäsi ei muutettu.",
+    "IMPORT_JSON": "Tuo JSON",
+    "PREVIEW_TITLE": "Tuonnin esikatselu",
+    "MERGE_DESCRIPTION": "Lisää vain uusia tehtäviä. Olemassa olevat tunnukset ohitetaan; tehtäviä ei korvata.",
+    "PREVIEW_TOTAL": "Tehtävät tiedostossa",
+    "PREVIEW_NEW": "Uudet tehtävät",
+    "PREVIEW_EXISTING": "Olemassa olevat tunnukset (ohitettu)",
+    "NOTHING_NEW": "Ei uusia tuotavia tehtäviä.",
+    "CANCEL": "Peruuta",
+    "CONFIRM_IMPORT": "Tuo uudet tehtävät",
+    "IMPORT_ERROR": "Tuonti epäonnistui",
+    "IMPORT_READ_ERROR": "Tiedostoa ei voitu lukea.",
+    "IMPORT_TOO_LARGE": "Tiedosto ylittää 10 MiB.",
+    "IMPORT_FORMAT": "Virheellinen tai ei-tuettu TodoApp JSON-varmuuskopio.",
+    "IMPORT_RECORD": "Virheellinen tehtävä kohdassa {{row}}. Tehtäviä ei tuotu.",
+    "IMPORT_DUPLICATE": "Sama tunnus toistuu kohdassa {{row}}. Tehtäviä ei tuotu.",
+    "IMPORT_SUCCESS": "Tuonti valmis",
+    "IMPORT_DETAIL": "{{count}} uutta tehtävää tuotu.",
+    "IMPORT_STORAGE_ERROR": "Tehtäviä ei voitu tallentaa. Olemassa olevia tehtäviä ei muutettu.",
+    "REPLACE_ALL": "Korvaa kaikki tehtävät…",
+    "REPLACE_TITLE": "Palauta varmuuskopio",
+    "REPLACE_WARNING": "Kaikki nykyiset tehtävät korvataan tiedoston sisällöllä. Tiedostosta puuttuvat tehtävät poistetaan.",
+    "REPLACE_BACKUP_ADVICE": "Suosittelemme lataamaan nykyisistä tehtävistä JSON-varmuuskopion ennen jatkamista.",
+    "REPLACE_EMPTY_WARNING": "Varmuuskopio on tyhjä. Jatkaminen poistaa kaikki nykyiset tehtävät.",
+    "REPLACE_CURRENT": "Nykyiset tehtävät",
+    "REPLACE_AFTER": "Tehtävät palautuksen jälkeen",
+    "BACK_TO_PREVIEW": "Takaisin esikatseluun",
+    "CONFIRM_REPLACE": "Kyllä, korvaa kaikki tehtävät",
+    "REPLACE_SUCCESS": "Varmuuskopio palautettu",
+    "REPLACE_DETAIL": "{{count}} tehtävää palautettu.",
+    "EXPORT_CSV": "Vie CSV (kaikki tehtävät)",
+    "CSV_READY": "CSV-vienti valmis",
+    "CSV_DETAIL": "{{count}} tehtävää valmiina CSV-lataukseen.",
+    "CSV_ERROR_DETAIL": "CSV-tiedostoa ei voitu luoda. Tehtäviäsi ei muutettu.",
+    "IMPORT_CSV": "Tuo CSV",
+    "CSV_IMPORT_FORMAT": "Virheellinen tai ei-tuettu TodoApp CSV. Käytä kymmentä alkuperäistä sarakeotsikkoa ja kelvollisia CSV-lainausmerkkejä.",
+    "CSV_IMPORT_NOTE": "CSV-tuonti lisää vain uusia tunnuksia. Päivämäärät palautetaan paikallisina kalenteripäivinä; käytä JSON-muotoa täydelliseen palautukseen."
+  }
+}

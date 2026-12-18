@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Taskadministrilo"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Nuna taskidentigilo el la URL:",
+    "TITLE": "Taskotitolo",
+    "DESCRIPTION": "Priskribo",
+    "EMAIL": "Retpoŝto",
+    "PRIORITY": "Prioritato",
+    "ASSIGNED_TO": "Asigni al",
+    "TASK_FROM": "Petanto",
+    "DUE_DATE": "Limdato",
+    "STATUS": "Stato",
+    "ACTIONS": "Agoj",
+    "EMPTY": "Ankoraŭ ne estas taskoj.",
+    "ADD": "Aldoni taskon",
+    "DETAILS": "Vidi taskodetalojn",
+    "EDIT": "Redakti",
+    "DELETE": "Forigi",
+    "SAVE": "Konservi",
+    "CANCEL": "Nuligi",
+    "REOPEN": "Remalfermi",
+    "COMPLETE": "Fini",
+    "CREATE_NEW_TASK": "Krei novan taskon"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Enigu taskotitolon",
+    "DESCRIPTION": "Enigu priskribon",
+    "EMAIL": "Enigu retpoŝtadreson",
+    "NAME": "Enigu nomon aŭ fakon",
+    "DATE": "Elektu daton"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Taskotitolo estas deviga.",
+    "EMAIL_REQUIRED": "Retpoŝtadreso estas deviga.",
+    "EMAIL_INVALID": "Bonvolu enigi validan retpoŝtadreson."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Nevalida taskidentigilo",
+    "INVALID_ID_DETAIL": "La URL ne enhavas validan taskidentigilon.",
+    "NOT_FOUND": "Tasko ne trovita",
+    "INVALID_ENTRY": "Nevalida enigo",
+    "CHECK_FIELDS": "Kontrolu la devigajn kampojn kaj la retpoŝtadreson.",
+    "EMPTY_TITLE": "La taskotitolo ne rajtas esti malplena.",
+    "SUCCESS": "Sukceso",
+    "ADDED": "Tasko aldonita.",
+    "SAVED": "Konservita",
+    "UPDATED": "Tasko ĝisdatigita.",
+    "COMPLETED": "Finita",
+    "REOPENED": "Remalfermita",
+    "COMPLETED_DETAIL": "La tasko estas finita.",
+    "REOPENED_DETAIL": "La tasko estis remalfermita.",
+    "DELETED": "Forigita",
+    "DELETED_DETAIL": "La tasko estis forigita.",
+    "NOT_FOUND_DETAIL": "Neniu tasko kun ID {{id}} ekzistas.",
+    "BULK_DELETED": "Nombro de forigitaj taskoj: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Grupa forigo",
+    "YES": "Jes",
+    "NO": "Ne",
+    "BULK_DELETE_MESSAGE": "Ĉu vi vere volas forigi la elektitajn taskojn ({{count}})?",
+    "DELETE_TASK": "Forigi taskon",
+    "DELETE_TASK_MESSAGE": "Ĉu vi certas, ke vi volas forigi ĉi tiun taskon?",
+    "UNSAVED_CHANGES": "Nekonservitaj ŝanĝoj",
+    "UNSAVED_CHANGES_MESSAGE": "Vi havas nekonservitajn ŝanĝojn. Ĉu vi certas, ke vi volas forlasi ĉi tiun paĝon?",
+    "LEAVE": "Forlasi",
+    "STAY": "Resti"
+  },
+  "PRIORITY": {
+    "low": "Malalta",
+    "medium": "Meza",
+    "high": "Alta"
+  },
+  "STATUS": {
+    "pending": "Atendanta",
+    "in_progress": "En progreso",
+    "completed": "Finita"
+  },
+  "THEME": {
+    "LIGHT": "Hela reĝimo",
+    "DARK": "Malhela reĝimo"
+  },
+  "DETAIL": {
+    "BACK": "Reen al la taskolisto",
+    "HEADING": "Taskodetaloj",
+    "EDIT": "Redakti taskon",
+    "ID": "Taskidentigilo",
+    "ASSIGNED_TO": "Asignita al",
+    "CREATION_DATE": "Kreodato",
+    "NO_DESCRIPTION": "Neniu priskribo disponebla.",
+    "DELETE": "Forigi taskon",
+    "REOPEN": "Remalfermi taskon",
+    "COMPLETE": "Fini taskon",
+    "SAVE": "Konservi ŝanĝojn",
+    "PRIORITY": "Prioritato: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Paĝo ne trovita",
+    "PAGE_NOT_FOUND_DETAIL": "La petita paĝo ne ekzistas. Vi estis redirektita al la taskolisto."
+  },
+  "LANGUAGE": {
+    "SELECT": "Elektu lingvon"
+  },
+  "SEARCH": {
+    "LABEL": "Serĉi taskojn",
+    "PLACEHOLDER": "Serĉu titolon, priskribon, retpoŝton aŭ personojn…",
+    "CLEAR": "Forviŝi serĉon",
+    "RESULT_COUNT": "{{visible}} el {{total}} taskoj",
+    "NO_RESULTS": "Neniuj kongruaj taskoj trovitaj."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Ĉiuj statoj",
+    "ALL_PRIORITIES": "Ĉiuj prioritatoj",
+    "RESET": "Restarigi filtrilojn",
+    "ALL_ASSIGNEES": "Ĉiuj asignitoj",
+    "UNASSIGNED": "Neasignita",
+    "ALL_REQUESTERS": "Ĉiuj petantoj",
+    "NO_REQUESTER": "Neniu petanto",
+    "ALL_DATES": "Ĉiuj limdatoj",
+    "OVERDUE": "Malfruaj (malfermitaj taskoj)",
+    "TODAY": "Limdato hodiaŭ",
+    "NEXT_7_DAYS": "Sekvaj 7 tagoj",
+    "NO_DUE_DATE": "Sen limdato"
+  },
+  "DASHBOARD": {
+    "TITLE": "Taskopanelo",
+    "TOTAL": "Entute taskoj",
+    "OVERDUE": "Malfruaj",
+    "COMPLETION_RATE": "Finprocento"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Eksporti JSON",
+    "EXPORT_READY": "Sekurkopio preta",
+    "EXPORT_DETAIL": "{{count}} taskoj pretaj por elŝuto.",
+    "EXPORT_ERROR": "Eksporto malsukcesis",
+    "EXPORT_ERROR_DETAIL": "La sekurkopio ne povis esti preparita. Viaj taskoj ne ŝanĝiĝis.",
+    "IMPORT_JSON": "Importi JSON",
+    "PREVIEW_TITLE": "Importa antaŭrigardo",
+    "MERGE_DESCRIPTION": "Aldonu nur novajn taskojn. Ekzistantaj identigiloj estos preterlasitaj; ekzistantaj taskoj ne estos anstataŭigitaj.",
+    "PREVIEW_TOTAL": "Taskoj en dosiero",
+    "PREVIEW_NEW": "Novaj taskoj",
+    "PREVIEW_EXISTING": "Ekzistantaj identigiloj (preterlasitaj)",
+    "NOTHING_NEW": "Neniuj novaj taskoj por importi.",
+    "CANCEL": "Nuligi",
+    "CONFIRM_IMPORT": "Importi novajn taskojn",
+    "IMPORT_ERROR": "Importo malsukcesis",
+    "IMPORT_READ_ERROR": "La dosiero ne povis esti legita.",
+    "IMPORT_TOO_LARGE": "La dosiero superas 10 MiB.",
+    "IMPORT_FORMAT": "Nevalida aŭ nesubtenata JSON-sekurkopio de TodoApp.",
+    "IMPORT_RECORD": "Nevalida tasko ĉe pozicio {{row}}. Neniuj taskoj importitaj.",
+    "IMPORT_DUPLICATE": "Duobla identigilo ĉe pozicio {{row}} en la dosiero. Neniuj taskoj importitaj.",
+    "IMPORT_SUCCESS": "Importo finita",
+    "IMPORT_DETAIL": "{{count}} novaj taskoj importitaj.",
+    "IMPORT_STORAGE_ERROR": "La taskoj ne povis esti konservitaj. Ekzistantaj taskoj ne ŝanĝiĝis.",
+    "REPLACE_ALL": "Anstataŭigi ĉiujn taskojn…",
+    "REPLACE_TITLE": "Restarigi sekurkopion",
+    "REPLACE_WARNING": "Ĉiuj nunaj taskoj estos anstataŭigitaj per la dosierenhavo. Taskoj mankantaj en la dosiero estos forigitaj.",
+    "REPLACE_BACKUP_ADVICE": "Ni rekomendas elŝuti JSON-sekurkopion de viaj nunaj taskoj antaŭ ol daŭrigi.",
+    "REPLACE_EMPTY_WARNING": "Ĉi tiu sekurkopio estas malplena. Daŭrigo forigos ĉiujn nunajn taskojn.",
+    "REPLACE_CURRENT": "Nunaj taskoj",
+    "REPLACE_AFTER": "Taskoj post restarigo",
+    "BACK_TO_PREVIEW": "Reen al antaŭrigardo",
+    "CONFIRM_REPLACE": "Jes, anstataŭigi ĉiujn taskojn",
+    "REPLACE_SUCCESS": "Sekurkopio restarigita",
+    "REPLACE_DETAIL": "{{count}} taskoj restarigitaj.",
+    "EXPORT_CSV": "Eksporti CSV (ĉiuj taskoj)",
+    "CSV_READY": "CSV-eksporto preta",
+    "CSV_DETAIL": "{{count}} taskoj pretaj por CSV-elŝuto.",
+    "CSV_ERROR_DETAIL": "La CSV-dosiero ne povis esti preparita. Viaj taskoj ne ŝanĝiĝis.",
+    "IMPORT_CSV": "Importi CSV",
+    "CSV_IMPORT_FORMAT": "Nevalida aŭ nesubtenata TodoApp CSV. Uzu la dek originalajn kolumnotitolojn kaj validajn CSV-citilojn.",
+    "CSV_IMPORT_NOTE": "CSV-importo aldonas nur novajn identigilojn. Datoj estas restarigataj kiel lokaj kalendaraj tagoj; uzu JSON por plena restarigo."
+  }
+}

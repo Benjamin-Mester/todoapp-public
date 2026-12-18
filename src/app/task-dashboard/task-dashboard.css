@@ -3,7 +3,7 @@
 .dashboard-heading { margin: 0; font-size: 1rem; }
 .dashboard-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; padding: .35rem; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
 .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .6rem; margin-top: .75rem; }
-.dashboard-card { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding: .65rem; min-width: 0; border-radius: .5rem; border: 1px solid var(--p-content-border-color, #64748b55); background: var(--p-content-background, transparent); color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.dashboard-card { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding: .65rem; min-width: 0; border-radius: .5rem; border: 1px solid var(--p-content-border-color, #64748b55); background: var(--p-content-background, transparent); color: inherit; font: inherit; text-align: start; cursor: pointer; overflow-wrap: anywhere; }
 .dashboard-card:not(:disabled):hover, .dashboard-card[aria-pressed="true"] { border-color: var(--p-primary-color, #059669); }
 .dashboard-card[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--p-primary-color, #059669); }
 button:focus-visible { outline: 2px solid var(--p-primary-color, #059669); outline-offset: 2px; }
