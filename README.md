@@ -1,11 +1,11 @@
 # TodoApp
 
-![Version](https://img.shields.io/badge/version-1.7.0-blue)
+![Version](https://img.shields.io/badge/version-1.8.0-blue)
 ![Angular](https://img.shields.io/badge/Angular-20-DD0031)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6)
 ![PrimeNG](https://img.shields.io/badge/PrimeNG-20-green)
 ![Languages](https://img.shields.io/badge/languages-7-blue)
-![Tests](https://img.shields.io/badge/tests-241-brightgreen)
+![Tests](https://img.shields.io/badge/tests-261-brightgreen)
 
 A modern multilingual task management application built with
 **Angular, TypeScript, and PrimeNG**.
@@ -55,6 +55,7 @@ browser; no server or account is required.
 | Import JSON | Preview a backup and add new tasks without overwriting existing IDs |
 | Replace all tasks | Restore the entire collection from a validated backup after a separate confirmation |
 | Export CSV (all tasks) | Download the complete task collection for spreadsheet-based reporting and analysis |
+| Import CSV | Validate a local CSV file, preview its tasks, and add new IDs without overwriting existing tasks |
 
 #### JSON Backup Export
 
@@ -79,7 +80,7 @@ browser; no server or account is required.
 
 #### Full Backup Restoration
 
-For a complete restoration, select **Replace all tasks…** in the import
+For a complete restoration, select **Replace all tasks…** in the JSON import
 preview. A separate confirmation displays the current and replacement
 task counts and warns about data loss.
 
@@ -110,10 +111,42 @@ is optional and is not automatically performed.
 
 If Excel does not automatically separate the columns, import the file
 using **Data → From Text/CSV**, choosing UTF-8 and a semicolon delimiter.
-CSV is intended for analysis and reporting, not as a lossless backup:
-date fields are exported without times, spreadsheet applications may
-interpret values automatically, and formula-like text may be prefixed.
-Use JSON for backup and restoration.
+CSV can also be imported back into TodoApp, but it is not a lossless
+backup: date fields are exported without times, spreadsheet applications
+may interpret values automatically, and formula-like text may be prefixed.
+Use JSON for faithful backup and full restoration.
+
+#### CSV Import and Validation
+
+- Select a local UTF-8 CSV file (maximum 10 MiB)
+- Accept comma or semicolon delimiters, with or without a UTF-8 BOM
+- Read quoted and unquoted cells, escaped double quotes, multiline descriptions, and CRLF or LF line endings
+- Recognize the ten published column headers in any order in each of the seven supported languages
+- Accept localized status and priority labels from the header language or canonical enum values
+- Validate required fields, email addresses, task status, priority, positive safe integer IDs, and calendar dates
+- Accept dates in YYYY-MM-DD or unambiguous dotted day-month-year format; restore them as local calendar days
+- Support optional assignee and requester fields, empty due dates, and header-only files
+- Reject missing, unknown or duplicate headers, malformed rows, invalid values and duplicate IDs within the file
+- Validate the complete file before offering an import; do not partially import invalid files
+- Preview total tasks, new IDs, and IDs already present
+- Merge new IDs only after confirmation; skip existing IDs without overwriting their data
+- Update the task overview and dashboard after successful import
+
+Use the ten-column structure produced by TodoApp's CSV export when
+preparing a file for import. Keep all column headers in one supported
+language; their order may be changed. Preserve task IDs as plain decimal
+integers without scientific notation or leading zeros. Ambiguous dates
+such as slash-separated dates are rejected. Spreadsheet-safe apostrophes
+are retained as literal text when importing CSV.
+
+**Important:** CSV import is merge-only. The full replacement option is
+available exclusively for JSON backups. CSV imports do not restore
+original creation-time or due-time information.
+
+#### Transfer Toolbar
+
+- Group the four buttons in the order Export JSON, Import JSON, Export CSV, Import CSV
+- Use outlined buttons with high-contrast labels and icons in light and dark mode
 
 All transfer buttons, messages, and confirmation dialogs support the
 seven interface languages. Import and export are disabled during
@@ -339,7 +372,7 @@ application state, routing, and persistent storage.
 | App | Root component, language initialization and router outlet |
 | TaskManagerComponent | Task overview, modal task creation, reactive search, filtering, sorting, dashboard integration, and management |
 | TaskDashboard | Reusable standalone dashboard with reactive statistics and interactive filter shortcuts |
-| TaskTransfer | Reusable standalone transfer controls, JSON import preview, replacement confirmation, and JSON/CSV export |
+| TaskTransfer | Reusable standalone transfer controls, JSON/CSV import preview and export, plus JSON-only replacement confirmation |
 | TaskDetail | Dedicated task detail and editing view |
 | LanguageSelector | Reusable language dropdown with flags and native names |
 
@@ -363,6 +396,8 @@ application state, routing, and persistent storage.
 | JSON backup utility | Versioned backup serialization and timestamped JSON filenames |
 | JSON import validator | Validation of backup structure, task values, dates and unique IDs |
 | CSV export utility | Localized spreadsheet export, date formatting, quoting and formula-like value handling |
+| CSV import validator | Delimiter detection, quoted-cell parsing, localized headers, strict record validation, and duplicate ID detection |
+| CSV locale definitions | Stable localized CSV headers, priorities and statuses for all seven supported languages |
 | Filter toolbar stylesheet | Dedicated responsive styling for search and filter controls |
 | Application configuration | Global providers and library configuration |
 | Router configuration | Navigation and route handling |
@@ -398,7 +433,11 @@ The JSON and CSV utilities are independent of Angular components, and
 TaskFileDownload handles browser download requests. The task service
 writes imported or restored collections to LocalStorage before updating
 its in-memory state. New task IDs are checked against existing IDs to
-avoid collisions with imported tasks.
+avoid collisions with imported tasks. CSV import reuses the established
+JSON task-record validator after parsing the file and resolving localized
+column headers and enum values. The supported CSV locale definitions preserve
+compatibility with the published v1.7.0 export labels. CSV previews can
+only emit merge requests; full collection replacement is restricted to JSON.
 
 Flag graphics are included locally; see
 [flag attribution](public/flags/README.txt),
@@ -476,7 +515,10 @@ todoapp-public/
 │   │   │   ├── task-import-validator.ts
 │   │   │   ├── task-import-validator.spec.ts
 │   │   │   ├── task-csv.ts
-│   │   │   └── task-csv.spec.ts
+│   │   │   ├── task-csv.spec.ts
+│   │   │   ├── task-csv-import-validator.ts
+│   │   │   ├── task-csv-import-validator.spec.ts
+│   │   │   └── task-csv-locales.ts
 │   │   ├── todo/
 │   │   ├── app.ts
 │   │   ├── app.html
@@ -567,7 +609,7 @@ The application includes automated tests for services,
 components, routing, navigation guards, language management,
 theme management, search, filtering, sorting, dashboard statistics and
 integration, JSON backup serialization, import validation, restoration,
-CSV export, and translation resources.
+CSV export and import validation, and translation resources.
 
 ### Angular Unit Tests
 
@@ -593,12 +635,12 @@ The translation tests verify:
 - Availability of translation keys referenced by the application
 - Availability of dynamic task status and priority translations
 
-### Test Suite – Version 1.7.0
+### Test Suite – Version 1.8.0
 
 | Test suite | Number of tests |
 | --- | ---: |
 | App and routing | 4 |
-| TaskManagerComponent | 67 |
+| TaskManagerComponent | 72 |
 | Task dashboard statistics | 6 |
 | Task filtering utilities | 22 |
 | Task sorting utilities | 8 |
@@ -607,13 +649,14 @@ The translation tests verify:
 | JSON backup serialization | 7 |
 | JSON import validation | 11 |
 | CSV export | 9 |
+| CSV import validation | 15 |
 | ThemeService | 12 |
 | LanguageService | 18 |
 | LanguageSelector | 6 |
 | UnsavedChangesGuard | 4 |
-| **Angular unit tests** | **236** |
+| **Angular unit tests** | **256** |
 | Translation consistency | 5 |
-| **Total** | **241** |
+| **Total** | **261** |
 
 The suite covers all seven supported languages, persistence of language
 preferences, fallback behavior, calendar localization, native language
@@ -649,8 +692,17 @@ headers and values, UTF-8 BOM, semicolons, quoting, multiline content,
 formula-like text mitigation, optional fields, calendar dates and
 timestamped filenames.
 
-The current suite contains 236 Angular unit tests across fourteen test
-files and 5 additional translation tests, for a total of 241
+CSV import tests cover round-trips for all seven languages, both
+delimiters, reordered headers, optional values and local calendar dates,
+quoted multiline content, invalid or duplicate headers, malformed
+quoting and record sizes, invalid IDs and fields, leap days, duplicate
+IDs, complete-file rejection, and literal apostrophe preservation.
+Integration tests verify merge-only previews, duplicate handling,
+rejection of invalid CSV files, cancellation, and protection during
+task editing or creation.
+
+The current suite contains 256 Angular unit tests across fifteen test
+files and 5 additional translation tests, for a total of 261
 automated tests.
 
 ### Testing History
@@ -665,6 +717,7 @@ automated tests.
 | v1.5.0 | 172 |
 | v1.6.0 | 187 |
 | v1.7.0 | 241 |
+| v1.8.0 | 261 |
 
 The expanded test suite helps prevent regressions and supports
 the continuous development of the application.
@@ -711,8 +764,10 @@ preferences locally.
 JSON backup export and import allow users to transfer tasks manually
 between browsers or devices. JSON backups contain task data, not theme
 or language settings. Backup files may contain personal information
-such as names and email addresses; store them securely. CSV exports
-are for spreadsheet use rather than restoration.
+such as names and email addresses; store them securely. CSV files can
+be used for spreadsheet reporting and non-destructive task imports,
+but they are not lossless backups. Only JSON supports complete backup
+restoration.
 
 The application also supports the migration of older task data
 containing object-based assignment and task-origin values
@@ -734,6 +789,24 @@ npx ng deploy --base-href=/todoapp-public/
 The compiled application is published to the gh-pages branch.
 
 ## 📋 Release History
+
+### v1.8.0 – CSV Import and Validation
+
+- Dedicated CSV import and validation, integrated with the existing task transfer workflow
+- Support comma and semicolon delimiters, UTF-8 BOM, escaped quotes, and multiline descriptions
+- Recognize the published CSV headers and localized task values in all seven supported languages
+- Allow reordered columns and validate all ten required headers
+- Strict validation of task IDs, required fields, email addresses, dates, status, and priority
+- Reject malformed files and duplicate IDs before importing any tasks
+- Restore valid CSV dates as local calendar days
+- Preview new and existing task IDs, merge after confirmation, and skip existing IDs
+- Restrict full backup restoration to JSON imports
+- Preserve the existing safeguards against transfers during unsaved edits
+- Reorder the transfer toolbar to group JSON and CSV actions with improved button contrast
+- Dedicated CSV import validator and locale definitions; no additional npm dependencies required
+- 20 additional Angular unit tests: 15 validator tests and 5 task manager integration tests
+- A total of 261 automated tests (256 Angular unit tests and 5 translation tests)
+- Continued use of Angular 20
 
 ### v1.7.0 – Task Import and Export
 

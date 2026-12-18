@@ -168,6 +168,9 @@
     "EXPORT_CSV": "Export CSV (all tasks)",
     "CSV_READY": "CSV export prepared",
     "CSV_DETAIL": "{{count}} tasks prepared for CSV download.",
-    "CSV_ERROR_DETAIL": "The CSV file could not be prepared. Your tasks have not been changed."
+    "CSV_ERROR_DETAIL": "The CSV file could not be prepared. Your tasks have not been changed.",
+    "IMPORT_CSV": "Import CSV",
+    "CSV_IMPORT_FORMAT": "Invalid or unsupported TodoApp CSV. Use the ten original column headers and valid CSV quoting.",
+    "CSV_IMPORT_NOTE": "CSV imports add new IDs only. Date fields are restored as local calendar dates; use JSON for full backup restoration."
   }
 }

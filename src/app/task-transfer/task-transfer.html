@@ -1,40 +1,74 @@
 <div class="flex flex-wrap items-center gap-2">
-<p-button
-  data-testid="export-json"
-  type="button"
-  [label]="'TRANSFER.EXPORT_JSON' | translate"
-  icon="pi pi-download"
-  severity="secondary"
-  [outlined]="true"
-  [disabled]="disabled()"
-  (onClick)="exportJson()">
-</p-button>
 
+  <!-- JSON EXPORT -->
   <p-button
-    data-testid="export-csv"
+    data-testid="export-json"
     type="button"
-    [label]="'TRANSFER.EXPORT_CSV' | translate"
-    icon="pi pi-file-excel"
-    severity="secondary"
+    [label]="'TRANSFER.EXPORT_JSON' | translate"
+    icon="pi pi-download"
+    severity="contrast"
     [outlined]="true"
     [disabled]="disabled()"
-    (onClick)="exportCsv()">
+    (onClick)="exportJson()">
   </p-button>
 
-  <input #jsonFile type="file" accept=".json,application/json" hidden
+  <!-- JSON IMPORT -->
+  <input
+    #jsonFile
+    type="file"
+    accept=".json,application/json"
+    hidden
     (change)="onJsonSelected(jsonFile)">
+
   <p-button
     data-testid="import-json"
     type="button"
     [label]="'TRANSFER.IMPORT_JSON' | translate"
     icon="pi pi-upload"
-    severity="secondary"
+    severity="contrast"
     [outlined]="true"
     [loading]="reading()"
     [disabled]="disabled() || reading()"
     (onClick)="jsonFile.click()">
   </p-button>
+
+  <!-- CSV EXPORT -->
+  <p-button
+    data-testid="export-csv"
+    type="button"
+    [label]="'TRANSFER.EXPORT_CSV' | translate"
+    icon="pi pi-file-excel"
+    severity="contrast"
+    [outlined]="true"
+    [disabled]="disabled()"
+    (onClick)="exportCsv()">
+  </p-button>
+
+  <!-- CSV IMPORT -->
+  <input
+    #csvFile
+    type="file"
+    accept=".csv,text/csv"
+    hidden
+    (change)="onCsvSelected(csvFile)">
+
+  <p-button
+    data-testid="import-csv"
+    type="button"
+    [label]="'TRANSFER.IMPORT_CSV' | translate"
+    icon="pi pi-upload"
+    severity="contrast"
+    [outlined]="true"
+    [loading]="reading()"
+    [disabled]="disabled() || reading()"
+    (onClick)="csvFile.click()">
+  </p-button>
+
 </div>
+
+<!-- =========================================================
+     IMPORT PREVIEW AND BACKUP RESTORATION
+     ========================================================= -->
 
 <p-dialog
   [header]="(replacementPending() ? 'TRANSFER.REPLACE_TITLE' : 'TRANSFER.PREVIEW_TITLE') | translate"
@@ -44,61 +78,139 @@
   [draggable]="false"
   [resizable]="false"
   [style]="{ width: '32rem', maxWidth: '95vw' }">
+
   @if (preview(); as imported) {
+
     @if (replacementPending()) {
+
       <div role="alert" class="border border-red-500 rounded p-3 mb-4">
-        <p class="font-semibold">{{ 'TRANSFER.REPLACE_WARNING' | translate }}</p>
-        <p class="mt-2">{{ 'TRANSFER.REPLACE_BACKUP_ADVICE' | translate }}</p>
+
+        <p class="font-semibold">
+          {{ 'TRANSFER.REPLACE_WARNING' | translate }}
+        </p>
+
+        <p class="mt-2">
+          {{ 'TRANSFER.REPLACE_BACKUP_ADVICE' | translate }}
+        </p>
+
         @if (imported.length === 0) {
-          <p class="font-semibold mt-2">{{ 'TRANSFER.REPLACE_EMPTY_WARNING' | translate }}</p>
+
+          <p class="font-semibold mt-2">
+            {{ 'TRANSFER.REPLACE_EMPTY_WARNING' | translate }}
+          </p>
+
         }
+
       </div>
+
       <dl class="grid grid-cols-2 gap-3 my-4">
+
         <dt>{{ 'TRANSFER.REPLACE_CURRENT' | translate }}</dt>
         <dd>{{ tasks().length }}</dd>
+
         <dt>{{ 'TRANSFER.REPLACE_AFTER' | translate }}</dt>
         <dd>{{ imported.length }}</dd>
+
       </dl>
-      <p-button type="button" severity="secondary" icon="pi pi-download" [outlined]="true"
-        [label]="'TRANSFER.EXPORT_JSON' | translate" [disabled]="disabled()"
+
+      <p-button
+        type="button"
+        severity="secondary"
+        icon="pi pi-download"
+        [outlined]="true"
+        [label]="'TRANSFER.EXPORT_JSON' | translate"
+        [disabled]="disabled()"
         (onClick)="exportJson()">
       </p-button>
+
       <div class="flex flex-wrap justify-end gap-2 mt-4">
-        <p-button type="button" severity="secondary"
-          [label]="'TRANSFER.BACK_TO_PREVIEW' | translate" (onClick)="cancelReplacement()">
+
+        <p-button
+          type="button"
+          severity="secondary"
+          [label]="'TRANSFER.BACK_TO_PREVIEW' | translate"
+          (onClick)="cancelReplacement()">
         </p-button>
-        <p-button data-testid="confirm-json-replace" type="button" severity="danger"
-          icon="pi pi-exclamation-triangle" [label]="'TRANSFER.CONFIRM_REPLACE' | translate"
-          [disabled]="disabled()" (onClick)="confirmReplacement()">
+
+        <p-button
+          data-testid="confirm-json-replace"
+          type="button"
+          severity="danger"
+          icon="pi pi-exclamation-triangle"
+          [label]="'TRANSFER.CONFIRM_REPLACE' | translate"
+          [disabled]="disabled()"
+          (onClick)="confirmReplacement()">
         </p-button>
+
       </div>
+
     } @else {
+
       <p>{{ 'TRANSFER.MERGE_DESCRIPTION' | translate }}</p>
+
+      @if (previewFormat() === 'csv') {
+
+        <p class="mt-2 text-sm">
+          {{ 'TRANSFER.CSV_IMPORT_NOTE' | translate }}
+        </p>
+
+      }
+
       <dl class="grid grid-cols-2 gap-3 my-4">
+
         <dt>{{ 'TRANSFER.PREVIEW_TOTAL' | translate }}</dt>
         <dd data-testid="import-total">{{ imported.length }}</dd>
+
         <dt>{{ 'TRANSFER.PREVIEW_NEW' | translate }}</dt>
         <dd data-testid="import-new">{{ newCount() }}</dd>
+
         <dt>{{ 'TRANSFER.PREVIEW_EXISTING' | translate }}</dt>
         <dd data-testid="import-existing">{{ duplicateCount() }}</dd>
+
       </dl>
+
       @if (newCount() === 0) {
+
         <p>{{ 'TRANSFER.NOTHING_NEW' | translate }}</p>
+
       }
+
       <div class="flex flex-wrap justify-end gap-2 mt-4">
-        <p-button type="button" severity="secondary" [label]="'TRANSFER.CANCEL' | translate"
+
+        <p-button
+          type="button"
+          severity="secondary"
+          [label]="'TRANSFER.CANCEL' | translate"
           (onClick)="closePreview()">
         </p-button>
-        <p-button data-testid="request-json-replace" type="button" severity="danger" [outlined]="true"
-          [label]="'TRANSFER.REPLACE_ALL' | translate" [disabled]="disabled()"
-          (onClick)="requestReplacement()">
-        </p-button>
-        <p-button data-testid="confirm-json-import" type="button" icon="pi pi-check"
+
+        @if (previewFormat() === 'json') {
+
+          <p-button
+            data-testid="request-json-replace"
+            type="button"
+            severity="danger"
+            [outlined]="true"
+            [label]="'TRANSFER.REPLACE_ALL' | translate"
+            [disabled]="disabled()"
+            (onClick)="requestReplacement()">
+          </p-button>
+
+        }
+
+        <p-button
+          data-testid="confirm-json-import"
+          type="button"
+          icon="pi pi-check"
           [label]="'TRANSFER.CONFIRM_IMPORT' | translate"
           [disabled]="disabled() || newCount() === 0"
           (onClick)="confirmImport()">
         </p-button>
+
       </div>
+
     }
+
   }
+
 </p-dialog>

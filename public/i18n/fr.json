@@ -168,6 +168,9 @@
     "EXPORT_CSV": "Exporter en CSV (toutes les tâches)",
     "CSV_READY": "Exportation CSV préparée",
     "CSV_DETAIL": "{{count}} tâches préparées pour le téléchargement CSV.",
-    "CSV_ERROR_DETAIL": "Impossible de préparer le fichier CSV. Vos tâches n’ont pas été modifiées."
+    "CSV_ERROR_DETAIL": "Impossible de préparer le fichier CSV. Vos tâches n’ont pas été modifiées.",
+    "IMPORT_CSV": "Importer CSV",
+    "CSV_IMPORT_FORMAT": "CSV TodoApp invalide ou non pris en charge. Utilisez les dix en-têtes d’origine et des guillemets CSV valides.",
+    "CSV_IMPORT_NOTE": "Les imports CSV ajoutent uniquement de nouveaux identifiants. Les dates sont restaurées selon le calendrier local ; utilisez JSON pour une restauration complète."
   }
 }
