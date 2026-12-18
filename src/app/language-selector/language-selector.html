@@ -6,23 +6,35 @@
   optionLabel="name"
   optionValue="code"
   [ariaLabel]="'LANGUAGE.SELECT' | translate"
+  [filter]="true"
+  filterBy="name,englishName,code"
+  [filterPlaceholder]="'LANGUAGE.SELECT' | translate"
+  scrollHeight="18rem"
   [checkmark]="true"
   [showClear]="false"
-  [style]="{ width: '11rem', maxWidth: '100%' }">
+  [style]="{ width: '13rem', maxWidth: '100%' }">
 
   <ng-template #selectedItem let-option>
     @if (option) {
       <span class="language-option">
-        <img class="language-flag" [src]="option.flag" alt="" aria-hidden="true">
-        <span [attr.lang]="option.code">{{ option.name }}</span>
+        @if (option.flag) {
+          <img class="language-flag" [src]="option.flag" alt="" aria-hidden="true">
+        } @else {
+          <span class="language-code" aria-hidden="true">{{ option.badge || option.code.split("-")[0].toUpperCase() }}</span>
+        }
+        <bdi [attr.lang]="option.code" [attr.title]="option.name">{{ option.name }}</bdi>
       </span>
     }
   </ng-template>
 
   <ng-template #item let-option>
     <span class="language-option">
-      <img class="language-flag" [src]="option.flag" alt="" aria-hidden="true">
-      <span [attr.lang]="option.code">{{ option.name }}</span>
+      @if (option.flag) {
+        <img class="language-flag" [src]="option.flag" alt="" aria-hidden="true">
+      } @else {
+        <span class="language-code" aria-hidden="true">{{ option.badge || option.code.split("-")[0].toUpperCase() }}</span>
+      }
+      <bdi [attr.lang]="option.code" [attr.title]="option.name">{{ option.name }}</bdi>
     </span>
   </ng-template>
 

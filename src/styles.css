@@ -4,3 +4,37 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ============================================================
+   RIGHT-TO-LEFT INTERFACE
+   Inherit document direction for all Angular views and overlays.
+   ============================================================ */
+
+html[dir="rtl"] .p-datatable-thead > tr > th,
+html[dir="rtl"] .p-datatable-tbody > tr > td {
+  text-align: start;
+}
+
+/* Mirror the back arrow, not semantic icons like check or delete. */
+html[dir="rtl"] .task-back-button .p-button-icon {
+  transform: scaleX(-1);
+}
+
+/* Numeric dates and email addresses remain in their usual order. */
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] p-datepicker input {
+  direction: ltr;
+  text-align: right;
+}
+
+/* Translated date placeholders still follow the interface direction. */
+html[dir="rtl"] p-datepicker input::placeholder {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Move the default top-right notification position to the mirrored side. */
+html[dir="rtl"] .p-toast-top-right {
+  right: auto;
+  left: 20px;
+}

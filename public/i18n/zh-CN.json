@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "任务管理器"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "网址中的当前任务 ID：",
+    "TITLE": "任务标题",
+    "DESCRIPTION": "描述",
+    "EMAIL": "电子邮件",
+    "PRIORITY": "优先级",
+    "ASSIGNED_TO": "分配给",
+    "TASK_FROM": "任务提出人",
+    "DUE_DATE": "截止日期",
+    "STATUS": "状态",
+    "ACTIONS": "操作",
+    "EMPTY": "暂无任务。",
+    "ADD": "添加任务",
+    "DETAILS": "查看任务详情",
+    "EDIT": "编辑",
+    "DELETE": "删除",
+    "SAVE": "保存",
+    "CANCEL": "取消",
+    "REOPEN": "重新打开",
+    "COMPLETE": "完成",
+    "CREATE_NEW_TASK": "创建新任务"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "输入任务标题",
+    "DESCRIPTION": "输入描述",
+    "EMAIL": "输入电子邮件地址",
+    "NAME": "输入姓名或部门",
+    "DATE": "选择日期"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "任务标题为必填项。",
+    "EMAIL_REQUIRED": "电子邮件地址为必填项。",
+    "EMAIL_INVALID": "请输入有效的电子邮件地址。"
+  },
+  "MESSAGES": {
+    "INVALID_ID": "无效的任务 ID",
+    "INVALID_ID_DETAIL": "网址不包含有效的任务 ID。",
+    "NOT_FOUND": "未找到任务",
+    "INVALID_ENTRY": "输入无效",
+    "CHECK_FIELDS": "请检查必填字段和电子邮件地址。",
+    "EMPTY_TITLE": "任务标题不能为空。",
+    "SUCCESS": "成功",
+    "ADDED": "任务已添加。",
+    "SAVED": "已保存",
+    "UPDATED": "任务已更新。",
+    "COMPLETED": "已完成",
+    "REOPENED": "已重新打开",
+    "COMPLETED_DETAIL": "任务已完成。",
+    "REOPENED_DETAIL": "任务已重新打开。",
+    "DELETED": "已删除",
+    "DELETED_DETAIL": "任务已删除。",
+    "NOT_FOUND_DETAIL": "不存在 ID 为 {{id}} 的任务。",
+    "BULK_DELETED": "已删除任务数：{{count}}。"
+  },
+  "DIALOG": {
+    "BULK_DELETE": "批量删除",
+    "YES": "是",
+    "NO": "否",
+    "BULK_DELETE_MESSAGE": "确定要删除选中的任务（{{count}}）吗？",
+    "DELETE_TASK": "删除任务",
+    "DELETE_TASK_MESSAGE": "确定要删除此任务吗？",
+    "UNSAVED_CHANGES": "未保存的更改",
+    "UNSAVED_CHANGES_MESSAGE": "您有未保存的更改。确定要离开此页面吗？",
+    "LEAVE": "离开",
+    "STAY": "留下"
+  },
+  "PRIORITY": {
+    "low": "低",
+    "medium": "中",
+    "high": "高"
+  },
+  "STATUS": {
+    "pending": "待处理",
+    "in_progress": "进行中",
+    "completed": "已完成"
+  },
+  "THEME": {
+    "LIGHT": "浅色模式",
+    "DARK": "深色模式"
+  },
+  "DETAIL": {
+    "BACK": "返回任务列表",
+    "HEADING": "任务详情",
+    "EDIT": "编辑任务",
+    "ID": "任务 ID",
+    "ASSIGNED_TO": "负责人",
+    "CREATION_DATE": "创建日期",
+    "NO_DESCRIPTION": "暂无描述。",
+    "DELETE": "删除任务",
+    "REOPEN": "重新打开任务",
+    "COMPLETE": "完成任务",
+    "SAVE": "保存更改",
+    "PRIORITY": "优先级：{{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "找不到页面",
+    "PAGE_NOT_FOUND_DETAIL": "请求的页面不存在。您已返回任务列表。"
+  },
+  "LANGUAGE": {
+    "SELECT": "选择语言"
+  },
+  "SEARCH": {
+    "LABEL": "搜索任务",
+    "PLACEHOLDER": "搜索标题、描述、电子邮件或人员…",
+    "CLEAR": "清除搜索",
+    "RESULT_COUNT": "{{total}} 项任务中的 {{visible}} 项",
+    "NO_RESULTS": "未找到匹配的任务。"
+  },
+  "FILTER": {
+    "ALL_STATUSES": "所有状态",
+    "ALL_PRIORITIES": "所有优先级",
+    "RESET": "重置筛选",
+    "ALL_ASSIGNEES": "所有负责人",
+    "UNASSIGNED": "未分配",
+    "ALL_REQUESTERS": "所有任务提出人",
+    "NO_REQUESTER": "无任务提出人",
+    "ALL_DATES": "所有截止日期",
+    "OVERDUE": "已逾期（未完成任务）",
+    "TODAY": "今日到期",
+    "NEXT_7_DAYS": "未来 7 天",
+    "NO_DUE_DATE": "无截止日期"
+  },
+  "DASHBOARD": {
+    "TITLE": "任务仪表板",
+    "TOTAL": "任务总数",
+    "OVERDUE": "已逾期",
+    "COMPLETION_RATE": "完成率"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "导出 JSON",
+    "EXPORT_READY": "备份已准备好",
+    "EXPORT_DETAIL": "已准备好下载 {{count}} 项任务。",
+    "EXPORT_ERROR": "导出失败",
+    "EXPORT_ERROR_DETAIL": "无法生成备份。您的任务未被更改。",
+    "IMPORT_JSON": "导入 JSON",
+    "PREVIEW_TITLE": "导入预览",
+    "MERGE_DESCRIPTION": "仅添加新任务。跳过已有 ID，不覆盖已有任务。",
+    "PREVIEW_TOTAL": "文件中的任务",
+    "PREVIEW_NEW": "新任务",
+    "PREVIEW_EXISTING": "已有 ID（已跳过）",
+    "NOTHING_NEW": "没有可导入的新任务。",
+    "CANCEL": "取消",
+    "CONFIRM_IMPORT": "导入新任务",
+    "IMPORT_ERROR": "导入失败",
+    "IMPORT_READ_ERROR": "无法读取文件。",
+    "IMPORT_TOO_LARGE": "文件超过 10 MiB。",
+    "IMPORT_FORMAT": "无效或不受支持的 TodoApp JSON 备份。",
+    "IMPORT_RECORD": "位置 {{row}} 的任务无效。未导入任何任务。",
+    "IMPORT_DUPLICATE": "文件位置 {{row}} 的 ID 重复。未导入任何任务。",
+    "IMPORT_SUCCESS": "导入完成",
+    "IMPORT_DETAIL": "已导入 {{count}} 项新任务。",
+    "IMPORT_STORAGE_ERROR": "无法保存任务。已有任务未被更改。",
+    "REPLACE_ALL": "替换所有任务…",
+    "REPLACE_TITLE": "恢复备份",
+    "REPLACE_WARNING": "所有当前任务将被文件内容替换。文件中缺少的任务将被删除。",
+    "REPLACE_BACKUP_ADVICE": "建议在继续前下载当前任务的 JSON 备份。",
+    "REPLACE_EMPTY_WARNING": "此备份为空。继续将删除所有当前任务。",
+    "REPLACE_CURRENT": "当前任务",
+    "REPLACE_AFTER": "恢复后的任务",
+    "BACK_TO_PREVIEW": "返回预览",
+    "CONFIRM_REPLACE": "是，替换所有任务",
+    "REPLACE_SUCCESS": "备份已恢复",
+    "REPLACE_DETAIL": "已恢复 {{count}} 项任务。",
+    "EXPORT_CSV": "导出 CSV（所有任务）",
+    "CSV_READY": "CSV 导出已准备好",
+    "CSV_DETAIL": "已准备好以 CSV 格式下载 {{count}} 项任务。",
+    "CSV_ERROR_DETAIL": "无法生成 CSV 文件。您的任务未被更改。",
+    "IMPORT_CSV": "导入 CSV",
+    "CSV_IMPORT_FORMAT": "无效或不受支持的 TodoApp CSV。请使用原始的十个列标题和有效的 CSV 引号格式。",
+    "CSV_IMPORT_NOTE": "CSV 导入仅添加新 ID。日期将按本地日历日期恢复；完整备份恢复请使用 JSON。"
+  }
+}

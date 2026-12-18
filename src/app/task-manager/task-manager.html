@@ -39,7 +39,7 @@
         {{ 'OVERVIEW.CURRENT_TASK_ID' | translate }}
 
         <strong>
-          {{ selectedTaskId }}
+          <bdi dir="ltr">{{ selectedTaskId }}</bdi>
         </strong>
 
       </div>
@@ -182,6 +182,7 @@
               id="taskEmail"
               pInputText
               type="email"
+              dir="ltr"
               formControlName="email"
               [placeholder]="'PLACEHOLDER.EMAIL' | translate"
               class="w-full"
@@ -675,7 +676,7 @@
                     isTaskCompleted(task)
                 }"
               >
-                {{ task.name }}
+                <bdi dir="auto">{{ task.name }}</bdi>
               </span>
 
             } @else {
@@ -716,7 +717,7 @@
 
             @if (editingTaskId !== task.id) {
 
-              <div class="task-description-preview">{{ task.description }}</div>
+              <div class="task-description-preview" dir="auto">{{ task.description }}</div>
 
             } @else {
 
@@ -739,7 +740,7 @@
 
             @if (editingTaskId !== task.id) {
 
-              {{ task.email }}
+              <bdi dir="ltr">{{ task.email }}</bdi>
 
             } @else {
 
@@ -748,6 +749,7 @@
                 <input
                   pInputText
                   type="email"
+                  dir="ltr"
                   [formControl]="editForm.controls.email"
                   class="w-full"
                 />
@@ -831,7 +833,7 @@
 
             @if (editingTaskId !== task.id) {
 
-              {{ task.assignedTo || '-' }}
+              <bdi dir="auto">{{ task.assignedTo || '-' }}</bdi>
 
             } @else {
 
@@ -864,7 +866,7 @@
 
   } @else {
 
-    {{ task.taskFrom || '-' }}
+    <bdi dir="auto">{{ task.taskFrom || '-' }}</bdi>
 
   }
 
@@ -879,7 +881,7 @@
 
               @if (task.dueDate) {
 
-                {{ task.dueDate | date:'dd.MM.yyyy' }}
+                <bdi dir="ltr">{{ task.dueDate | date:'dd.MM.yyyy' }}</bdi>
 
               } @else {
 

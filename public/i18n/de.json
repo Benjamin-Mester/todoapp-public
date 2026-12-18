@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Aufgabenverwaltung"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Aktuelle Aufgaben-ID aus der URL:",
+    "TITLE": "Aufgabentitel",
+    "DESCRIPTION": "Beschreibung",
+    "EMAIL": "E-Mail",
+    "PRIORITY": "Priorität",
+    "ASSIGNED_TO": "Zuweisen an",
+    "TASK_FROM": "Auftraggeber",
+    "DUE_DATE": "Fälligkeitsdatum",
+    "STATUS": "Status",
+    "ACTIONS": "Aktionen",
+    "EMPTY": "Noch keine Aufgaben vorhanden.",
+    "ADD": "Aufgabe hinzufügen",
+    "DETAILS": "Aufgabendetails anzeigen",
+    "EDIT": "Bearbeiten",
+    "DELETE": "Löschen",
+    "SAVE": "Speichern",
+    "CANCEL": "Abbrechen",
+    "REOPEN": "Erneut öffnen",
+    "COMPLETE": "Abschließen",
+    "CREATE_NEW_TASK": "Neue Aufgabe erstellen"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Aufgabentitel eingeben",
+    "DESCRIPTION": "Beschreibung eingeben",
+    "EMAIL": "E-Mail-Adresse eingeben",
+    "NAME": "Name oder Abteilung eingeben",
+    "DATE": "Datum auswählen"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Der Aufgabentitel ist erforderlich.",
+    "EMAIL_REQUIRED": "Die E-Mail-Adresse ist erforderlich.",
+    "EMAIL_INVALID": "Bitte eine gültige E-Mail-Adresse eingeben."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Ungültige Aufgaben-ID",
+    "INVALID_ID_DETAIL": "Die URL enthält keine gültige Aufgaben-ID.",
+    "NOT_FOUND": "Aufgabe nicht gefunden",
+    "INVALID_ENTRY": "Ungültige Eingabe",
+    "CHECK_FIELDS": "Bitte Pflichtfelder und E-Mail-Adresse prüfen.",
+    "EMPTY_TITLE": "Der Aufgabentitel darf nicht leer sein.",
+    "SUCCESS": "Erfolg",
+    "ADDED": "Aufgabe wurde hinzugefügt.",
+    "SAVED": "Gespeichert",
+    "UPDATED": "Aufgabe wurde aktualisiert.",
+    "COMPLETED": "Abgeschlossen",
+    "REOPENED": "Erneut geöffnet",
+    "COMPLETED_DETAIL": "Aufgabe wurde abgeschlossen.",
+    "REOPENED_DETAIL": "Aufgabe wurde erneut geöffnet.",
+    "DELETED": "Gelöscht",
+    "DELETED_DETAIL": "Aufgabe wurde gelöscht.",
+    "NOT_FOUND_DETAIL": "Keine Aufgabe mit ID {{id}} vorhanden.",
+    "BULK_DELETED": "Gelöschte Aufgaben: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Mehrfachlöschung",
+    "YES": "Ja",
+    "NO": "Nein",
+    "BULK_DELETE_MESSAGE": "Möchten Sie die ausgewählten Aufgaben ({{count}}) wirklich löschen?",
+    "DELETE_TASK": "Aufgabe löschen",
+    "DELETE_TASK_MESSAGE": "Möchten Sie diese Aufgabe wirklich löschen?",
+    "UNSAVED_CHANGES": "Ungespeicherte Änderungen",
+    "UNSAVED_CHANGES_MESSAGE": "Es liegen ungespeicherte Änderungen vor. Möchten Sie die Seite wirklich verlassen?",
+    "LEAVE": "Verlassen",
+    "STAY": "Bleiben"
+  },
+  "PRIORITY": {
+    "low": "Niedrig",
+    "medium": "Mittel",
+    "high": "Hoch"
+  },
+  "STATUS": {
+    "pending": "Offen",
+    "in_progress": "In Bearbeitung",
+    "completed": "Abgeschlossen"
+  },
+  "THEME": {
+    "LIGHT": "Heller Modus",
+    "DARK": "Dunkler Modus"
+  },
+  "DETAIL": {
+    "BACK": "Zur Aufgabenübersicht",
+    "HEADING": "Aufgabendetails",
+    "EDIT": "Aufgabe bearbeiten",
+    "ID": "Aufgaben-ID",
+    "ASSIGNED_TO": "Zugewiesen an",
+    "CREATION_DATE": "Erstellungsdatum",
+    "NO_DESCRIPTION": "Keine Beschreibung vorhanden.",
+    "DELETE": "Aufgabe löschen",
+    "REOPEN": "Aufgabe erneut öffnen",
+    "COMPLETE": "Aufgabe abschließen",
+    "SAVE": "Änderungen speichern",
+    "PRIORITY": "Priorität: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Seite nicht gefunden",
+    "PAGE_NOT_FOUND_DETAIL": "Die angeforderte Seite existiert nicht. Sie wurden zur Aufgabenübersicht weitergeleitet."
+  },
+  "LANGUAGE": {
+    "SELECT": "Sprache auswählen"
+  },
+  "SEARCH": {
+    "LABEL": "Aufgaben suchen",
+    "PLACEHOLDER": "Titel, Beschreibung, E-Mail oder Personen suchen…",
+    "CLEAR": "Suche löschen",
+    "RESULT_COUNT": "{{visible}} von {{total}} Aufgaben",
+    "NO_RESULTS": "Keine passenden Aufgaben gefunden."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Alle Status",
+    "ALL_PRIORITIES": "Alle Prioritäten",
+    "RESET": "Filter zurücksetzen",
+    "ALL_ASSIGNEES": "Alle Zuständigen",
+    "UNASSIGNED": "Nicht zugewiesen",
+    "ALL_REQUESTERS": "Alle Auftraggeber",
+    "NO_REQUESTER": "Kein Auftraggeber",
+    "ALL_DATES": "Alle Fälligkeiten",
+    "OVERDUE": "Überfällig (offene Aufgaben)",
+    "TODAY": "Heute fällig",
+    "NEXT_7_DAYS": "Nächste 7 Tage",
+    "NO_DUE_DATE": "Kein Fälligkeitsdatum"
+  },
+  "DASHBOARD": {
+    "TITLE": "Aufgaben-Dashboard",
+    "TOTAL": "Aufgaben insgesamt",
+    "OVERDUE": "Überfällig",
+    "COMPLETION_RATE": "Abschlussquote"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "JSON exportieren",
+    "EXPORT_READY": "Sicherung vorbereitet",
+    "EXPORT_DETAIL": "{{count}} Aufgaben zum Download vorbereitet.",
+    "EXPORT_ERROR": "Export fehlgeschlagen",
+    "EXPORT_ERROR_DETAIL": "Die Sicherung konnte nicht erstellt werden. Ihre Aufgaben wurden nicht verändert.",
+    "IMPORT_JSON": "JSON importieren",
+    "PREVIEW_TITLE": "Importvorschau",
+    "MERGE_DESCRIPTION": "Nur neue Aufgaben hinzufügen. Vorhandene IDs werden übersprungen; vorhandene Aufgaben bleiben unverändert.",
+    "PREVIEW_TOTAL": "Aufgaben in der Datei",
+    "PREVIEW_NEW": "Neue Aufgaben",
+    "PREVIEW_EXISTING": "Vorhandene IDs (übersprungen)",
+    "NOTHING_NEW": "Keine neuen Aufgaben zum Import vorhanden.",
+    "CANCEL": "Abbrechen",
+    "CONFIRM_IMPORT": "Neue Aufgaben importieren",
+    "IMPORT_ERROR": "Import fehlgeschlagen",
+    "IMPORT_READ_ERROR": "Die Datei konnte nicht gelesen werden.",
+    "IMPORT_TOO_LARGE": "Die Datei überschreitet 10 MiB.",
+    "IMPORT_FORMAT": "Ungültige oder nicht unterstützte TodoApp-JSON-Sicherung.",
+    "IMPORT_RECORD": "Ungültige Aufgabe an Position {{row}}. Keine Aufgaben importiert.",
+    "IMPORT_DUPLICATE": "Doppelte ID an Position {{row}} in der Datei. Keine Aufgaben importiert.",
+    "IMPORT_SUCCESS": "Import abgeschlossen",
+    "IMPORT_DETAIL": "{{count}} neue Aufgaben importiert.",
+    "IMPORT_STORAGE_ERROR": "Die Aufgaben konnten nicht gespeichert werden. Vorhandene Aufgaben wurden nicht verändert.",
+    "REPLACE_ALL": "Alle Aufgaben ersetzen…",
+    "REPLACE_TITLE": "Sicherung wiederherstellen",
+    "REPLACE_WARNING": "Alle aktuellen Aufgaben werden durch den Dateiinhalt ersetzt. Aufgaben, die in der Datei fehlen, werden gelöscht.",
+    "REPLACE_BACKUP_ADVICE": "Wir empfehlen, vor dem Fortfahren eine JSON-Sicherung der aktuellen Aufgaben herunterzuladen.",
+    "REPLACE_EMPTY_WARNING": "Diese Sicherung ist leer. Beim Fortfahren werden alle aktuellen Aufgaben gelöscht.",
+    "REPLACE_CURRENT": "Aktuelle Aufgaben",
+    "REPLACE_AFTER": "Aufgaben nach Wiederherstellung",
+    "BACK_TO_PREVIEW": "Zurück zur Vorschau",
+    "CONFIRM_REPLACE": "Ja, alle Aufgaben ersetzen",
+    "REPLACE_SUCCESS": "Sicherung wiederhergestellt",
+    "REPLACE_DETAIL": "{{count}} Aufgaben wiederhergestellt.",
+    "EXPORT_CSV": "CSV exportieren (alle Aufgaben)",
+    "CSV_READY": "CSV-Export vorbereitet",
+    "CSV_DETAIL": "{{count}} Aufgaben zum CSV-Download vorbereitet.",
+    "CSV_ERROR_DETAIL": "Die CSV-Datei konnte nicht erstellt werden. Ihre Aufgaben wurden nicht verändert.",
+    "IMPORT_CSV": "CSV importieren",
+    "CSV_IMPORT_FORMAT": "Ungültige oder nicht unterstützte TodoApp-CSV-Datei. Verwenden Sie die zehn Originalspalten und gültige CSV-Anführungszeichen.",
+    "CSV_IMPORT_NOTE": "CSV-Importe fügen nur neue IDs hinzu. Datumsfelder werden als lokale Kalendertage wiederhergestellt; für eine vollständige Sicherungswiederherstellung JSON verwenden."
+  }
+}

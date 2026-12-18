@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Görev Yöneticisi"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "URL'deki mevcut görev kimliği:",
+    "TITLE": "Görev başlığı",
+    "DESCRIPTION": "Açıklama",
+    "EMAIL": "E-posta",
+    "PRIORITY": "Öncelik",
+    "ASSIGNED_TO": "Atanacak kişi",
+    "TASK_FROM": "Talep eden",
+    "DUE_DATE": "Son tarih",
+    "STATUS": "Durum",
+    "ACTIONS": "İşlemler",
+    "EMPTY": "Henüz görev yok.",
+    "ADD": "Görev ekle",
+    "DETAILS": "Görev ayrıntılarını görüntüle",
+    "EDIT": "Düzenle",
+    "DELETE": "Sil",
+    "SAVE": "Kaydet",
+    "CANCEL": "İptal",
+    "REOPEN": "Yeniden aç",
+    "COMPLETE": "Tamamla",
+    "CREATE_NEW_TASK": "Yeni görev oluştur"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Görev başlığı girin",
+    "DESCRIPTION": "Açıklama girin",
+    "EMAIL": "E-posta adresi girin",
+    "NAME": "Ad veya bölüm girin",
+    "DATE": "Tarih seçin"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Görev başlığı zorunludur.",
+    "EMAIL_REQUIRED": "E-posta adresi zorunludur.",
+    "EMAIL_INVALID": "Geçerli bir e-posta adresi girin."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Geçersiz görev kimliği",
+    "INVALID_ID_DETAIL": "URL geçerli bir görev kimliği içermiyor.",
+    "NOT_FOUND": "Görev bulunamadı",
+    "INVALID_ENTRY": "Geçersiz giriş",
+    "CHECK_FIELDS": "Zorunlu alanları ve e-posta adresini kontrol edin.",
+    "EMPTY_TITLE": "Görev başlığı boş olamaz.",
+    "SUCCESS": "Başarılı",
+    "ADDED": "Görev eklendi.",
+    "SAVED": "Kaydedildi",
+    "UPDATED": "Görev güncellendi.",
+    "COMPLETED": "Tamamlandı",
+    "REOPENED": "Yeniden açıldı",
+    "COMPLETED_DETAIL": "Görev tamamlandı.",
+    "REOPENED_DETAIL": "Görev yeniden açıldı.",
+    "DELETED": "Silindi",
+    "DELETED_DETAIL": "Görev silindi.",
+    "NOT_FOUND_DETAIL": "{{id}} kimlikli görev yok.",
+    "BULK_DELETED": "Silinen görev sayısı: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Toplu silme",
+    "YES": "Evet",
+    "NO": "Hayır",
+    "BULK_DELETE_MESSAGE": "Seçilen görevleri ({{count}}) gerçekten silmek istiyor musunuz?",
+    "DELETE_TASK": "Görevi sil",
+    "DELETE_TASK_MESSAGE": "Bu görevi silmek istediğinizden emin misiniz?",
+    "UNSAVED_CHANGES": "Kaydedilmemiş değişiklikler",
+    "UNSAVED_CHANGES_MESSAGE": "Kaydedilmemiş değişiklikleriniz var. Sayfadan ayrılmak istediğinizden emin misiniz?",
+    "LEAVE": "Ayrıl",
+    "STAY": "Kal"
+  },
+  "PRIORITY": {
+    "low": "Düşük",
+    "medium": "Orta",
+    "high": "Yüksek"
+  },
+  "STATUS": {
+    "pending": "Beklemede",
+    "in_progress": "Devam ediyor",
+    "completed": "Tamamlandı"
+  },
+  "THEME": {
+    "LIGHT": "Açık mod",
+    "DARK": "Koyu mod"
+  },
+  "DETAIL": {
+    "BACK": "Görev listesine dön",
+    "HEADING": "Görev ayrıntıları",
+    "EDIT": "Görevi düzenle",
+    "ID": "Görev kimliği",
+    "ASSIGNED_TO": "Atanan kişi",
+    "CREATION_DATE": "Oluşturulma tarihi",
+    "NO_DESCRIPTION": "Açıklama yok.",
+    "DELETE": "Görevi sil",
+    "REOPEN": "Görevi yeniden aç",
+    "COMPLETE": "Görevi tamamla",
+    "SAVE": "Değişiklikleri kaydet",
+    "PRIORITY": "Öncelik: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Sayfa bulunamadı",
+    "PAGE_NOT_FOUND_DETAIL": "İstenen sayfa mevcut değil. Görev listesine yönlendirildiniz."
+  },
+  "LANGUAGE": {
+    "SELECT": "Dil seçin"
+  },
+  "SEARCH": {
+    "LABEL": "Görevleri ara",
+    "PLACEHOLDER": "Başlık, açıklama, e-posta veya kişi ara…",
+    "CLEAR": "Aramayı temizle",
+    "RESULT_COUNT": "{{total}} görevden {{visible}} tanesi",
+    "NO_RESULTS": "Eşleşen görev bulunamadı."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Tüm durumlar",
+    "ALL_PRIORITIES": "Tüm öncelikler",
+    "RESET": "Filtreleri sıfırla",
+    "ALL_ASSIGNEES": "Atanan tüm kişiler",
+    "UNASSIGNED": "Atanmamış",
+    "ALL_REQUESTERS": "Tüm talep edenler",
+    "NO_REQUESTER": "Talep eden yok",
+    "ALL_DATES": "Tüm son tarihler",
+    "OVERDUE": "Gecikmiş (açık görevler)",
+    "TODAY": "Bugün sona eren",
+    "NEXT_7_DAYS": "Sonraki 7 gün",
+    "NO_DUE_DATE": "Son tarih yok"
+  },
+  "DASHBOARD": {
+    "TITLE": "Görev panosu",
+    "TOTAL": "Toplam görev",
+    "OVERDUE": "Gecikmiş",
+    "COMPLETION_RATE": "Tamamlanma oranı"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "JSON dışa aktar",
+    "EXPORT_READY": "Yedek hazırlandı",
+    "EXPORT_DETAIL": "{{count}} görev indirilmeye hazır.",
+    "EXPORT_ERROR": "Dışa aktarma başarısız",
+    "EXPORT_ERROR_DETAIL": "Yedek hazırlanamadı. Görevleriniz değiştirilmedi.",
+    "IMPORT_JSON": "JSON içe aktar",
+    "PREVIEW_TITLE": "İçe aktarma önizlemesi",
+    "MERGE_DESCRIPTION": "Yalnızca yeni görevler eklenir. Mevcut kimlikler atlanır; mevcut görevlerin üzerine yazılmaz.",
+    "PREVIEW_TOTAL": "Dosyadaki görevler",
+    "PREVIEW_NEW": "Yeni görevler",
+    "PREVIEW_EXISTING": "Mevcut kimlikler (atlandı)",
+    "NOTHING_NEW": "İçe aktarılacak yeni görev yok.",
+    "CANCEL": "İptal",
+    "CONFIRM_IMPORT": "Yeni görevleri içe aktar",
+    "IMPORT_ERROR": "İçe aktarma başarısız",
+    "IMPORT_READ_ERROR": "Dosya okunamadı.",
+    "IMPORT_TOO_LARGE": "Dosya 10 MiB sınırını aşıyor.",
+    "IMPORT_FORMAT": "Geçersiz veya desteklenmeyen TodoApp JSON yedeği.",
+    "IMPORT_RECORD": "{{row}} konumunda geçersiz görev. Hiçbir görev içe aktarılmadı.",
+    "IMPORT_DUPLICATE": "Dosyada {{row}} konumunda yinelenen kimlik. Hiçbir görev içe aktarılmadı.",
+    "IMPORT_SUCCESS": "İçe aktarma tamamlandı",
+    "IMPORT_DETAIL": "{{count}} yeni görev içe aktarıldı.",
+    "IMPORT_STORAGE_ERROR": "Görevler kaydedilemedi. Mevcut görevler değiştirilmedi.",
+    "REPLACE_ALL": "Tüm görevleri değiştir…",
+    "REPLACE_TITLE": "Yedeği geri yükle",
+    "REPLACE_WARNING": "Tüm mevcut görevler dosya içeriğiyle değiştirilecek. Dosyada bulunmayan görevler silinecek.",
+    "REPLACE_BACKUP_ADVICE": "Devam etmeden önce mevcut görevlerinizin JSON yedeğini indirmenizi öneririz.",
+    "REPLACE_EMPTY_WARNING": "Bu yedek boş. Devam ederseniz tüm mevcut görevler silinecek.",
+    "REPLACE_CURRENT": "Mevcut görevler",
+    "REPLACE_AFTER": "Geri yükleme sonrası görevler",
+    "BACK_TO_PREVIEW": "Önizlemeye dön",
+    "CONFIRM_REPLACE": "Evet, tüm görevleri değiştir",
+    "REPLACE_SUCCESS": "Yedek geri yüklendi",
+    "REPLACE_DETAIL": "{{count}} görev geri yüklendi.",
+    "EXPORT_CSV": "CSV dışa aktar (tüm görevler)",
+    "CSV_READY": "CSV dışa aktarma hazır",
+    "CSV_DETAIL": "{{count}} görev CSV olarak indirilmeye hazır.",
+    "CSV_ERROR_DETAIL": "CSV dosyası hazırlanamadı. Görevleriniz değiştirilmedi.",
+    "IMPORT_CSV": "CSV içe aktar",
+    "CSV_IMPORT_FORMAT": "Geçersiz veya desteklenmeyen TodoApp CSV dosyası. On özgün sütun başlığını ve geçerli CSV tırnak işaretlerini kullanın.",
+    "CSV_IMPORT_NOTE": "CSV içe aktarma yalnızca yeni kimlikler ekler. Tarihler yerel takvim günleri olarak geri yüklenir; tam yedek geri yükleme için JSON kullanın."
+  }
+}

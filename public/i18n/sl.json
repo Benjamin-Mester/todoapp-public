@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Upravitelj opravil"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Trenutni ID opravila iz URL-ja:",
+    "TITLE": "Naslov opravila",
+    "DESCRIPTION": "Opis",
+    "EMAIL": "E-pošta",
+    "PRIORITY": "Prednost",
+    "ASSIGNED_TO": "Dodeli osebi",
+    "TASK_FROM": "Naročnik opravila",
+    "DUE_DATE": "Rok",
+    "STATUS": "Stanje",
+    "ACTIONS": "Dejanja",
+    "EMPTY": "Za zdaj ni nobenega opravila.",
+    "ADD": "Dodaj opravilo",
+    "DETAILS": "Prikaži podrobnosti opravila",
+    "EDIT": "Uredi",
+    "DELETE": "Izbriši",
+    "SAVE": "Shrani",
+    "CANCEL": "Prekliči",
+    "REOPEN": "Znova odpri",
+    "COMPLETE": "Dokončaj",
+    "CREATE_NEW_TASK": "Ustvari novo opravilo"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Vnesite naslov opravila",
+    "DESCRIPTION": "Vnesite opis",
+    "EMAIL": "Vnesite e-poštni naslov",
+    "NAME": "Vnesite ime ali oddelek",
+    "DATE": "Izberite datum"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Naslov opravila je obvezen.",
+    "EMAIL_REQUIRED": "E-poštni naslov je obvezen.",
+    "EMAIL_INVALID": "Vnesite veljaven e-poštni naslov."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Neveljaven ID opravila",
+    "INVALID_ID_DETAIL": "URL ne vsebuje veljavnega ID-ja opravila.",
+    "NOT_FOUND": "Opravilo ni bilo najdeno",
+    "INVALID_ENTRY": "Neveljaven vnos",
+    "CHECK_FIELDS": "Preverite obvezna polja in e-poštni naslov.",
+    "EMPTY_TITLE": "Naslov opravila ne sme biti prazen.",
+    "SUCCESS": "Uspeh",
+    "ADDED": "Opravilo je bilo dodano.",
+    "SAVED": "Shranjeno",
+    "UPDATED": "Opravilo je bilo posodobljeno.",
+    "COMPLETED": "Dokončano",
+    "REOPENED": "Znova odprto",
+    "COMPLETED_DETAIL": "Opravilo je bilo dokončano.",
+    "REOPENED_DETAIL": "Opravilo je bilo znova odprto.",
+    "DELETED": "Izbrisano",
+    "DELETED_DETAIL": "Opravilo je bilo izbrisano.",
+    "NOT_FOUND_DETAIL": "Opravilo z ID-jem {{id}} ne obstaja.",
+    "BULK_DELETED": "Število izbrisanih opravil: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Množično brisanje",
+    "YES": "Da",
+    "NO": "Ne",
+    "BULK_DELETE_MESSAGE": "Ali res želite izbrisati izbrana opravila ({{count}})?",
+    "DELETE_TASK": "Izbriši opravilo",
+    "DELETE_TASK_MESSAGE": "Ali res želite izbrisati to opravilo?",
+    "UNSAVED_CHANGES": "Neshranjene spremembe",
+    "UNSAVED_CHANGES_MESSAGE": "Imate neshranjene spremembe. Ali res želite zapustiti to stran?",
+    "LEAVE": "Zapusti",
+    "STAY": "Ostani"
+  },
+  "PRIORITY": {
+    "low": "Nizka",
+    "medium": "Srednja",
+    "high": "Visoka"
+  },
+  "STATUS": {
+    "pending": "Čaka",
+    "in_progress": "V teku",
+    "completed": "Dokončano"
+  },
+  "THEME": {
+    "LIGHT": "Svetli način",
+    "DARK": "Temni način"
+  },
+  "DETAIL": {
+    "BACK": "Nazaj na pregled opravil",
+    "HEADING": "Podrobnosti opravila",
+    "EDIT": "Uredi opravilo",
+    "ID": "ID opravila",
+    "ASSIGNED_TO": "Dodeljeno osebi",
+    "CREATION_DATE": "Datum ustvarjanja",
+    "NO_DESCRIPTION": "Opis ni na voljo.",
+    "DELETE": "Izbriši opravilo",
+    "REOPEN": "Znova odpri opravilo",
+    "COMPLETE": "Dokončaj opravilo",
+    "SAVE": "Shrani spremembe",
+    "PRIORITY": "Prednost: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Stran ni bila najdena",
+    "PAGE_NOT_FOUND_DETAIL": "Zahtevana stran ne obstaja. Preusmerjeni ste bili na pregled opravil."
+  },
+  "LANGUAGE": {
+    "SELECT": "Izberite jezik"
+  },
+  "SEARCH": {
+    "LABEL": "Išči opravila",
+    "PLACEHOLDER": "Išči po naslovu, opisu, e-pošti ali osebah…",
+    "CLEAR": "Počisti iskanje",
+    "RESULT_COUNT": "{{visible}} od {{total}} opravil",
+    "NO_RESULTS": "Ni ujemajočih se opravil."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Vsa stanja",
+    "ALL_PRIORITIES": "Vse prednosti",
+    "RESET": "Ponastavi filtre",
+    "ALL_ASSIGNEES": "Vsi izvajalci",
+    "UNASSIGNED": "Nedodeljeno",
+    "ALL_REQUESTERS": "Vsi naročniki",
+    "NO_REQUESTER": "Brez naročnika",
+    "ALL_DATES": "Vsi roki",
+    "OVERDUE": "Zapadlo (odprta opravila)",
+    "TODAY": "Rok danes",
+    "NEXT_7_DAYS": "Naslednjih 7 dni",
+    "NO_DUE_DATE": "Brez roka"
+  },
+  "DASHBOARD": {
+    "TITLE": "Nadzorna plošča opravil",
+    "TOTAL": "Vsa opravila",
+    "OVERDUE": "Zapadlo",
+    "COMPLETION_RATE": "Delež dokončanih"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Izvozi JSON",
+    "EXPORT_READY": "Varnostna kopija pripravljena",
+    "EXPORT_DETAIL": "Število opravil, pripravljenih za prenos: {{count}}.",
+    "EXPORT_ERROR": "Izvoz ni uspel",
+    "EXPORT_ERROR_DETAIL": "Varnostne kopije ni bilo mogoče pripraviti. Vaša opravila niso bila spremenjena.",
+    "IMPORT_JSON": "Uvozi JSON",
+    "PREVIEW_TITLE": "Predogled uvoza",
+    "MERGE_DESCRIPTION": "Dodaj samo nova opravila. Obstoječi ID-ji bodo preskočeni; obstoječa opravila ne bodo prepisana.",
+    "PREVIEW_TOTAL": "Opravila v datoteki",
+    "PREVIEW_NEW": "Nova opravila",
+    "PREVIEW_EXISTING": "Obstoječi ID-ji (preskočeni)",
+    "NOTHING_NEW": "Ni novih opravil za uvoz.",
+    "CANCEL": "Prekliči",
+    "CONFIRM_IMPORT": "Uvozi nova opravila",
+    "IMPORT_ERROR": "Uvoz ni uspel",
+    "IMPORT_READ_ERROR": "Datoteke ni bilo mogoče prebrati.",
+    "IMPORT_TOO_LARGE": "Datoteka presega 10 MiB.",
+    "IMPORT_FORMAT": "Neveljavna ali nepodprta varnostna kopija TodoApp JSON.",
+    "IMPORT_RECORD": "Neveljavno opravilo na mestu {{row}}. Nobeno opravilo ni bilo uvoženo.",
+    "IMPORT_DUPLICATE": "Podvojen ID na mestu {{row}} v datoteki. Nobeno opravilo ni bilo uvoženo.",
+    "IMPORT_SUCCESS": "Uvoz končan",
+    "IMPORT_DETAIL": "Število uvoženih novih opravil: {{count}}.",
+    "IMPORT_STORAGE_ERROR": "Opravil ni bilo mogoče shraniti. Obstoječa opravila niso bila spremenjena.",
+    "REPLACE_ALL": "Zamenjaj vsa opravila…",
+    "REPLACE_TITLE": "Obnovi varnostno kopijo",
+    "REPLACE_WARNING": "Vsa trenutna opravila bodo zamenjana z vsebino datoteke. Opravila, ki jih ni v datoteki, bodo izbrisana.",
+    "REPLACE_BACKUP_ADVICE": "Pred nadaljevanjem priporočamo prenos varnostne kopije trenutnih opravil v obliki JSON.",
+    "REPLACE_EMPTY_WARNING": "Ta varnostna kopija je prazna. Z nadaljevanjem boste izbrisali vsa trenutna opravila.",
+    "REPLACE_CURRENT": "Trenutna opravila",
+    "REPLACE_AFTER": "Opravila po obnovitvi",
+    "BACK_TO_PREVIEW": "Nazaj na predogled",
+    "CONFIRM_REPLACE": "Da, zamenjaj vsa opravila",
+    "REPLACE_SUCCESS": "Varnostna kopija obnovljena",
+    "REPLACE_DETAIL": "Število obnovljenih opravil: {{count}}.",
+    "EXPORT_CSV": "Izvozi CSV (vsa opravila)",
+    "CSV_READY": "Izvoz CSV pripravljen",
+    "CSV_DETAIL": "Število opravil, pripravljenih za prenos CSV: {{count}}.",
+    "CSV_ERROR_DETAIL": "Datoteke CSV ni bilo mogoče pripraviti. Vaša opravila niso bila spremenjena.",
+    "IMPORT_CSV": "Uvozi CSV",
+    "CSV_IMPORT_FORMAT": "Neveljavna ali nepodprta datoteka TodoApp CSV. Uporabite deset prvotnih glav stolpcev in veljavne narekovaje CSV.",
+    "CSV_IMPORT_NOTE": "Uvoz CSV dodaja samo nove ID-je. Datumska polja se obnovijo kot lokalni koledarski datumi; za popolno obnovitev uporabite JSON."
+  }
+}

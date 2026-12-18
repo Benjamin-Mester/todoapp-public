@@ -1,0 +1,176 @@
+{
+  "APP": {
+    "TASK_MANAGER": "Verkefnastjóri"
+  },
+  "OVERVIEW": {
+    "CURRENT_TASK_ID": "Núverandi auðkenni verkefnis úr vefslóð:",
+    "TITLE": "Titill verkefnis",
+    "DESCRIPTION": "Lýsing",
+    "EMAIL": "Netfang",
+    "PRIORITY": "Forgangur",
+    "ASSIGNED_TO": "Úthluta til",
+    "TASK_FROM": "Beiðandi",
+    "DUE_DATE": "Skiladagur",
+    "STATUS": "Staða",
+    "ACTIONS": "Aðgerðir",
+    "EMPTY": "Engin verkefni enn.",
+    "ADD": "Bæta við verkefni",
+    "DETAILS": "Skoða upplýsingar um verkefni",
+    "EDIT": "Breyta",
+    "DELETE": "Eyða",
+    "SAVE": "Vista",
+    "CANCEL": "Hætta við",
+    "REOPEN": "Opna aftur",
+    "COMPLETE": "Ljúka",
+    "CREATE_NEW_TASK": "Búa til nýtt verkefni"
+  },
+  "PLACEHOLDER": {
+    "TITLE": "Sláðu inn titil verkefnis",
+    "DESCRIPTION": "Sláðu inn lýsingu",
+    "EMAIL": "Sláðu inn netfang",
+    "NAME": "Sláðu inn nafn eða deild",
+    "DATE": "Veldu dagsetningu"
+  },
+  "VALIDATION": {
+    "TITLE_REQUIRED": "Titill verkefnis er áskilinn.",
+    "EMAIL_REQUIRED": "Netfang er áskilið.",
+    "EMAIL_INVALID": "Sláðu inn gilt netfang."
+  },
+  "MESSAGES": {
+    "INVALID_ID": "Ógilt auðkenni verkefnis",
+    "INVALID_ID_DETAIL": "Vefslóðin inniheldur ekki gilt auðkenni verkefnis.",
+    "NOT_FOUND": "Verkefni fannst ekki",
+    "INVALID_ENTRY": "Ógilt inntak",
+    "CHECK_FIELDS": "Athugaðu áskilin svæði og netfangið.",
+    "EMPTY_TITLE": "Titill verkefnis má ekki vera auður.",
+    "SUCCESS": "Tókst",
+    "ADDED": "Verkefni bætt við.",
+    "SAVED": "Vistað",
+    "UPDATED": "Verkefni uppfært.",
+    "COMPLETED": "Lokið",
+    "REOPENED": "Opnað aftur",
+    "COMPLETED_DETAIL": "Verkefni lokið.",
+    "REOPENED_DETAIL": "Verkefni opnað aftur.",
+    "DELETED": "Eytt",
+    "DELETED_DETAIL": "Verkefni eytt.",
+    "NOT_FOUND_DETAIL": "Verkefni með auðkennið {{id}} er ekki til.",
+    "BULK_DELETED": "Fjöldi verkefna sem eytt var: {{count}}."
+  },
+  "DIALOG": {
+    "BULK_DELETE": "Eyða mörgum",
+    "YES": "Já",
+    "NO": "Nei",
+    "BULK_DELETE_MESSAGE": "Viltu örugglega eyða völdum verkefnum ({{count}})?",
+    "DELETE_TASK": "Eyða verkefni",
+    "DELETE_TASK_MESSAGE": "Viltu örugglega eyða þessu verkefni?",
+    "UNSAVED_CHANGES": "Óvistaðar breytingar",
+    "UNSAVED_CHANGES_MESSAGE": "Þú ert með óvistaðar breytingar. Viltu örugglega yfirgefa þessa síðu?",
+    "LEAVE": "Yfirgefa",
+    "STAY": "Vera áfram"
+  },
+  "PRIORITY": {
+    "low": "Lágur",
+    "medium": "Miðlungs",
+    "high": "Hár"
+  },
+  "STATUS": {
+    "pending": "Bíður",
+    "in_progress": "Í vinnslu",
+    "completed": "Lokið"
+  },
+  "THEME": {
+    "LIGHT": "Ljós stilling",
+    "DARK": "Dökk stilling"
+  },
+  "DETAIL": {
+    "BACK": "Til baka í verkefnalista",
+    "HEADING": "Upplýsingar um verkefni",
+    "EDIT": "Breyta verkefni",
+    "ID": "Auðkenni verkefnis",
+    "ASSIGNED_TO": "Úthlutað til",
+    "CREATION_DATE": "Stofndagur",
+    "NO_DESCRIPTION": "Engin lýsing til staðar.",
+    "DELETE": "Eyða verkefni",
+    "REOPEN": "Opna verkefni aftur",
+    "COMPLETE": "Ljúka verkefni",
+    "SAVE": "Vista breytingar",
+    "PRIORITY": "Forgangur: {{priority}}"
+  },
+  "ROUTING": {
+    "PAGE_NOT_FOUND": "Síða fannst ekki",
+    "PAGE_NOT_FOUND_DETAIL": "Síðan sem beðið var um er ekki til. Þér var vísað aftur á verkefnalistann."
+  },
+  "LANGUAGE": {
+    "SELECT": "Veldu tungumál"
+  },
+  "SEARCH": {
+    "LABEL": "Leita að verkefnum",
+    "PLACEHOLDER": "Leita að titli, lýsingu, netfangi eða fólki…",
+    "CLEAR": "Hreinsa leit",
+    "RESULT_COUNT": "{{visible}} af {{total}} verkefnum",
+    "NO_RESULTS": "Engin samsvarandi verkefni fundust."
+  },
+  "FILTER": {
+    "ALL_STATUSES": "Allar stöður",
+    "ALL_PRIORITIES": "Allir forgangar",
+    "RESET": "Endurstilla síur",
+    "ALL_ASSIGNEES": "Allir ábyrgðaraðilar",
+    "UNASSIGNED": "Óúthlutað",
+    "ALL_REQUESTERS": "Allir beiðendur",
+    "NO_REQUESTER": "Enginn beiðandi",
+    "ALL_DATES": "Allir skiladagar",
+    "OVERDUE": "Fram yfir skiladag (opin verkefni)",
+    "TODAY": "Skiladagur í dag",
+    "NEXT_7_DAYS": "Næstu 7 dagar",
+    "NO_DUE_DATE": "Enginn skiladagur"
+  },
+  "DASHBOARD": {
+    "TITLE": "Verkefnayfirlit",
+    "TOTAL": "Samtals verkefni",
+    "OVERDUE": "Fram yfir skiladag",
+    "COMPLETION_RATE": "Hlutfall lokinna verkefna"
+  },
+  "TRANSFER": {
+    "EXPORT_JSON": "Flytja út JSON",
+    "EXPORT_READY": "Öryggisafrit tilbúið",
+    "EXPORT_DETAIL": "{{count}} verkefni tilbúin til niðurhals.",
+    "EXPORT_ERROR": "Útflutningur mistókst",
+    "EXPORT_ERROR_DETAIL": "Ekki tókst að búa til öryggisafrit. Verkefnin þín hafa ekki breyst.",
+    "IMPORT_JSON": "Flytja inn JSON",
+    "PREVIEW_TITLE": "Forskoðun innflutnings",
+    "MERGE_DESCRIPTION": "Bættu eingöngu við nýjum verkefnum. Núverandi auðkennum er sleppt; ekki er skrifað yfir núverandi verkefni.",
+    "PREVIEW_TOTAL": "Verkefni í skrá",
+    "PREVIEW_NEW": "Ný verkefni",
+    "PREVIEW_EXISTING": "Núverandi auðkenni (sleppt)",
+    "NOTHING_NEW": "Engin ný verkefni til innflutnings.",
+    "CANCEL": "Hætta við",
+    "CONFIRM_IMPORT": "Flytja inn ný verkefni",
+    "IMPORT_ERROR": "Innflutningur mistókst",
+    "IMPORT_READ_ERROR": "Ekki tókst að lesa skrána.",
+    "IMPORT_TOO_LARGE": "Skráin er stærri en 10 MiB.",
+    "IMPORT_FORMAT": "Ógilt eða óstutt TodoApp JSON-öryggisafrit.",
+    "IMPORT_RECORD": "Ógilt verkefni í sæti {{row}}. Engin verkefni flutt inn.",
+    "IMPORT_DUPLICATE": "Tvítekið auðkenni í sæti {{row}} í skránni. Engin verkefni flutt inn.",
+    "IMPORT_SUCCESS": "Innflutningi lokið",
+    "IMPORT_DETAIL": "{{count}} ný verkefni flutt inn.",
+    "IMPORT_STORAGE_ERROR": "Ekki tókst að vista verkefnin. Núverandi verkefni hafa ekki breyst.",
+    "REPLACE_ALL": "Skipta út öllum verkefnum…",
+    "REPLACE_TITLE": "Endurheimta öryggisafrit",
+    "REPLACE_WARNING": "Öllum núverandi verkefnum verður skipt út fyrir innihald skrárinnar. Verkefnum sem vantar í skrána verður eytt.",
+    "REPLACE_BACKUP_ADVICE": "Við mælum með því að hlaða niður JSON-öryggisafriti af núverandi verkefnum áður en haldið er áfram.",
+    "REPLACE_EMPTY_WARNING": "Þetta öryggisafrit er tómt. Ef haldið er áfram verður öllum núverandi verkefnum eytt.",
+    "REPLACE_CURRENT": "Núverandi verkefni",
+    "REPLACE_AFTER": "Verkefni eftir endurheimt",
+    "BACK_TO_PREVIEW": "Til baka í forskoðun",
+    "CONFIRM_REPLACE": "Já, skipta út öllum verkefnum",
+    "REPLACE_SUCCESS": "Öryggisafrit endurheimt",
+    "REPLACE_DETAIL": "{{count}} verkefni endurheimt.",
+    "EXPORT_CSV": "Flytja út CSV (öll verkefni)",
+    "CSV_READY": "CSV-útflutningur tilbúinn",
+    "CSV_DETAIL": "{{count}} verkefni tilbúin til CSV-niðurhals.",
+    "CSV_ERROR_DETAIL": "Ekki tókst að búa til CSV-skrána. Verkefnin þín hafa ekki breyst.",
+    "IMPORT_CSV": "Flytja inn CSV",
+    "CSV_IMPORT_FORMAT": "Ógild eða óstudd TodoApp CSV-skrá. Notaðu tíu upprunalegu dálkahausana og gild CSV-gæsalappamerki.",
+    "CSV_IMPORT_NOTE": "CSV-innflutningur bætir aðeins við nýjum auðkennum. Dagsetningar eru endurheimtar sem staðbundnir almanaksdagar; notaðu JSON fyrir fulla endurheimt."
+  }
+}
