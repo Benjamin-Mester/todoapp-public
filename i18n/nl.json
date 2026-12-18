@@ -168,6 +168,9 @@
     "EXPORT_CSV": "CSV exporteren (alle taken)",
     "CSV_READY": "CSV-export voorbereid",
     "CSV_DETAIL": "{{count}} taken voorbereid voor CSV-download.",
-    "CSV_ERROR_DETAIL": "Het CSV-bestand kon niet worden voorbereid. Je taken zijn niet gewijzigd."
+    "CSV_ERROR_DETAIL": "Het CSV-bestand kon niet worden voorbereid. Je taken zijn niet gewijzigd.",
+    "IMPORT_CSV": "CSV importeren",
+    "CSV_IMPORT_FORMAT": "Ongeldige of niet-ondersteunde TodoApp-CSV. Gebruik de tien oorspronkelijke kolomkoppen en geldige CSV-aanhalingstekens.",
+    "CSV_IMPORT_NOTE": "CSV-import voegt alleen nieuwe ID’s toe. Datums worden hersteld als lokale kalenderdatums; gebruik JSON voor volledig herstel."
   }
 }
