@@ -168,6 +168,9 @@
     "EXPORT_CSV": "Exportă CSV (toate sarcinile)",
     "CSV_READY": "Export CSV pregătit",
     "CSV_DETAIL": "{{count}} sarcini pregătite pentru descărcarea CSV.",
-    "CSV_ERROR_DETAIL": "Fișierul CSV nu a putut fi pregătit. Sarcinile tale nu au fost modificate."
+    "CSV_ERROR_DETAIL": "Fișierul CSV nu a putut fi pregătit. Sarcinile tale nu au fost modificate.",
+    "IMPORT_CSV": "Importă CSV",
+    "CSV_IMPORT_FORMAT": "CSV TodoApp nevalid sau incompatibil. Folosește cele zece antete originale și ghilimele CSV valide.",
+    "CSV_IMPORT_NOTE": "Importul CSV adaugă doar ID-uri noi. Datele sunt restaurate ca date calendaristice locale; folosește JSON pentru restaurarea completă."
   }
 }

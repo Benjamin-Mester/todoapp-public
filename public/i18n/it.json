@@ -168,6 +168,9 @@
     "EXPORT_CSV": "Esporta CSV (tutte le attività)",
     "CSV_READY": "Esportazione CSV preparata",
     "CSV_DETAIL": "{{count}} attività preparate per il download CSV.",
-    "CSV_ERROR_DETAIL": "Impossibile preparare il file CSV. Le tue attività non sono state modificate."
+    "CSV_ERROR_DETAIL": "Impossibile preparare il file CSV. Le tue attività non sono state modificate.",
+    "IMPORT_CSV": "Importa CSV",
+    "CSV_IMPORT_FORMAT": "CSV TodoApp non valido o non supportato. Usa le dieci intestazioni originali e virgolette CSV valide.",
+    "CSV_IMPORT_NOTE": "L’importazione CSV aggiunge solo nuovi ID. Le date vengono ripristinate come date del calendario locale; usa JSON per un ripristino completo."
   }
 }

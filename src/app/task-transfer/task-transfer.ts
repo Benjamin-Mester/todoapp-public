@@ -8,6 +8,7 @@ import { serializeTaskBackup, taskBackupFilename } from './task-json';
 import { parseTaskBackup, TaskImportError } from './task-import-validator';
 import { TaskFileDownload } from './task-file-download';
 import { serializeTaskCsv, taskCsvFilename } from './task-csv';
+import { parseTaskCsv } from './task-csv-import-validator';
 
 @Component({
   selector: 'app-task-transfer',
@@ -22,6 +23,7 @@ export class TaskTransfer {
   readonly replaceRequested = output<TaskInterface[]>();
   readonly replacementPending = signal(false);
   readonly preview = signal<TaskInterface[] | null>(null);
+  readonly previewFormat = signal<'json' | 'csv' | null>(null);
   readonly reading = signal(false);
   readonly newCount = computed(() => {
     const ids = new Set(this.tasks().map(task => task.id));
@@ -35,19 +37,37 @@ export class TaskTransfer {
     if (file) void this.readJsonFile(file);
   }
 
-  async readJsonFile(file: File): Promise<void> {
+  onCsvSelected(input: HTMLInputElement): void {
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) void this.readCsvFile(file);
+  }
+
+  readJsonFile(file: File): Promise<void> {
+    return this.readImportFile(file, 'json');
+  }
+
+  readCsvFile(file: File): Promise<void> {
+    return this.readImportFile(file, 'csv');
+  }
+
+  private async readImportFile(file: File, format: 'json' | 'csv'): Promise<void> {
     if (this.disabled() || this.reading() || this.preview() !== null) return;
     this.reading.set(true);
     try {
       if (file.size > 10 * 1024 * 1024) throw new TaskImportError('file');
-      const imported = parseTaskBackup(await file.text());
-      if (!this.disabled()) this.preview.set(imported);
+      const content = await file.text();
+      const imported = format === 'csv' ? parseTaskCsv(content) : parseTaskBackup(content);
+      if (!this.disabled()) {
+        this.previewFormat.set(format);
+        this.preview.set(imported);
+      }
     } catch (error) {
       let detail = 'TRANSFER.IMPORT_READ_ERROR';
       if (error instanceof TaskImportError) {
         switch (error.code) {
           case 'file': detail = 'TRANSFER.IMPORT_TOO_LARGE'; break;
-          case 'format': detail = 'TRANSFER.IMPORT_FORMAT'; break;
+          case 'format': detail = format === 'csv' ? 'TRANSFER.CSV_IMPORT_FORMAT' : 'TRANSFER.IMPORT_FORMAT'; break;
           case 'record': detail = 'TRANSFER.IMPORT_RECORD'; break;
           case 'duplicate': detail = 'TRANSFER.IMPORT_DUPLICATE'; break;
         }
@@ -65,10 +85,11 @@ export class TaskTransfer {
   closePreview(): void {
     this.replacementPending.set(false);
     this.preview.set(null);
+    this.previewFormat.set(null);
   }
 
   requestReplacement(): void {
-    if (this.disabled() || this.reading() || this.preview() === null) return;
+    if (this.disabled() || this.reading() || this.preview() === null || this.previewFormat() !== 'json') return;
     this.replacementPending.set(true);
   }
 
@@ -78,7 +99,7 @@ export class TaskTransfer {
 
   confirmReplacement(): void {
     const imported = this.preview();
-    if (this.disabled() || this.reading() || imported === null || !this.replacementPending()) return;
+    if (this.disabled() || this.reading() || imported === null || this.previewFormat() !== 'json' || !this.replacementPending()) return;
     this.replaceRequested.emit(imported);
     this.closePreview();
   }

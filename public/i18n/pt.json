@@ -168,6 +168,9 @@
     "EXPORT_CSV": "Exportar CSV (todas as tarefas)",
     "CSV_READY": "Exportação CSV preparada",
     "CSV_DETAIL": "{{count}} tarefas preparadas para a transferência CSV.",
-    "CSV_ERROR_DETAIL": "Não foi possível preparar o ficheiro CSV. As suas tarefas não foram alteradas."
+    "CSV_ERROR_DETAIL": "Não foi possível preparar o ficheiro CSV. As suas tarefas não foram alteradas.",
+    "IMPORT_CSV": "Importar CSV",
+    "CSV_IMPORT_FORMAT": "CSV TodoApp inválido ou não suportado. Utilize os dez cabeçalhos originais e aspas CSV válidas.",
+    "CSV_IMPORT_NOTE": "A importação CSV adiciona apenas novos IDs. As datas são restauradas como datas do calendário local; utilize JSON para um restauro completo."
   }
 }

@@ -1372,4 +1372,93 @@ describe('TaskManagerComponent', () => {
     }
   });
 
+  // ============================================================
+  // CSV TASK IMPORT
+  // ============================================================
+
+  const csvHeader = 'Task ID;Task title;Description;E-Mail;Priority;Assigned to;Task from;Creation date;Due date;Status';
+  function importCsvFile(rows: string[]): File {
+    return backupFile([csvHeader, ...rows].join('\r\n'));
+  }
+
+  it('should preview and merge CSV tasks without replacing existing IDs', async () => {
+    seedFilterTasks();
+    await transfer().readCsvFile(importCsvFile([
+      '101;Conflict;Existing;test@example.com;High;;;2026-12-17;;Pending',
+      '200;CSV task;Imported;test@example.com;Medium;;;2026-12-18;;Pending'
+    ]));
+    fixture.detectChanges();
+    expect(transfer().previewFormat()).toBe('csv');
+    expect(transfer().newCount()).toBe(1);
+    expect(transfer().duplicateCount()).toBe(1);
+    expect(storedTasks.length).toBe(3);
+    const original = storedTasks[0].name;
+
+    transfer().requestReplacement();
+    expect(transfer().replacementPending()).toBe(false);
+    transfer().confirmReplacement();
+    expect(storedTasks.length).toBe(3);
+
+    transfer().confirmImport();
+    fixture.detectChanges();
+    expect(storedTasks.length).toBe(4);
+    expect(storedTasks.find(task => task.id === 101)?.name).toBe(original);
+    expect(storedTasks.find(task => task.id === 200)?.name).toBe('CSV task');
+    expect(dashboardButton('all').textContent).toContain('4');
+    expect(transfer().previewFormat()).toBeNull();
+  });
+
+  it('should cancel a CSV import without changing stored tasks', async () => {
+    seedFilterTasks();
+    await transfer().readCsvFile(importCsvFile([
+      '200;CSV task;Imported;test@example.com;Medium;;;2026-12-18;;Pending'
+    ]));
+    transfer().closePreview();
+    transfer().confirmImport();
+    expect(storedTasks.length).toBe(3);
+    expect(transfer().preview()).toBeNull();
+  });
+
+  it('should reject invalid CSV without changing tasks or opening a preview', async () => {
+    seedFilterTasks();
+    const message = vi.spyOn(TestBed.inject(MessageService), 'add');
+    await transfer().readCsvFile(importCsvFile([
+      '200;Valid;Imported;test@example.com;High;;;2026-12-18;;Pending',
+      '201;Invalid;Imported;invalid;High;;;2026-12-18;;Pending'
+    ]));
+    expect(transfer().preview()).toBeNull();
+    expect(storedTasks.length).toBe(3);
+    expect(message).toHaveBeenCalledWith(expect.objectContaining({ severity: 'error' }));
+  });
+
+  it('should block CSV import during editing and task creation', async () => {
+    seedFilterTasks();
+    const file = importCsvFile(['200;CSV task;Imported;test@example.com;High;;;2026-12-18;;Pending']);
+    const button = () => fixture.nativeElement.querySelector('[data-testid="import-csv"] button') as HTMLButtonElement;
+    component.startEdit(101);
+    fixture.detectChanges();
+    expect(button().disabled).toBe(true);
+    await transfer().readCsvFile(file);
+    expect(transfer().preview()).toBeNull();
+    component.cancelEdit();
+    component.openCreateTaskDialog();
+    fixture.detectChanges();
+    expect(button().disabled).toBe(true);
+    await transfer().readCsvFile(file);
+    expect(transfer().preview()).toBeNull();
+    component.closeCreateTaskDialog();
+    fixture.detectChanges();
+    expect(button().disabled).toBe(false);
+    expect(storedTasks.length).toBe(3);
+  });
+
+  it('should prevent confirming a header-only CSV file', async () => {
+    seedFilterTasks();
+    await transfer().readCsvFile(importCsvFile([]));
+    expect(transfer().newCount()).toBe(0);
+    transfer().confirmImport();
+    expect(storedTasks.length).toBe(3);
+    transfer().closePreview();
+  });
+
 });
